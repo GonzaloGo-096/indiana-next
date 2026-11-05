@@ -65,6 +65,22 @@ describe("buildItemParamsFromUsado: bordes", () => {
     expect(buildItemParamsFromUsado({ id: "a", marca: "  ", modelo: "Ka", anio: "" }).item_name).toBe("Ka");
   });
 
+  it("dos versiones del mismo modelo y año dan nombres distintos", () => {
+    const base = { marca: "Peugeot", modelo: "2008", anio: 2020 };
+    expect(buildItemParamsFromUsado({ ...base, id: "a", version: "Sport Tiptronic" }).item_name).toBe(
+      "Peugeot 2008 Sport Tiptronic 2020",
+    );
+    expect(buildItemParamsFromUsado({ ...base, id: "b", version: "Sport THP" }).item_name).toBe(
+      "Peugeot 2008 Sport THP 2020",
+    );
+  });
+
+  it("sin versión queda marca, modelo y año", () => {
+    expect(
+      buildItemParamsFromUsado({ id: "a", marca: "Ford", modelo: "Focus", version: "  ", anio: 2014 }).item_name,
+    ).toBe("Ford Focus 2014");
+  });
+
   it("cada parte se corta en 100 caracteres", () => {
     const item = buildItemParamsFromUsado({ id: "x".repeat(150), marca: "m".repeat(150) });
     expect(item.item_id).toHaveLength(100);
