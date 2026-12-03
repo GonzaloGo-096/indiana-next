@@ -5,6 +5,7 @@ import { track } from "@/lib/analytics/dataLayer";
 import { EVENTS } from "@/lib/analytics/events";
 import { analyticsAceptada } from "@/lib/analytics/consent";
 import { newLeadRef, withLeadRef } from "@/lib/analytics/leadRef";
+import { refConOrigen } from "@/lib/analytics/origenCampana";
 import { getPageItem } from "@/lib/analytics/pageItem";
 
 /**
@@ -48,7 +49,7 @@ export default function WhatsAppLink({
     if (!analyticsAceptada()) return undefined;
     const ref = newLeadRef();
     // El texto visible del botón no se toca (la agencia mide por ese texto).
-    a.href = withLeadRef(href, ref);
+    a.href = withLeadRef(href, refConOrigen(ref, window.location.href));
     return ref;
   }
 
