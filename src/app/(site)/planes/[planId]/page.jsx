@@ -49,9 +49,9 @@ function obtenerVersionDelPlan(plan) {
   const mapeoVersiones = {
     "2008-t200": "Allure",
     "2008-active-t200": "Like",
-    easy: "Allure",
-    "plus-at": "Allure AT",
-    "plus-208": "Allure",
+    easy: "Like",
+    "plus-at": "Like T200",
+    "plus-208": "Like",
     "expert-carga": "L3 HDI 150",
     "partner-hdi": "Van L2 HDI 92 AM26",
   };
