@@ -16,8 +16,19 @@ const Analytics = dynamic(
   { ssr: false } // Analytics no necesita SSR
 );
 
+// Velocidad de carga con visitas reales (lo pidió el cliente). No usa cookies.
+const SpeedInsights = dynamic(
+  () => import("@vercel/speed-insights/next").then((mod) => mod.SpeedInsights),
+  { ssr: false }
+);
+
 export default function AnalyticsWrapper() {
-  return <Analytics />;
+  return (
+    <>
+      <Analytics />
+      <SpeedInsights />
+    </>
+  );
 }
 
 
