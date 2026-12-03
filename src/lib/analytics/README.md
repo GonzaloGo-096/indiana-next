@@ -84,6 +84,9 @@ Con la medición aceptada, cada clic en WhatsApp genera un código de 5 caracter
 `lead_ref`. Si el vendedor anota la referencia del chat, en GA4 se filtra por ese
 `lead_ref` y aparece la visita: de qué auto, qué botón y qué campaña vino.
 
+Con `NEXT_PUBLIC_WHATSAPP_ORIGEN=true` (hoy apagado) el mensaje suma el origen de la
+campaña, "(Ref. web G4-K7Q2M)". Ver `origenCampana.js` y `src/config/campanasOrigen.js`.
+
 Es al azar, pero está hecho para unirse a un chat con nombre y teléfono: una vez unido,
 es un dato personal. Por eso quien rechaza o todavía no eligió escribe sin código y su
 `whatsapp_click` va sin `lead_ref` (el contacto se cuenta igual). Tiene que figurar en la
