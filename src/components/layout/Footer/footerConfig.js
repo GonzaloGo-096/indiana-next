@@ -41,10 +41,11 @@ const createModuleItems = (whatsappNumber, message = '', instagramUser = '', pho
     external: true,
   };
   
-  // Crear item de teléfono personalizado
-  // Convertir el formato (0381) 421-2000 a tel:+543814212000
+  // (0381) 421-2000 → tel:+543814212000. En formato internacional el 0 de la
+  // característica se saca: con él quedaba +5403814212000 y algunas compañías
+  // no lo marcan.
   const phoneText = phone || '(011) 1234-5678';
-  const phoneNumber = phoneText.replace(/[^\d]/g, ''); // Remover todo excepto dígitos
+  const phoneNumber = phoneText.replace(/[^\d]/g, '').replace(/^0/, '');
   const phoneItem = {
     icon: 'phone',
     text: phoneText,

@@ -137,7 +137,7 @@ function parsearDetalle(html) {
  */
 function parsearCuadro(json) {
   if (!json) return null;
-  const filas = JSON.parse(json).map((r) => r.map((c) => String(c.value ?? "").trim()));
+  const filas = JSON.parse(json).map((r) => r.map((c) => String(c?.value ?? "").trim()));
   const tramos = filas[0].slice(1).map((t) => {
     // A veces viene "1.00" en vez de "1".
     const n = t.match(/\d+(?:\.\d+)?/g).map((x) => Math.round(Number(x)));
