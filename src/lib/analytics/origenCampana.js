@@ -4,7 +4,9 @@
  * que el texto, y Tecnom lo necesita para no dejar el origen "No identificado".
  *
  * Apagado hasta que Tecnom confirme el formato: se prende con
- * NEXT_PUBLIC_WHATSAPP_ORIGEN=true. A GA4 sigue yendo solo la referencia.
+ * NEXT_PUBLIC_WHATSAPP_ORIGEN=true. `lead_ref` sigue llevando solo la referencia,
+ * pero el clic de salida automático de GA4 copia la dirección del link: antes
+ * de prenderlo, mirar en la red si ahí viaja también el código.
  */
 import { CANALES } from "@/config/campanasOrigen";
 import { withEntryCampaign } from "./campanaEntrada";
