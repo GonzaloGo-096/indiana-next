@@ -83,6 +83,9 @@ describe("buildItemParamsFromUsado", () => {
       anio: 2020,
     };
     expect(buildItemParamsFromUsado(mapVehicle(backend))?.item_id).toBe(backend._id);
+    expect(buildItemParamsFromUsado(mapVehicle({ ...backend, version: "Sport THP" }))?.item_name).toBe(
+      "Peugeot 2008 Sport THP 2020",
+    );
     expect(buildItemParamsFromUsado(mapVehicle({ ...backend, slug: "otro" }))?.item_id).toBe(
       backend._id,
     );
