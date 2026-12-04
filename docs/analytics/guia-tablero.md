@@ -9,6 +9,7 @@ Los datos empiezan el 5 de noviembre de 2026.
 | Carátula | Nombre del informe y período |
 | Lo del mes | Qué pasó en el mes y qué conviene mirar, en pocas líneas |
 | Resumen | Cuántas personas entraron, de dónde vienen y cuántas contactaron |
+| Semana a semana | Contactos y personas de cada semana del mes, de lunes a domingo, en barras |
 | Contactos | Desde qué página, auto y botón tocaron WhatsApp o teléfono |
 | Usados | Los usados más vistos y más consultados |
 | 0km | Los modelos más vistos y más consultados |
@@ -26,6 +27,10 @@ Los datos empiezan el 5 de noviembre de 2026.
 - **Rebote:** visitas que se van sin hacer nada.
 - **Pocas personas:** si una página tiene menos de 30 personas, su tiempo promedio dice poco.
 - **23 de noviembre:** no hay datos. El sitio no estuvo disponible porque se venció el dominio.
+- **Semanas incompletas:** las semanas van de lunes a domingo, como el calendario. Si el mes
+  empieza o termina a mitad de semana, esa barra tiene menos días y sale más baja. No es una caída.
+- **Personas por semana:** quien entra en dos semanas cuenta en las dos. Por eso las barras
+  suman más que el total del mes.
 
 ## Cada cuánto se actualiza
 

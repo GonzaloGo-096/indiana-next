@@ -18,7 +18,7 @@ Esto es lo único que no puede leer solo.
 |---|---|
 | Analytics | Propiedad "Indiana", `G-9HJ64VGVLH` (cuenta a71428151, propiedad p536382821). **Nunca "Indiana Web"**, que es de la agencia |
 | Planilla | "Indiana - Datos a mano del tablero" (identificador en la memoria `ids-tablero`). Hojas **Tiempo** y **Velocidad** |
-| Tablero | Looker, la copia que se entrega (identificador en la memoria `ids-tablero`), hoja 10 "Tiempo por página" y hoja 2 "Lo del mes" |
+| Tablero | Looker, la copia que se entrega (identificador en la memoria `ids-tablero`), hoja "Tiempo por página" y hoja 2 "Lo del mes" |
 
 Todo es de la cuenta **Peugeot Indiana**. Se abre con Claude in Chrome, siempre en `/u/0/`
 (en ese Chrome `/u/1/` es la cuenta personal de Gonzalo). La conexión de Google Drive de Claude
@@ -92,9 +92,12 @@ Cada toque de WhatsApp o teléfono crea un "contacto". Los dos números tienen q
 - **Comparación con el mes anterior** (desde el informe de diciembre de 2026): en las tarjetas de
   Resumen, activar "Período de comparación" → período anterior. No activarla contra meses antes
   del 5-nov-2026: se medían distinto y las flechas mentirían.
-- Abrir la hoja 10 en modo vista y tocar ⋮ → **Actualizar datos**. Esperar unos 15 segundos.
+- **Hoja "Semana a semana"** (después de Resumen): los gráficos se acomodan solos al período.
+  Reescribir la nota del pie: qué semanas quedan incompletas (primera y última, con sus días)
+  y cualquier día sin datos. Sacar la línea del 23-nov cuando ese día ya no esté en el período.
+- Abrir la hoja "Tiempo por página" en modo vista y tocar ⋮ → **Actualizar datos**. Esperar unos 15 segundos.
 - Los números nuevos tienen que verse en las dos tablas.
-- Cambiar las fechas en la nota del pie de la hoja 10: "Tiempo: Analytics, del 5 de noviembre al …" y "Velocidad: PageSpeed, 28 días hasta …".
+- Cambiar las fechas en la nota del pie de "Tiempo por página": "Tiempo: Analytics, del 5 de noviembre al …" y "Velocidad: PageSpeed, 28 días hasta …".
 
 ## 6. Escribir "Lo del mes"
 
