@@ -6,6 +6,7 @@ Los datos empiezan el 5 de noviembre de 2026.
 
 | Hoja | Para qué sirve |
 |---|---|
+| Carátula | Nombre del informe y período |
 | Lo del mes | Qué pasó en el mes y qué conviene mirar, en pocas líneas |
 | Resumen | Cuántas personas entraron, de dónde vienen y cuántas contactaron |
 | Contactos | Desde qué página, auto y botón tocaron WhatsApp o teléfono |

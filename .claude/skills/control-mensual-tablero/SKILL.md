@@ -18,7 +18,7 @@ Esto es lo único que no puede leer solo.
 |---|---|
 | Analytics | Propiedad "Indiana", `G-9HJ64VGVLH` (cuenta a71428151, propiedad p536382821). **Nunca "Indiana Web"**, que es de la agencia |
 | Planilla | "Indiana - Datos a mano del tablero" (identificador en la memoria `ids-tablero`). Hojas **Tiempo** y **Velocidad** |
-| Tablero | Looker, la copia que se entrega (identificador en la memoria `ids-tablero`), hoja 9 "Tiempo por página" y hoja 1 "Lo del mes" |
+| Tablero | Looker, la copia que se entrega (identificador en la memoria `ids-tablero`), hoja 10 "Tiempo por página" y hoja 2 "Lo del mes" |
 
 Todo es de la cuenta **Peugeot Indiana**. Se abre con Claude in Chrome, siempre en `/u/0/`
 (en ese Chrome `/u/1/` es la cuenta personal de Gonzalo). La conexión de Google Drive de Claude
@@ -86,14 +86,15 @@ Cada toque de WhatsApp o teléfono crea un "contacto". Los dos números tienen q
 
 ## 5. Comprobar el tablero
 
-- Abrir la hoja 9 en modo vista y tocar ⋮ → **Actualizar datos**. Esperar unos 15 segundos.
+- Abrir la hoja 10 en modo vista y tocar ⋮ → **Actualizar datos**. Esperar unos 15 segundos.
 - Los números nuevos tienen que verse en las dos tablas.
-- Cambiar las fechas en la nota del pie de la hoja 9: "Tiempo: Analytics, del 5 de noviembre al …" y "Velocidad: PageSpeed, 28 días hasta …".
+- Cambiar las fechas en la nota del pie de la hoja 10: "Tiempo: Analytics, del 5 de noviembre al …" y "Velocidad: PageSpeed, 28 días hasta …".
 
 ## 6. Escribir "Lo del mes"
 
-Es la primera hoja del tablero: un solo cuadro de texto. El cliente la lee primero y llega en el PDF.
-Reemplazar el texto entero cada mes. Fechas: el mes que se cerró, desde el 5-nov si es el primero.
+Es la hoja 2, después de la carátula: dos tarjetas, "Qué pasó" y "Qué conviene mirar". El cliente la lee primero y llega en el PDF.
+Reemplazar el texto de cada tarjeta y el período de la franja de arriba y de la carátula.
+Fechas: el mes que se cerró, desde el 5-nov si es el primero.
 
 Dos partes, frases cortas, sin palabras técnicas:
 
