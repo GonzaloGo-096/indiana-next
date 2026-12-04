@@ -16,6 +16,7 @@ Los datos empiezan el 5 de noviembre de 2026.
 | Postventa | Visitas y contactos de Postventa y de Planes |
 | Origen y general | De dónde vienen las visitas, desde qué aparato, cuántos se van enseguida y cuánto se quedan |
 | Tiempo por página | Cuánto tiempo mira la gente cada página y qué tan rápido carga el sitio |
+| Cómo leer este informe | Glosario: qué significa cada palabra (rebote, contacto, origen, etc.) |
 
 ## Cómo leer los números
 
