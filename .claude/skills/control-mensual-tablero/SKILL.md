@@ -1,0 +1,102 @@
+---
+name: control-mensual-tablero
+description: Control mensual del tablero de Indiana. Carga el tiempo por página y la velocidad en la planilla que lee el tablero, y controla que los contactos estén bien contados. Usar cuando Gonzalo diga "control mensual", "actualizá el tablero", "actualizá el tiempo del tablero", "actualizá la velocidad", o pida revisar que los contactos cuadren. También sirve para los controles sueltos (por ejemplo el del 7 y el 10 de diciembre de 2026).
+---
+
+# Control mensual del tablero
+
+Gonzalo dice "control mensual" y espera el recorrido entero, sin más instrucciones:
+**leer → cargar → controlar → comprobar → reportar**.
+Decidir solo. Preguntar solo lo marcado como "preguntar".
+
+Se hace una vez por mes, la primera semana. El tablero lee casi todo solo de Analytics.
+Esto es lo único que no puede leer solo.
+
+## Dónde está cada cosa
+
+| Qué | Dónde |
+|---|---|
+| Analytics | Propiedad "Indiana", `G-9HJ64VGVLH` (cuenta a71428151, propiedad p536382821). **Nunca "Indiana Web"**, que es de la agencia |
+| Planilla | "Indiana - Datos a mano del tablero" (identificador en la memoria `ids-tablero`). Hojas **Tiempo** y **Velocidad** |
+| Tablero | Looker, la copia que se entrega (identificador en la memoria `ids-tablero`), hoja 8 "Tiempo por página" |
+
+Todo es de la cuenta **Peugeot Indiana**. Se abre con Claude in Chrome, siempre en `/u/0/`
+(en ese Chrome `/u/1/` es la cuenta personal de Gonzalo). La conexión de Google Drive de Claude
+**no** ve esta planilla. Cerrar las pestañas al terminar.
+
+## 1. Leer el tiempo por página
+
+- Informe: Analytics → Interacción → **Páginas y pantallas** (`r=all-pages-and-screens`).
+- Fechas: del **5 de noviembre de 2026 hasta ayer**. Desde el 5-nov rige la medición nueva.
+  Cambiar las fechas con `_u.date00=AAAAMMDD` y `_u.date01=AAAAMMDD` en la dirección.
+- Columnas: **Ruta de página** (no "Título"), **Usuarios activos** y **Tiempo medio de interacción por usuario activo**.
+- Pasar el tiempo a segundos: 1 min 12 s = 72.
+
+Las 14 páginas, con el nombre que va en la planilla:
+
+| Ruta | Nombre en la planilla |
+|---|---|
+| `/` | Inicio |
+| `/usados` | Usados |
+| `/usados/vehiculos` | Listado de usados |
+| `/0km` | 0km |
+| `/0km/208` | Peugeot 208 0km |
+| `/0km/2008` | Peugeot 2008 0km |
+| `/0km/408` | Peugeot 408 0km |
+| `/0km/3008` | Peugeot 3008 0km |
+| `/0km/5008` | Peugeot 5008 0km |
+| `/0km/partner` | Partner 0km |
+| `/0km/expert` | Expert 0km |
+| `/0km/boxer` | Boxer 0km |
+| `/planes` | Planes |
+| `/postventa` | Postventa |
+
+Las fichas de usados no van: son muchas y cambian todo el tiempo. Ya están en la hoja de Usados.
+Si aparece una página nueva con más de 100 personas, **preguntar** si se suma.
+
+## 2. Leer la velocidad
+
+- Fuente: **pagespeed.web.dev**, la parte "Descubre lo que experimentan tus usuarios reales"
+  (datos de personas reales, últimos 28 días). La API de PageSpeed suele quedarse sin cupo (error 429).
+- Tres filas: todo el sitio en celular, Inicio en celular e Inicio en computadora.
+- Datos: **Carga (s)** = LCP; **Respuesta (ms)** = INP.
+- Estados: carga "Bien" hasta 2,5 s; respuesta "Bien" hasta 200 ms. Si no, "A mejorar".
+- Si una fila dice que no hay datos suficientes, dejar la anterior y avisarlo en el reporte.
+
+## 3. Cargar en la planilla
+
+- Hoja **Tiempo**: columnas Página, Segundos y Personas. Hoja **Velocidad**: Dónde, Carga (s),
+  Respuesta (ms), Estado de carga y Estado al tocar.
+- Reemplazar los números de cada fila. **No borrar filas ni encabezados.**
+- Decimales con coma (1,8). Escribir columna por columna: la tecla Tab no avanza bien en esta planilla.
+- Después de cargar, revisar la fila 1: los menús a veces se despliegan solos y se corre todo.
+
+## 4. Controlar los contactos
+
+Cada toque de WhatsApp o teléfono crea un "contacto". Los dos números tienen que dar igual.
+
+- Informe: Analytics → Interacción → **Eventos** (`r=top-events`), mes anterior completo.
+- Control: `generate_lead` contra `whatsapp_click` + `phone_click`.
+- **Bien:** la diferencia es 0, 1 o 2.
+- **Si da más:** buscar el día. Abrir semana por semana, y después día por día.
+  Agregar la dimensión **Lead Ref** o **Hora** para ver si es una sola persona.
+  - Antecedente: el 21-nov-2026, a las 20 h, una persona tocó WhatsApp 33 veces y quedaron 20 contactos.
+    Se aceptó sin cambiar la web.
+- **Si es de muchas personas o de varios días: no tocar nada y avisar a Gonzalo.** Puede ser una falla del Tag Manager.
+
+## 5. Comprobar el tablero
+
+- Abrir la hoja 8 en modo vista y tocar ⋮ → **Actualizar datos**. Esperar unos 15 segundos.
+- Los números nuevos tienen que verse en las dos tablas.
+- Cambiar las fechas en la nota del pie de la hoja 8: "Tiempo: Analytics, del 5 de noviembre al …" y "Velocidad: PageSpeed, 28 días hasta …".
+
+## 6. Reportar
+
+En lenguaje simple, sin bolitas de colores:
+
+- Las 3 páginas con más tiempo y las 3 con menos. Comparar con el mes anterior.
+- La velocidad: qué está "Bien" y qué "A mejorar".
+- El control de contactos: los dos números y la diferencia.
+- Lo que no se pudo hacer, y por qué.
+
+Anotar el resultado en la memoria (`hilo-metricas-diciembre.md` o la que la reemplace).
