@@ -6,7 +6,7 @@ description: Control mensual del tablero de Indiana. Carga el tiempo por página
 # Control mensual del tablero
 
 Gonzalo dice "control mensual" y espera el recorrido entero, sin más instrucciones:
-**leer → cargar → controlar → comprobar → reportar**.
+**leer → cargar → controlar → comprobar → escribir "Lo del mes" → reportar**.
 Decidir solo. Preguntar solo lo marcado como "preguntar".
 
 Se hace una vez por mes, la primera semana. El tablero lee casi todo solo de Analytics.
@@ -18,7 +18,7 @@ Esto es lo único que no puede leer solo.
 |---|---|
 | Analytics | Propiedad "Indiana", `G-9HJ64VGVLH` (cuenta a71428151, propiedad p536382821). **Nunca "Indiana Web"**, que es de la agencia |
 | Planilla | "Indiana - Datos a mano del tablero" (identificador en la memoria `ids-tablero`). Hojas **Tiempo** y **Velocidad** |
-| Tablero | Looker, la copia que se entrega (identificador en la memoria `ids-tablero`), hoja 8 "Tiempo por página" |
+| Tablero | Looker, la copia que se entrega (identificador en la memoria `ids-tablero`), hoja 9 "Tiempo por página" y hoja 1 "Lo del mes" |
 
 Todo es de la cuenta **Peugeot Indiana**. Se abre con Claude in Chrome, siempre en `/u/0/`
 (en ese Chrome `/u/1/` es la cuenta personal de Gonzalo). La conexión de Google Drive de Claude
@@ -86,11 +86,30 @@ Cada toque de WhatsApp o teléfono crea un "contacto". Los dos números tienen q
 
 ## 5. Comprobar el tablero
 
-- Abrir la hoja 8 en modo vista y tocar ⋮ → **Actualizar datos**. Esperar unos 15 segundos.
+- Abrir la hoja 9 en modo vista y tocar ⋮ → **Actualizar datos**. Esperar unos 15 segundos.
 - Los números nuevos tienen que verse en las dos tablas.
-- Cambiar las fechas en la nota del pie de la hoja 8: "Tiempo: Analytics, del 5 de noviembre al …" y "Velocidad: PageSpeed, 28 días hasta …".
+- Cambiar las fechas en la nota del pie de la hoja 9: "Tiempo: Analytics, del 5 de noviembre al …" y "Velocidad: PageSpeed, 28 días hasta …".
 
-## 6. Reportar
+## 6. Escribir "Lo del mes"
+
+Es la primera hoja del tablero: un solo cuadro de texto. El cliente la lee primero y llega en el PDF.
+Reemplazar el texto entero cada mes. Fechas: el mes que se cerró, desde el 5-nov si es el primero.
+
+Dos partes, frases cortas, sin palabras técnicas:
+
+- **Qué pasó** (6 a 8 líneas): contactos y personas, de dónde vienen, celular o computadora,
+  el 0km y el usado más consultados, lo más pedido en Postventa, la velocidad, cualquier caída.
+- **Qué conviene mirar** (3 a 5 líneas): lo que tiene muchas visitas y pocos contactos,
+  lo que cambió mucho contra el mes anterior, y qué hacer con eso.
+
+Reglas:
+
+- Cada número sale del tablero o de Analytics. Nada estimado sin decirlo.
+- Proporciones simples: "9 de cada 10", "un tercio".
+- No recomendar sobre algo con menos de 30 personas.
+- Nada que critique a la agencia. Lo de los anuncios se dice como dato, no como culpa.
+
+## 7. Reportar
 
 En lenguaje simple, sin bolitas de colores:
 

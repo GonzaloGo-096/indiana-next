@@ -6,6 +6,7 @@ Los datos empiezan el 5 de noviembre de 2026.
 
 | Hoja | Para qué sirve |
 |---|---|
+| Lo del mes | Qué pasó en el mes y qué conviene mirar, en pocas líneas |
 | Resumen | Cuántas personas entraron, de dónde vienen y cuántas contactaron |
 | Contactos | Desde qué página, auto y botón tocaron WhatsApp o teléfono |
 | Usados | Los usados más vistos y más consultados |
@@ -27,7 +28,7 @@ Los datos empiezan el 5 de noviembre de 2026.
 ## Cada cuánto se actualiza
 
 - **Casi todo, solo**, todos los días.
-- **"Tiempo por página"**, una vez por mes, en la primera semana.
+- **"Lo del mes"** y **"Tiempo por página"**, una vez por mes, en la primera semana.
 
 ## Avisos automáticos
 
