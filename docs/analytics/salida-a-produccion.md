@@ -696,3 +696,46 @@ apareció una vez en cada evento y no se sabe de quién es. Se revisan en los in
 **Anotaciones:** GA4, 3-nov y 4-nov. Looker queda sin anotación por decisión de Gonzalo: no tiene una
 función propia, y un cuadro de texto lo vería cualquiera que abra el tablero. Tag
 `release/medicion-simple` en `f0a7aae`.
+
+## Registro de la etapa 3 (2026-11-05, lectura provisoria)
+
+Lectura hecha a las 9:05 en el informe Eventos de GA4, con un solo día y el 100 % de los datos. Se usó
+ese informe porque la exploración "Validación leads salida" no existe; no se creó nada en GA4.
+
+| Día | `generate_lead` | `whatsapp_click` | `phone_click` | `form_submit` | Diferencia |
+|---|---|---|---|---|---|
+| 2026-11-04 | 17 | 16 | 1 | 0 | 0 |
+
+**Por canal, 4-nov:** `whatsapp` 16 y `phone` 1, sin `(not set)`. Coincide con cada evento.
+
+**Por referencia, 4-nov:** las 14 referencias aparecen una vez en `whatsapp_click` y una en
+`generate_lead`, incluidas **8KYMJ** y **A6X43**. Sin referencia quedan 2 de WhatsApp y 1 de teléfono.
+Se conoce el origen de HDMUV, VMJG5, RSKQY y 8KYMJ (pruebas de Gonzalo); A6X43 sigue sin identificar.
+
+**Por botón, 4-nov (`generate_lead`):** `whatsapp-floating` 5, `whatsapp-card-detalle-usado` 4,
+`whatsapp-detalle-0km` 3, `whatsapp-planes-hero` 2, `whatsapp-postventa-repuestos` 2 y
+`footer-tel-peugeot-san-miguel` 1.
+
+**Visitas por persona, 4-nov:** 311 / 79 = 3,94, dentro del rango, en un día que no sirve de referencia.
+
+**`debug_mode`:** DebugView sin dispositivos a las 9:12. Solo cubre los últimos 30 minutos: no prueba lo
+que pasó en los días anteriores, porque no hay una dimensión para filtrarlo en los informes.
+
+**Looker, tablero original:** Leads 424, igual que `generate_lead` en GA4 del 22-oct al 4-nov. % Conversión
+43 %, sin rango escrito con el que compararlo. La torta no se pudo ver para un solo día, porque el control
+de fechas no aplicó el cambio. Con datos: el 4-nov hay 4 `whatsapp_click` con `item_category` = `usado`, que
+la fórmula v2 clasifica como "Usados". El clic de prueba en la torta queda sin ver.
+
+**Por qué "Contactos" da 424 y WhatsApp 438 (22-oct a 4-nov):**
+
+| Día | `generate_lead` | `whatsapp_click` + `phone_click` | Diferencia |
+|---|---|---|---|
+| 27-oct | 27 | 25 + sin leer | +2 o +1 |
+| 28-oct | 39 | 36 + 2 | +1 |
+| 2026-11-01 | 116 | 138 + 1 | −23 |
+| 2-nov | 59 | 58 + sin leer | +1 o 0 |
+
+Los otros 10 días dan 0 o quedan con un `phone_click` sin leer. El total del período da 424 contra
+438 + 6 = 444, o sea −20. Todas las diferencias son anteriores a la etapa 1, con la medición vieja. El
+2026-11-01 ya figuraba como anómalo en `linea-base.md`, y su causa sigue sin conocerse. Los días con la
+medición nueva completa o parcial (3-nov y 4-nov) dan 0.
