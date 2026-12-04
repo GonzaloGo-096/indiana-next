@@ -70,6 +70,19 @@ const ORIGEN_DE_ENLACES = {
   "/planes/[planId]": { desde: "/planes", prefijo: "/planes" },
 };
 
+/**
+ * Rutas con parámetro a las que no enlaza ninguna página (se llega desde un
+ * anuncio): se prueban todas sus direcciones, que son pocas y fijas.
+ */
+const SIN_ENLACE = {
+  "/ofertas/[variante]": ["/ofertas/0km", "/ofertas/plan-ahorro", "/ofertas/usados"],
+  "/ofertas/[variante]/gracias": [
+    "/ofertas/0km/gracias",
+    "/ofertas/plan-ahorro/gracias",
+    "/ofertas/usados/gracias",
+  ],
+};
+
 function descubrirRutas(dir = "src/app", prefijo = "") {
   const rutas = [];
   for (const entrada of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -183,6 +196,13 @@ for (const ruta of estaticas) {
 
 const salteadas = [];
 for (const plantilla of dinamicas) {
+  if (SIN_ENLACE[plantilla]) {
+    for (const concreta of SIN_ENLACE[plantilla]) {
+      const r = await pedir(concreta);
+      filas.push({ r, plantilla, motivos: ACTUALIZAR ? [] : revisar(r, null, true) });
+    }
+    continue;
+  }
   const origen = ORIGEN_DE_ENLACES[plantilla];
   if (!origen) {
     salteadas.push({ plantilla, motivo: "no está mapeada en ORIGEN_DE_ENLACES" });
