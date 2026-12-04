@@ -29,8 +29,13 @@ Los datos empiezan el 5 de noviembre de 2026.
 
 ## Cada cuánto se actualiza
 
-- **Casi todo, solo**, todos los días.
-- **"Lo del mes"** y **"Tiempo por página"**, una vez por mes, en la primera semana.
+- **Todo el informe muestra un período fijo:** del 5 de noviembre al 2 de diciembre de 2026.
+  Se ve arriba a la izquierda de cada hoja. Así cada número coincide con lo que dice "Lo del mes".
+- Quien lo mira puede elegir otras fechas en ese mismo selector. Al recargar, vuelve al período fijo.
+- **Una vez por mes**, en la primera semana, se pasa el período al mes nuevo y se reescriben
+  "Lo del mes", la carátula y "Tiempo por página".
+- **Comparación con el mes anterior:** desde el informe de diciembre. Antes del 5 de noviembre
+  se medía distinto, así que no hay un mes anterior con el que comparar de forma justa.
 
 ## Avisos automáticos
 

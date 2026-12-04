@@ -86,6 +86,12 @@ Cada toque de WhatsApp o teléfono crea un "contacto". Los dos números tienen q
 
 ## 5. Comprobar el tablero
 
+- **Primero, mover el período.** En modo edición, el selector de fechas está arriba a la izquierda
+  de cada hoja (es uno solo, vale para todo el informe). Configuración → período predeterminado →
+  fijo, del primer al último día del mes cerrado. Sin esto, los números no coinciden con "Lo del mes".
+- **Comparación con el mes anterior** (desde el informe de diciembre de 2026): en las tarjetas de
+  Resumen, activar "Período de comparación" → período anterior. No activarla contra meses antes
+  del 5-nov-2026: se medían distinto y las flechas mentirían.
 - Abrir la hoja 10 en modo vista y tocar ⋮ → **Actualizar datos**. Esperar unos 15 segundos.
 - Los números nuevos tienen que verse en las dos tablas.
 - Cambiar las fechas en la nota del pie de la hoja 10: "Tiempo: Analytics, del 5 de noviembre al …" y "Velocidad: PageSpeed, 28 días hasta …".
@@ -94,6 +100,9 @@ Cada toque de WhatsApp o teléfono crea un "contacto". Los dos números tienen q
 
 Es la hoja 2, después de la carátula: dos tarjetas, "Qué pasó" y "Qué conviene mirar". El cliente la lee primero y llega en el PDF.
 Reemplazar el texto de cada tarjeta y el período de la franja de arriba y de la carátula.
+En la carátula también va la "Fecha del informe" (el día en que se entrega).
+Leer cada número del tablero **después** de mover el período (paso 5), nunca antes.
+No prometer cosas que no están decididas (por ejemplo, páginas o formularios que no se aprobaron).
 Fechas: el mes que se cerró, desde el 5-nov si es el primero.
 
 Dos partes, frases cortas, sin palabras técnicas:
