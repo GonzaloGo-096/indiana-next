@@ -1,0 +1,45 @@
+# Guía del tablero de Indiana
+
+Los datos empiezan el 5 de noviembre de 2026.
+
+## Qué muestra cada hoja
+
+| Hoja | Para qué sirve |
+|---|---|
+| Resumen | Cuántas personas entraron, de dónde vienen y cuántas contactaron |
+| Contactos | Desde qué página, auto y botón tocaron WhatsApp o teléfono |
+| Usados | Los usados más vistos y más consultados |
+| 0km | Los modelos más vistos y más consultados |
+| Planes | Los planes más vistos y más consultados |
+| Postventa | Visitas y contactos de Postventa y de Planes |
+| Origen y general | De dónde vienen las visitas, desde qué aparato, cuántos se van enseguida y cuánto se quedan |
+| Tiempo por página | Cuánto tiempo mira la gente cada página y qué tan rápido carga el sitio |
+
+## Cómo leer los números
+
+- **Contacto:** un toque en WhatsApp o en un teléfono. Si una persona toca 3 veces, cuenta 3.
+  No asegura que el mensaje se haya enviado.
+- **Personas que contactaron:** cada persona cuenta una sola vez, aunque toque varias veces.
+- **Rebote:** visitas que se van sin hacer nada.
+- **Pocas personas:** si una página tiene menos de 30 personas, su tiempo promedio dice poco.
+- **23 de noviembre:** no hay datos. El sitio no estuvo disponible porque se venció el dominio.
+
+## Cada cuánto se actualiza
+
+- **Casi todo, solo**, todos los días.
+- **"Tiempo por página"**, una vez por mes, en la primera semana.
+
+## Avisos automáticos
+
+Analytics manda un mail si:
+
+- un día llegan 2 contactos o menos;
+- en una semana los contactos bajan a la mitad.
+
+## Qué no mide hoy
+
+- Los formularios: todavía no hay ninguno que mande datos.
+- Los anuncios de Meta por separado: los anuncios todavía no tienen las marcas que lo permiten.
+- El nombre de cada campaña de Google Ads: falta conectar Google Ads con este Analytics.
+- La velocidad de cada modelo: solo hay datos de todo el sitio y del Inicio.
+- Si el contacto terminó en una venta.
