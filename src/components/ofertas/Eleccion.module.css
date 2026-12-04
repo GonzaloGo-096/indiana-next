@@ -1,0 +1,201 @@
+/* Elegir en el formulario: fichas con foto (paso 1) y opciones de texto (paso 2). */
+
+/* Paso 1: fichas con foto */
+.mosaico {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-2);
+}
+
+.mosaicoAncho {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.mosaicoLista {
+  grid-template-columns: 1fr;
+}
+
+.ficha {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--spacing-2);
+  text-align: left;
+  background: var(--color-neutral-50);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--border-radius-lg);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.ficha:hover {
+  border-color: var(--color-brand-300);
+  background: var(--color-white);
+}
+
+.ficha:active {
+  transform: scale(0.98);
+}
+
+.ficha:has(:focus-visible) {
+  outline: 3px solid var(--color-brand-300);
+  outline-offset: 2px;
+}
+
+.fichaActiva,
+.fichaActiva:hover {
+  background: var(--color-brand-50);
+  border-color: var(--color-brand-500);
+  box-shadow: inset 0 0 0 1px var(--color-brand-500);
+}
+
+.mosaicoAncho .ficha {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.mosaicoLista .ficha {
+  padding: var(--spacing-3) var(--spacing-4);
+}
+
+.fichaFoto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  aspect-ratio: 16 / 9;
+}
+
+.mosaicoAncho .fichaFoto {
+  width: 4.5rem;
+}
+
+.fichaFoto img {
+  object-fit: contain;
+}
+
+.fichaSinFoto {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  color: var(--color-brand-500);
+  background: var(--color-brand-100);
+  border-radius: 50%;
+}
+
+.fichaTexto {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fichaNombre {
+  font-family: var(--font-display);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.15;
+  color: var(--color-text-primary);
+}
+
+.fichaUso {
+  font-size: var(--font-size-xs);
+  line-height: 1.3;
+  color: var(--color-text-tertiary);
+}
+
+.fichaPrecio {
+  font-family: var(--font-display);
+  font-size: var(--font-size-base);
+  color: var(--color-brand-600);
+}
+
+.fichaPrecio small {
+  font-family: var(--font-poppins, var(--font-poppins-fallback));
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+/* Paso 2: opciones de texto */
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-2);
+}
+
+.opcion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: var(--spacing-3) var(--spacing-4);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+  color: var(--color-text-primary);
+  background: var(--color-neutral-50);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--border-radius-lg);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.opcion:hover {
+  border-color: var(--color-brand-300);
+  background: var(--color-white);
+}
+
+.opcion:focus-visible,
+.opcion:has(:focus-visible) {
+  outline: 3px solid var(--color-brand-300);
+  outline-offset: 2px;
+}
+
+.opcionActiva,
+.opcionActiva:hover {
+  color: var(--color-brand-600);
+  background: var(--color-brand-50);
+  border-color: var(--color-brand-500);
+  box-shadow: inset 0 0 0 1px var(--color-brand-500);
+}
+
+.radioOculto {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 575px) {
+  /* Planes en celular: dos columnas, foto arriba, sin la versión. */
+  .mosaicoAncho .ficha {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mosaicoAncho .fichaFoto {
+    width: 100%;
+  }
+
+  .mosaicoAncho .fichaUso {
+    display: none;
+  }
+
+  .mosaico:not(.mosaicoAncho, .mosaicoLista) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-1);
+  }
+
+  .mosaico:not(.mosaicoAncho, .mosaicoLista) .fichaUso {
+    display: none;
+  }
+}

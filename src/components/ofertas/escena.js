@@ -1,0 +1,86 @@
+/**
+ * Las opciones del primer paso del formulario, con lo que necesita el
+ * escenario de la portada: foto, nombre y para quién es.
+ *
+ * Se arman en el servidor (los datos de modelos y planes son grandes) y viajan
+ * al navegador ya resueltas, como datos simples.
+ *
+ * "Para quién es" en vez de ficha técnica: es lo que hacen Tesla y Porsche en
+ * sus reservas (investigación del 4-dic-2026, docs/landings-ofertas.md).
+ */
+
+import { getAllModelos, getModelo, getHomeCeroKmCardImage } from "@/data/modelos";
+import { getAllPlanes, extraerModeloBase } from "@/data/planes";
+import { formatPrice } from "@/utils/formatters";
+import { TIPOS_DE_USADO } from "./opciones";
+
+const USO_MODELO = {
+  208: "Hatchback ágil para la ciudad",
+  2008: "SUV compacto para ciudad y ruta",
+  3008: "SUV mediano con tecnología y confort",
+  408: "Fastback de diseño para viajar",
+  5008: "SUV de 7 asientos para la familia",
+  partner: "Utilitario compacto para trabajar",
+  expert: "Furgón mediano de carga",
+  boxer: "Utilitario grande para tu negocio",
+};
+
+const USO_TIPO = {
+  chico: "Fácil de estacionar y económico",
+  sedan: "Baúl grande y viajes cómodos",
+  suv: "Más altura y espacio",
+  pickup: "Para trabajo o campo",
+  stock: "Ya viste uno en la web",
+};
+
+export const NO_SE_0KM = Object.freeze({
+  value: "no-se",
+  label: "Ayudame a elegir",
+  uso: "Un asesor te recomienda según tu uso",
+  imagen: null,
+});
+
+function imagenDe(modelo) {
+  const img = getHomeCeroKmCardImage(modelo);
+  return img ? { url: img.url, alt: img.alt } : null;
+}
+
+function opciones0km() {
+  return [
+    ...getAllModelos().map((m) => ({
+      value: m.slug,
+      label: `Peugeot ${m.nombre}`,
+      uso: USO_MODELO[m.slug] || "",
+      imagen: imagenDe(m),
+    })),
+    NO_SE_0KM,
+  ];
+}
+
+function opcionesPlanes() {
+  return [
+    ...getAllPlanes().map((p) => ({
+      value: p.id,
+      label: p.plan,
+      uso: p.modelos[0],
+      precio: formatPrice(p.cuotas_desde),
+      imagen: imagenDe(getModelo(extraerModeloBase(p.modelos[0]))),
+    })),
+    { ...NO_SE_0KM, label: "Todavía no sé", uso: "Te ayudamos a elegir el plan" },
+  ];
+}
+
+function opcionesUsados() {
+  return TIPOS_DE_USADO.map((t) => ({ ...t, uso: USO_TIPO[t.value] || "", imagen: null }));
+}
+
+const POR_VARIANTE = {
+  "0km": opciones0km,
+  "plan-ahorro": opcionesPlanes,
+  usados: opcionesUsados,
+};
+
+/** Opciones del primer paso de una variante, listas para el navegador. */
+export function opcionesEscena(variante) {
+  return POR_VARIANTE[variante]?.() ?? [];
+}

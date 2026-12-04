@@ -58,3 +58,22 @@ describe("variantes", () => {
     expect(MODELOS_0KM.at(-1).label).toBe("Todavía no sé");
   });
 });
+
+describe("pasos del formulario", () => {
+  it("cada dato del esquema se pide en algún paso (nada se pierde al partirlo)", async () => {
+    const { PASOS } = await import("../pasos");
+    const { ofertaSchema, VARIANTES_CON_FORMULARIO } = await import("@/schemas/ofertaSchema");
+    for (const variante of VARIANTES_CON_FORMULARIO) {
+      const pedidos = PASOS[variante].flatMap((p) => p.campos);
+      const esquema = Object.keys(ofertaSchema(variante).shape ?? ofertaSchema(variante)._def.schema.shape);
+      expect(new Set(pedidos)).toEqual(new Set(esquema));
+    }
+  });
+
+  it("sabe a qué paso volver si falla un dato al enviar", async () => {
+    const { pasoDeCampo } = await import("../pasos");
+    expect(pasoDeCampo("0km", "modelo")).toBe(0);
+    expect(pasoDeCampo("plan-ahorro", "cuota")).toBe(1);
+    expect(pasoDeCampo("usados", "celular")).toBe(2);
+  });
+});

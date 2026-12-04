@@ -1,0 +1,214 @@
+/* Portada "showroom": escenario oscuro con el auto elegido y el formulario. */
+
+.escenario {
+  position: relative;
+  overflow: hidden;
+  padding: calc(var(--spacing-6) * 1.5) 0 calc(var(--spacing-6) * 2.5);
+  color: var(--color-text-inverse);
+  background:
+    radial-gradient(ellipse 60% 55% at 32% 58%, var(--color-brand-600) 0%, transparent 70%),
+    linear-gradient(180deg, var(--color-brand-900) 0%, var(--color-brand-800) 100%);
+}
+
+.interior {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: calc(var(--spacing-6) * 2);
+  /* Arriba y no centrado: al cambiar de paso el formulario cambia de alto y
+     el título no tiene que moverse. */
+  align-items: start;
+}
+
+.columna {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sobretitulo {
+  margin: 0 0 var(--spacing-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-brand-300);
+}
+
+.titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-hero-xl);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* El auto, con piso y sombra. Cambia con animación al elegir otro. */
+.auto {
+  margin: var(--spacing-6) 0 0;
+  animation: entrada var(--transition-medium) both;
+}
+
+.autoFoto {
+  position: relative;
+  width: 112%;
+  margin-left: -6%;
+  aspect-ratio: 16 / 9;
+}
+
+.autoFoto::after {
+  content: "";
+  position: absolute;
+  right: 8%;
+  bottom: 9%;
+  left: 8%;
+  z-index: -1;
+  height: 14%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent);
+}
+
+.autoFoto img {
+  object-fit: contain;
+}
+
+.autoTexto {
+  display: grid;
+  gap: var(--spacing-1);
+  padding-left: var(--spacing-1);
+  border-left: 3px solid var(--color-brand-400);
+  padding-inline-start: var(--spacing-3);
+}
+
+.autoNombre {
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  text-transform: uppercase;
+}
+
+.autoUso {
+  font-size: var(--font-size-sm);
+  color: var(--color-brand-200);
+}
+
+.autoPrecio {
+  margin-top: var(--spacing-2);
+  font-family: var(--font-display);
+  font-size: var(--font-hero-lg);
+  line-height: 1;
+}
+
+.autoPrecio small {
+  display: block;
+  margin-bottom: var(--spacing-1);
+  font-family: var(--font-poppins, var(--font-poppins-fallback));
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand-300);
+}
+
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Beneficios en una línea, debajo del auto */
+.beneficios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2) var(--spacing-5);
+  margin: var(--spacing-6) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+  color: var(--color-brand-100);
+}
+
+.beneficios li::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: var(--spacing-2);
+  vertical-align: middle;
+  background: var(--color-brand-400);
+  border-radius: 50%;
+}
+
+/* Usados: sin auto, las garantías ocupan el escenario */
+.garantias {
+  display: grid;
+  gap: var(--spacing-4);
+  margin: calc(var(--spacing-6) * 1.5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.garantias li {
+  padding-left: var(--spacing-4);
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  line-height: 1.1;
+  text-transform: uppercase;
+  border-left: 3px solid var(--color-brand-400);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auto {
+    animation: none;
+  }
+}
+
+@media (max-width: 991px) {
+  .autoFoto {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .interior {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-6);
+  }
+}
+
+@media (max-width: 767px) {
+  .escenario {
+    padding: var(--spacing-5) 0 var(--spacing-6);
+  }
+
+  .auto {
+    margin-top: var(--spacing-3);
+  }
+
+  .autoNombre {
+    font-size: var(--font-size-xl);
+  }
+
+  /* En celular la ficha del formulario ya dice para quién es. */
+  .autoUso {
+    display: none;
+  }
+
+  .autoPrecio {
+    font-size: var(--font-size-2xl);
+  }
+
+  .beneficios {
+    display: none;
+  }
+
+  .garantias {
+    margin-top: var(--spacing-5);
+    gap: var(--spacing-2);
+  }
+
+  .garantias li {
+    font-size: var(--font-size-xl);
+  }
+}

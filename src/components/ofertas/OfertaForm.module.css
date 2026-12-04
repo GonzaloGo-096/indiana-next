@@ -1,73 +1,4 @@
-.formulario {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-4);
-  padding: var(--spacing-6);
-  background: var(--color-white);
-  color: var(--color-text-primary);
-  border-radius: var(--border-radius-xl);
-  box-shadow: var(--shadow-xl);
-  scroll-margin-top: var(--spacing-6);
-}
-
-.titulo {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-bold);
-  text-transform: uppercase;
-  color: var(--color-brand-500);
-}
-
-.bajada {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
-}
-
-.asesores {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-3);
-  padding: var(--spacing-3);
-  background: var(--color-brand-50);
-  border-radius: var(--border-radius-md);
-  font-size: var(--font-size-xs);
-  color: var(--color-text-secondary);
-}
-
-.asesores p {
-  margin: 0;
-}
-
-.asesores strong {
-  color: var(--color-text-primary);
-}
-
-.avatares {
-  display: flex;
-  flex-shrink: 0;
-}
-
-/* Lugar de las fotos de los asesores (pendientes de Indiana). */
-.avatares span {
-  width: 2rem;
-  height: 2rem;
-  margin-left: calc(var(--spacing-2) * -1);
-  border: 2px solid var(--color-white);
-  border-radius: 50%;
-  background: var(--color-brand-200);
-}
-
-.avatares span:first-child {
-  margin-left: 0;
-}
-
-.fila {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-3);
-}
+/* Campos sueltos del formulario (campos.jsx). La estructura de pasos está en Pasos.module.css. */
 
 .campo {
   display: flex;
@@ -93,7 +24,7 @@
 
 .input {
   width: 100%;
-  min-height: 2.75rem;
+  min-height: 3rem;
   padding: var(--spacing-2) var(--spacing-3);
   font: inherit;
   font-size: var(--font-size-base);
@@ -104,8 +35,12 @@
   transition: border-color var(--transition-fast);
 }
 
+.input:hover {
+  border-color: var(--color-neutral-400);
+}
+
 .input:focus {
-  outline: 2px solid var(--color-brand-500-rgba-30);
+  outline: 3px solid var(--color-brand-500-rgba-30);
   border-color: var(--color-brand-500);
 }
 
@@ -140,8 +75,13 @@
     background var(--transition-fast);
 }
 
+.botonOpcion:hover {
+  border-color: var(--color-brand-300);
+}
+
 .botonOpcion:has(:focus-visible) {
-  outline: 2px solid var(--color-brand-500-rgba-30);
+  outline: 3px solid var(--color-brand-300);
+  outline-offset: 2px;
 }
 
 .botonOpcionActiva {
@@ -155,85 +95,4 @@
   position: absolute;
   opacity: 0;
   pointer-events: none;
-}
-
-.casilla {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-primary);
-  cursor: pointer;
-}
-
-.casilla input {
-  width: 1.125rem;
-  height: 1.125rem;
-  accent-color: var(--color-brand-500);
-}
-
-.trampa {
-  position: absolute;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.errorEnvio {
-  margin: 0;
-  padding: var(--spacing-3);
-  font-size: var(--font-size-sm);
-  color: var(--color-error-700);
-  background: var(--color-error-50);
-  border: 1px solid var(--color-error-200);
-  border-radius: var(--border-radius-md);
-}
-
-.enviar {
-  min-height: 3rem;
-  font: inherit;
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-white);
-  background: var(--color-brand-500);
-  border: 0;
-  border-radius: var(--border-radius-md);
-  cursor: pointer;
-  transition: background var(--transition-fast);
-}
-
-.enviar:hover {
-  background: var(--color-brand-600);
-}
-
-.enviar:focus-visible {
-  outline: 3px solid var(--color-brand-300);
-  outline-offset: 2px;
-}
-
-.botonOpcion:hover {
-  border-color: var(--color-brand-300);
-}
-
-.enviar:disabled {
-  opacity: 0.7;
-  cursor: wait;
-}
-
-.privacidad {
-  margin: 0;
-  font-size: var(--font-size-xs);
-  text-align: center;
-  color: var(--color-text-tertiary);
-}
-
-@media (max-width: 575px) {
-  .formulario {
-    padding: var(--spacing-4);
-  }
-
-  .fila {
-    grid-template-columns: 1fr;
-  }
 }

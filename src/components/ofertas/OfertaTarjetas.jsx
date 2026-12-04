@@ -17,7 +17,8 @@ import { sinVendidos } from "@/utils/vehicleEstado";
 import { formatPrice, formatKilometraje, formatYear } from "@/utils/formatters";
 import { createLogger } from "@/lib/logger";
 import CotizarButton from "./CotizarButton";
-import styles from "./OfertaLanding.module.css";
+import base from "./OfertaLanding.module.css";
+import styles from "./Tarjetas.module.css";
 
 const log = createLogger("ofertas:tarjetas");
 const USADOS_EN_LANDING = 6;
@@ -107,9 +108,9 @@ export default async function OfertaTarjetas({ variante, titulo }) {
   if (!tarjetas || tarjetas.length === 0) return null;
 
   return (
-    <section className={styles.seccion} aria-labelledby="tarjetas-titulo">
+    <section className={base.seccion} aria-labelledby="tarjetas-titulo">
       <div className="container">
-        <h2 id="tarjetas-titulo" className={styles.seccionTitulo}>
+        <h2 id="tarjetas-titulo" className={base.seccionTitulo}>
           {titulo}
         </h2>
         <ul className={styles.tarjetas}>{tarjetas}</ul>

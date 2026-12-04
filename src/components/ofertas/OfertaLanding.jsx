@@ -10,7 +10,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { CONFIANZA, PASOS_LANDING } from "./variantes";
 import { ID_FORMULARIO } from "./elegir";
-import OfertaForm from "./OfertaForm";
+import Escenario from "./Escenario";
+import { opcionesEscena } from "./escena";
 import OfertaTarjetas from "./OfertaTarjetas";
 import BarraCelular from "./BarraCelular";
 import styles from "./OfertaLanding.module.css";
@@ -30,25 +31,6 @@ export function Encabezado({ conBoton = true }) {
         )}
       </div>
     </header>
-  );
-}
-
-function Portada({ v }) {
-  return (
-    <section className={styles.portada}>
-      <div className={`container ${styles.portadaInterior}`}>
-        <div className={styles.portadaTexto}>
-          <p className={styles.sobretitulo}>Concesionario oficial Peugeot · Tucumán</p>
-          <h1 className={styles.portadaTitulo}>{v.subtitulo}</h1>
-          <ul className={styles.beneficios}>
-            {v.beneficios.map((b) => (
-              <li key={b}>{b}</li>
-            ))}
-          </ul>
-        </div>
-        <OfertaForm variante={v.slug} titulo={v.titulo} bajada={v.bajada} boton={v.boton} />
-      </div>
-    </section>
   );
 }
 
@@ -161,7 +143,7 @@ export default function OfertaLanding({ variante }) {
     <>
       <Encabezado />
       <main>
-        <Portada v={v} />
+        <Escenario v={v} opciones={opcionesEscena(v.slug)} />
         <Confianza />
         <OfertaTarjetas variante={v.slug} titulo={v.tarjetasTitulo} />
         <Pasos titulo="Cómo funciona" pasos={PASOS_LANDING} />

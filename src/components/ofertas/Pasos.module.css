@@ -1,0 +1,211 @@
+/* Formulario en pasos de las landings (OfertaForm, Eleccion, PasoDatos, Resumen). */
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: calc(var(--spacing-6) * 1.25);
+  color: var(--color-text-primary);
+  background: var(--color-white);
+  border-radius: var(--border-radius-2xl);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
+  scroll-margin-top: calc(var(--spacing-6) * 3);
+}
+
+/* En escritorio, alto mínimo parecido al del primer paso: así la portada no
+   salta al avanzar. */
+@media (min-width: 992px) {
+  .formulario {
+    min-height: 40rem;
+  }
+
+  .acciones {
+    margin-top: auto;
+  }
+}
+
+/* Cabecera: dónde estoy */
+.cabecera {
+  display: grid;
+  gap: var(--spacing-2);
+}
+
+.etiqueta {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.progreso {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progreso li {
+  height: 4px;
+  background: var(--color-neutral-200);
+  border-radius: 2px;
+  transition: background var(--transition-normal);
+}
+
+.progreso .progresoHecho {
+  background: var(--color-brand-500);
+}
+
+.pregunta {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--color-brand-600);
+}
+
+.pregunta:focus {
+  outline: none;
+}
+
+.ayuda {
+  margin: calc(var(--spacing-2) * -1) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Paso 3 */
+.fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-3);
+}
+
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resumenItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-1) var(--spacing-3);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-600);
+  background: var(--color-brand-50);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.resumenItem:focus-visible {
+  outline: 3px solid var(--color-brand-300);
+  outline-offset: 2px;
+}
+
+.resumenCambiar {
+  font-weight: var(--font-weight-normal);
+  text-decoration: underline;
+  color: var(--color-text-secondary);
+}
+
+/* Acciones */
+.acciones {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.siguiente,
+.volver {
+  min-height: 3.25rem;
+  padding: 0 var(--spacing-5);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.siguiente {
+  flex: 1;
+  color: var(--color-white);
+  background: var(--color-brand-500);
+  border: 0;
+}
+
+.siguiente:hover {
+  background: var(--color-brand-600);
+}
+
+.siguiente:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.volver {
+  color: var(--color-text-secondary);
+  background: var(--color-white);
+  border: 1px solid var(--color-neutral-300);
+}
+
+.volver:hover {
+  border-color: var(--color-neutral-400);
+}
+
+.siguiente:focus-visible,
+.volver:focus-visible {
+  outline: 3px solid var(--color-brand-300);
+  outline-offset: 2px;
+}
+
+.error {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-error-600);
+}
+
+.errorEnvio {
+  margin: 0;
+  padding: var(--spacing-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-error-700);
+  background: var(--color-error-50);
+  border: 1px solid var(--color-error-200);
+  border-radius: var(--border-radius-md);
+}
+
+.privacidad {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  text-align: center;
+  color: var(--color-text-tertiary);
+}
+
+.trampa {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 575px) {
+  .formulario {
+    padding: var(--spacing-5) var(--spacing-4);
+  }
+
+  .fila {
+    grid-template-columns: 1fr;
+  }
+}

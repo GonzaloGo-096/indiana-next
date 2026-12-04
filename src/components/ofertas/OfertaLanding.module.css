@@ -1,6 +1,5 @@
 /* Foco de teclado visible en todo lo clickeable de la landing */
 .encabezadoBoton:focus-visible,
-.tarjetaBoton:focus-visible,
 .cierreBoton:focus-visible,
 .pregunta summary:focus-visible,
 .sede a:focus-visible,
@@ -16,7 +15,7 @@
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  background: var(--color-brand-800);
+  background: var(--color-brand-900);
 }
 
 .encabezadoInterior {
@@ -44,68 +43,6 @@
 
 .encabezadoBoton:hover {
   background: var(--color-brand-50);
-}
-
-/* Portada: texto a la izquierda, formulario a la derecha (en celular, debajo) */
-.portada {
-  padding: var(--spacing-6) 0 calc(var(--spacing-6) * 2);
-  color: var(--color-text-inverse);
-  background: linear-gradient(160deg, var(--color-brand-800), var(--color-brand-500));
-}
-
-.portadaInterior {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: calc(var(--spacing-6) * 1.5);
-  align-items: start;
-}
-
-.portadaTexto {
-  align-self: center;
-}
-
-.sobretitulo {
-  margin: 0 0 var(--spacing-3);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-brand-200);
-}
-
-.portadaTitulo {
-  margin: 0 0 var(--spacing-6);
-  font-family: var(--font-display);
-  font-size: var(--font-hero-xl);
-  line-height: 1.05;
-  text-transform: uppercase;
-}
-
-.beneficios {
-  display: grid;
-  gap: var(--spacing-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.beneficios li {
-  display: flex;
-  gap: var(--spacing-2);
-  align-items: center;
-}
-
-.beneficios li::before {
-  content: "✓";
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 1.375rem;
-  height: 1.375rem;
-  font-size: var(--font-size-xs);
-  color: var(--color-brand-500);
-  background: var(--color-white);
-  border-radius: 50%;
 }
 
 /* Datos de confianza */
@@ -137,89 +74,6 @@
   font-size: var(--font-size-2xl);
   text-transform: uppercase;
   color: var(--color-brand-500);
-}
-
-/* Tarjetas */
-.tarjetas {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: var(--spacing-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tarjeta {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--card-border-radius);
-}
-
-.tarjetaImagen {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  background: var(--color-surface-subtle);
-}
-
-.tarjetaImagen img {
-  object-fit: contain;
-}
-
-.tarjetaCuerpo {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--spacing-2);
-  padding: var(--spacing-4);
-}
-
-.tarjetaTitulo {
-  margin: 0;
-  font-size: var(--font-size-lg);
-  color: var(--color-text-primary);
-}
-
-.tarjetaDetalle {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
-}
-
-.tarjetaPrecio {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--font-size-xl);
-  color: var(--color-brand-600);
-}
-
-.tarjetaPrecio span {
-  display: block;
-  font-family: var(--font-poppins, var(--font-poppins-fallback));
-  font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
-}
-
-.tarjetaBoton {
-  margin-top: auto;
-  min-height: 2.5rem;
-  font: inherit;
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-brand-500);
-  background: var(--color-white);
-  border: 1px solid var(--color-brand-500);
-  border-radius: var(--border-radius-md);
-  cursor: pointer;
-  transition:
-    color var(--transition-fast),
-    background var(--transition-fast);
-}
-
-.tarjetaBoton:hover {
-  color: var(--color-white);
-  background: var(--color-brand-500);
 }
 
 /* Pasos */
@@ -384,14 +238,9 @@
 }
 
 @media (max-width: 767px) {
-  .portadaInterior,
   .pasos,
   .sedes {
     grid-template-columns: 1fr;
-  }
-
-  .portadaTexto {
-    padding-top: 0;
   }
 
   .confianzaLista {
@@ -401,19 +250,6 @@
 
   .encabezadoBoton {
     display: none;
-  }
-
-  .tarjetas {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--spacing-3);
-  }
-
-  .tarjetaCuerpo {
-    padding: var(--spacing-3);
-  }
-
-  .tarjetaTitulo {
-    font-size: var(--font-size-base);
   }
 
   .pie {
