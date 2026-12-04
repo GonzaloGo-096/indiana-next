@@ -31,6 +31,9 @@ Los datos empiezan el 5 de noviembre de 2026.
   empieza o termina a mitad de semana, esa barra tiene menos días y sale más baja. No es una caída.
 - **Personas por semana:** quien entra en dos semanas cuenta en las dos. Por eso las barras
   suman más que el total del mes.
+- **Flechas de "Semana a semana":** arriba de cada semana completa está el cambio contra la
+  semana anterior. Verde si sube, rojo si baja. Las semanas incompletas dicen "Semana incompleta"
+  y no se comparan.
 
 ## Cada cuánto se actualiza
 

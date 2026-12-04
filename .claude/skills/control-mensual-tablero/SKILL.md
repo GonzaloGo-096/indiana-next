@@ -95,6 +95,15 @@ Cada toque de WhatsApp o teléfono crea un "contacto". Los dos números tienen q
 - **Hoja "Semana a semana"** (después de Resumen): los gráficos se acomodan solos al período.
   Reescribir la nota del pie: qué semanas quedan incompletas (primera y última, con sus días)
   y cualquier día sin datos. Sacar la línea del 23-nov cuando ese día ya no esté en el período.
+  - Las flechas de arriba de las barras son **tarjetas con fechas fijas propias** (no siguen el período).
+    Cada mes, en modo edición, a cada tarjeta: Configuración → período predeterminado personalizado →
+    la semana completa que le toca (de lunes a domingo). La comparación queda en "período anterior",
+    que es la semana de antes. Hay una tarjeta por semana completa, en los dos gráficos.
+  - Arriba de la primera y la última barra va el texto gris "Semana incompleta" si esa semana no
+    tiene los 7 días dentro del mes. Si una semana pasa a estar completa, borrar el texto y copiar una tarjeta.
+  - Controlar a mano una flecha: (barra nueva − barra anterior) ÷ barra anterior. Tiene que dar lo mismo.
+  - El gráfico de personas usa el campo **"Semana ISO del año ISO"** de Analytics, no la fecha con
+    granularidad de semana: esa suma las personas de cada día y las infla.
 - Abrir la hoja "Tiempo por página" en modo vista y tocar ⋮ → **Actualizar datos**. Esperar unos 15 segundos.
 - Los números nuevos tienen que verse en las dos tablas.
 - Cambiar las fechas en la nota del pie de "Tiempo por página": "Tiempo: Analytics, del 5 de noviembre al …" y "Velocidad: PageSpeed, 28 días hasta …".
