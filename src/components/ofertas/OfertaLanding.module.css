@@ -1,3 +1,16 @@
+/* Foco de teclado visible en todo lo clickeable de la landing */
+.encabezadoBoton:focus-visible,
+.tarjetaBoton:focus-visible,
+.cierreBoton:focus-visible,
+.pregunta summary:focus-visible,
+.sede a:focus-visible,
+.pie a:focus-visible,
+.barraPrincipal:focus-visible,
+.barraSecundaria:focus-visible {
+  outline: 3px solid var(--color-brand-300);
+  outline-offset: 2px;
+}
+
 /* Encabezado: logo y botón al formulario */
 .encabezado {
   position: sticky;
@@ -26,6 +39,11 @@
   text-decoration: none;
   background: var(--color-white);
   border-radius: var(--border-radius-md);
+  transition: background var(--transition-fast);
+}
+
+.encabezadoBoton:hover {
+  background: var(--color-brand-50);
 }
 
 /* Portada: texto a la izquierda, formulario a la derecha (en celular, debajo) */
@@ -43,7 +61,7 @@
 }
 
 .portadaTexto {
-  padding-top: var(--spacing-6);
+  align-self: center;
 }
 
 .sobretitulo {
@@ -147,7 +165,7 @@
 }
 
 .tarjetaImagen img {
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .tarjetaCuerpo {
@@ -170,6 +188,20 @@
   color: var(--color-text-secondary);
 }
 
+.tarjetaPrecio {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  color: var(--color-brand-600);
+}
+
+.tarjetaPrecio span {
+  display: block;
+  font-family: var(--font-poppins, var(--font-poppins-fallback));
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
 .tarjetaBoton {
   margin-top: auto;
   min-height: 2.5rem;
@@ -180,6 +212,9 @@
   border: 1px solid var(--color-brand-500);
   border-radius: var(--border-radius-md);
   cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast);
 }
 
 .tarjetaBoton:hover {
@@ -239,8 +274,36 @@
 }
 
 .pregunta summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-3);
   font-weight: var(--font-weight-semibold);
+  list-style: none;
   cursor: pointer;
+}
+
+.pregunta summary::-webkit-details-marker {
+  display: none;
+}
+
+.pregunta summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--color-brand-500);
+  border-bottom: 2px solid var(--color-brand-500);
+  transform: rotate(45deg);
+  transition: transform var(--transition-fast);
+}
+
+.pregunta[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.pregunta:hover {
+  border-color: var(--color-brand-200);
 }
 
 .pregunta p {
@@ -338,6 +401,19 @@
 
   .encabezadoBoton {
     display: none;
+  }
+
+  .tarjetas {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-3);
+  }
+
+  .tarjetaCuerpo {
+    padding: var(--spacing-3);
+  }
+
+  .tarjetaTitulo {
+    font-size: var(--font-size-base);
   }
 
   .pie {

@@ -9,8 +9,8 @@
 
 import Image from "next/image";
 import { unstable_rethrow } from "next/navigation";
-import { getAllModelos, getHomeCeroKmCardImage } from "@/data/modelos";
-import { getAllPlanes } from "@/data/planes";
+import { getAllModelos, getModelo, getHomeCeroKmCardImage } from "@/data/modelos";
+import { getAllPlanes, extraerModeloBase } from "@/data/planes";
 import { vehiclesService } from "@/lib/services/vehiclesApi.server";
 import { mapVehiclesPage } from "@/lib/mappers/vehicleMapper";
 import { sinVendidos } from "@/utils/vehicleEstado";
@@ -22,7 +22,7 @@ import styles from "./OfertaLanding.module.css";
 const log = createLogger("ofertas:tarjetas");
 const USADOS_EN_LANDING = 6;
 
-function Tarjeta({ imagen, titulo, detalle, valores }) {
+function Tarjeta({ imagen, titulo, detalle, precio, valores }) {
   return (
     <li className={styles.tarjeta}>
       <div className={styles.tarjetaImagen}>
@@ -33,6 +33,11 @@ function Tarjeta({ imagen, titulo, detalle, valores }) {
       <div className={styles.tarjetaCuerpo}>
         <h3 className={styles.tarjetaTitulo}>{titulo}</h3>
         {detalle && <p className={styles.tarjetaDetalle}>{detalle}</p>}
+        {precio && (
+          <p className={styles.tarjetaPrecio}>
+            <span>Cuota desde</span> {precio}
+          </p>
+        )}
         <CotizarButton valores={valores} className={styles.tarjetaBoton} />
       </div>
     </li>
@@ -54,8 +59,11 @@ function tarjetasPlanes() {
   return getAllPlanes().map((p) => (
     <Tarjeta
       key={p.id}
+      // La foto es la del modelo del plan, la misma que en las tarjetas de 0km.
+      imagen={getHomeCeroKmCardImage(getModelo(extraerModeloBase(p.modelos[0])))}
       titulo={p.plan}
-      detalle={`${p.modelos[0]} · Cuotas desde ${formatPrice(p.cuotas_desde)}`}
+      detalle={p.modelos[0]}
+      precio={formatPrice(p.cuotas_desde)}
       valores={{ plan: p.id }}
     />
   ));

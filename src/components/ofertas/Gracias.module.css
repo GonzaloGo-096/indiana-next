@@ -54,3 +54,8 @@
 .whatsapp:hover {
   background: var(--color-success-700);
 }
+
+.whatsapp:focus-visible {
+  outline: 3px solid var(--color-success-200);
+  outline-offset: 2px;
+}

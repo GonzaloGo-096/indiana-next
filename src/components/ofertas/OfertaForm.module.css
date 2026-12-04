@@ -140,7 +140,7 @@
     background var(--transition-fast);
 }
 
-.botonOpcion:focus-within {
+.botonOpcion:has(:focus-visible) {
   outline: 2px solid var(--color-brand-500-rgba-30);
 }
 
@@ -205,6 +205,15 @@
 
 .enviar:hover {
   background: var(--color-brand-600);
+}
+
+.enviar:focus-visible {
+  outline: 3px solid var(--color-brand-300);
+  outline-offset: 2px;
+}
+
+.botonOpcion:hover {
+  border-color: var(--color-brand-300);
 }
 
 .enviar:disabled {
