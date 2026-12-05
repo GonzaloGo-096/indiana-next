@@ -1,6 +1,6 @@
 /**
  * Un texto con una parte resaltada: la promesa que tiene que leerse aunque
- * el resto se hojee ("un asesor de Indiana te acompaña personalmente").
+ * el resto se hojee ("un asesor de Indiana te contacta").
  */
 
 /** Parte el texto alrededor del destacado; null si no lo contiene. */

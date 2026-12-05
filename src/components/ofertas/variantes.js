@@ -51,13 +51,13 @@ export const VARIANTES = Object.freeze({
     origenTecnom: "Web Indiana | Form. Leads-0KM",
     whatsappMensaje: "Hola, dejé mis datos en la web por un 0km",
     titulo: "Pedí tu cotización",
-    subtitulo: "Tu Peugeot 0 km, en 3 simples pasos",
+    subtitulo: "Contanos qué modelo buscás y te asesoramos personalmente",
     // La bajada y la flecha cuentan qué pasa después: unas preguntas y un
     // asesor que acompaña. Sin "dejanos tus datos": el formulario se
     // presenta como el comienzo de una charla, no como un trámite.
     bajada:
-      "Elegís el modelo, nos contás qué forma de compra te conviene y un asesor de Indiana te acompaña personalmente en toda la decisión.",
-    destacado: "un asesor de Indiana te acompaña personalmente",
+      "Elegís el modelo y la forma de compra, y un asesor de Indiana te contacta por WhatsApp, llamada o mail.",
+    destacado: "un asesor de Indiana te contacta",
     invitacion: "Empezar",
     invitacionDetalle: "Menos de un minuto · sin compromiso",
     boton: "Quiero que me asesoren",
@@ -89,10 +89,10 @@ export const VARIANTES = Object.freeze({
     whatsappMensaje: "Hola, dejé mis datos en la web por un plan de ahorro",
     titulo: "Consultá tu plan",
     // Mismo esquema que 0km y usados (5-dic-2026)
-    subtitulo: "Tu Peugeot en cuotas, en 3 simples pasos",
+    subtitulo: "Contanos qué plan buscás y te asesoramos personalmente",
     bajada:
-      "Elegís el plan, nos contás qué cuota te queda cómoda y un asesor de Indiana te acompaña personalmente hasta que tengas tu auto.",
-    destacado: "un asesor de Indiana te acompaña personalmente",
+      "Elegís el plan y la cuota que te queda cómoda, y un asesor de Indiana te contacta por WhatsApp, llamada o mail.",
+    destacado: "un asesor de Indiana te contacta",
     invitacion: "Empezar",
     invitacionDetalle: "Menos de un minuto · sin compromiso",
     boton: "Quiero que me asesoren",
@@ -126,10 +126,10 @@ export const VARIANTES = Object.freeze({
     titulo: "Contanos qué buscás",
     // Mismo esquema que 0km (5-dic-2026). Sin "presupuesto": el formulario
     // no lo pregunta; lo charla el asesor.
-    subtitulo: "Tu próximo usado, en 3 simples pasos",
+    subtitulo: "Contanos qué auto buscás y te asesoramos personalmente",
     bajada:
-      "Elegís qué tipo de auto buscás, nos contás cómo pensás comprarlo y un asesor de Indiana te acompaña personalmente a encontrar el indicado.",
-    destacado: "un asesor de Indiana te acompaña personalmente",
+      "Elegís el tipo de auto y la forma de compra, y un asesor de Indiana te contacta por WhatsApp, llamada o mail.",
+    destacado: "un asesor de Indiana te contacta",
     invitacion: "Empezar",
     invitacionDetalle: "Menos de un minuto · sin compromiso",
     boton: "Quiero que me asesoren",
