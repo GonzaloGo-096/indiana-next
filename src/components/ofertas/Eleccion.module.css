@@ -19,11 +19,26 @@
   cursor: pointer;
   transition:
     border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
+    box-shadow var(--transition-smooth),
+    transform var(--transition-smooth);
 }
 
-.ficha:hover {
-  border-color: var(--color-neutral-400);
+@media (hover: hover) {
+  .ficha:hover {
+    border-color: var(--color-brand-200);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .opcion:hover {
+    background: var(--color-brand-50);
+    border-color: var(--color-brand-300);
+  }
+}
+
+.ficha:active,
+.opcion:active {
+  transform: scale(0.98);
 }
 
 .ficha:has(:focus-visible) {
@@ -171,7 +186,7 @@
 .opcion {
   position: relative;
   display: flex;
-  min-height: 3.5rem;
+  min-height: 4rem;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   line-height: 1.3;
@@ -182,11 +197,10 @@
   cursor: pointer;
   text-align: left;
   font-family: inherit;
-  transition: border-color var(--transition-fast);
-}
-
-.opcion:hover {
-  border-color: var(--color-neutral-400);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .opcion:has(:focus-visible),
@@ -198,6 +212,13 @@
 .opcionActiva {
   border-color: var(--color-brand-500);
   box-shadow: inset 0 0 0 1px var(--color-brand-500);
+}
+
+/* Escritorio: una debajo de la otra, llenan el alto fijo del formulario */
+@media (min-width: 992px) {
+  .opciones {
+    grid-template-columns: 1fr;
+  }
 }
 
 .radioOculto {

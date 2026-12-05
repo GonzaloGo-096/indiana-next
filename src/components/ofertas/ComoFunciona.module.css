@@ -1,6 +1,6 @@
 /*
- * Paso a paso: tres fotos verticales escalonadas, con el número del paso
- * calado encima. En celular se deslizan de costado.
+ * Paso a paso: tres ilustraciones animadas escalonadas, con el número del
+ * paso calado encima. En celular se deslizan de costado.
  */
 
 .seccion {
@@ -81,51 +81,39 @@
   aspect-ratio: 4 / 5;
   margin: 0 0 var(--spacing-5);
   overflow: hidden;
-  background: var(--color-neutral-900);
-  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: calc(var(--border-radius-sm) * 2);
+  transition:
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth);
 }
 
-/* scale y translate van separados: el scroll mueve la foto (translate) y el
-   mouse la acerca (scale) sin pisarse. */
-.foto img {
-  object-fit: cover;
-  scale: 1.18;
-  transition: scale var(--transition-slow);
+@media (hover: hover) {
+  .paso:hover .foto {
+    box-shadow: var(--shadow-xl);
+    transform: translateY(-4px);
+  }
 }
 
-.paso:hover .foto img {
-  scale: 1.26;
-}
-
-.foto::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    0deg,
-    color-mix(in srgb, var(--color-neutral-900) 70%, transparent) 0%,
-    transparent 45%
-  );
-}
-
-/* Número calado: solo el contorno, en blanco */
+/* Número calado: solo el contorno, arriba a la izquierda */
 .numero {
   position: absolute;
-  bottom: var(--spacing-3);
-  left: var(--spacing-5);
+  top: var(--spacing-2);
+  left: var(--spacing-4);
   z-index: 1;
   font-family: var(--font-poppins, var(--font-poppins-fallback));
-  font-size: clamp(4rem, 8vw, 7rem);
+  font-size: clamp(3rem, 4.5vw, 4rem);
   font-weight: var(--font-weight-semibold);
   line-height: 1;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--color-white);
+  -webkit-text-stroke: 1.5px var(--color-brand-300);
   transition: color var(--transition-smooth);
 }
 
 .paso:hover .numero {
-  color: var(--color-white);
+  color: var(--color-brand-500);
+  -webkit-text-stroke-color: var(--color-brand-500);
 }
 
 .pasoTitulo {
@@ -152,11 +140,6 @@
       animation-range: entry 60% cover 70%;
     }
 
-    .foto img {
-      animation: desplazar linear both;
-      animation-timeline: view();
-    }
-
     .paso {
       animation: revelar linear both;
       animation-timeline: view();
@@ -175,32 +158,15 @@
   }
 }
 
-@keyframes desplazar {
-  from {
-    translate: 0 -7%;
-  }
-
-  to {
-    translate: 0 7%;
-  }
-}
-
 @keyframes revelar {
   from {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(20px) scale(0.98);
   }
 
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .foto img,
-  .paso:hover .foto img {
-    scale: 1;
   }
 }
 
@@ -233,9 +199,5 @@
 
   .paso:nth-child(n) {
     margin-top: 0;
-  }
-
-  .numero {
-    font-size: 4rem;
   }
 }

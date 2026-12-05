@@ -12,6 +12,7 @@ import { CAMPO_TRAMPA } from "./consulta";
 import { useEnvio } from "./useEnvio";
 import { EVENTO_ELEGIR, ID_FORMULARIO } from "./elegir";
 import styles from "./Pasos.module.css";
+import botones from "./Acciones.module.css";
 
 // Lo justo para ver la opción marcada antes de pasar al paso siguiente.
 const PAUSA_AL_ELEGIR_MS = 220;
@@ -237,44 +238,50 @@ export default function OfertaForm({
         </p>
       )}
 
-      <div className={styles.acciones}>
+      <div className={botones.acciones}>
         {paso > 0 && (
           <button
             type="button"
-            className={styles.volver}
+            className={botones.volver}
             onClick={() => irA(paso - 1)}
           >
-            <span aria-hidden="true">←</span> Volver
+            <span className={botones.flechaVolver} aria-hidden="true">
+              ←
+            </span>{" "}
+            Volver
           </button>
         )}
         {ultimo ? (
           <button
             type="submit"
-            className={styles.siguiente}
+            className={botones.siguiente}
             disabled={enviando}
           >
             {enviando ? "Enviando..." : boton}
             {!enviando && (
-              <span className={styles.flecha} aria-hidden="true">
+              <span className={botones.flecha} aria-hidden="true">
                 →
               </span>
             )}
           </button>
         ) : (
-          <button type="button" className={styles.siguiente} onClick={avanzar}>
+          <button type="button" className={botones.siguiente} onClick={avanzar}>
             Siguiente
-            <span className={styles.flecha} aria-hidden="true">
+            <span className={botones.flecha} aria-hidden="true">
               →
             </span>
           </button>
         )}
       </div>
-      {ultimo && (
-        <p className={styles.privacidad}>
-          Tus datos solo los usa Indiana para contactarte, por el medio que
-          elijas.
-        </p>
-      )}
+      {/* Siempre ocupa su lugar (oculta antes del último paso): así los
+          botones no se corren al llegar al final. */}
+      <p
+        className={`${styles.privacidad} ${ultimo ? "" : styles.privacidadOculta}`}
+        aria-hidden={!ultimo}
+      >
+        Tus datos solo los usa Indiana para contactarte, por el medio que
+        elijas.
+      </p>
     </form>
   );
 }

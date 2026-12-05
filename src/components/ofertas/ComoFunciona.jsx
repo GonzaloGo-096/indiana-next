@@ -1,10 +1,10 @@
 /**
- * Paso a paso con fotos oficiales de Peugeot. Los efectos (la línea que se
- * llena, las fotos que se desplazan al bajar) son de CSS, sin JavaScript: si
- * el navegador no los soporta, se ve todo quieto y completo.
+ * Paso a paso con una ilustración animada por paso. La línea que se llena y
+ * la aparición al bajar son de CSS, sin JavaScript: si el navegador no los
+ * soporta, se ve todo quieto y completo.
  */
 
-import Image from "next/image";
+import Ilustracion from "./Ilustraciones";
 import styles from "./ComoFunciona.module.css";
 
 export default function ComoFunciona({ titulo, bajada, pasos }) {
@@ -25,19 +25,7 @@ export default function ComoFunciona({ titulo, bajada, pasos }) {
             {pasos.map((p, i) => (
               <li key={p.titulo} className={styles.paso}>
                 <figure className={styles.foto}>
-                  {p.foto && (
-                    <Image
-                      src={p.foto.url}
-                      alt={p.foto.alt}
-                      fill
-                      style={
-                        p.foto.foco
-                          ? { objectPosition: p.foto.foco }
-                          : undefined
-                      }
-                      sizes="(max-width: 767px) 80vw, 30vw"
-                    />
-                  )}
+                  <Ilustracion escena={p.escena} />
                   <span className={styles.numero} aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>

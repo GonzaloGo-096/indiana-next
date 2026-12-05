@@ -147,39 +147,22 @@ export const CONFIANZA = Object.freeze([
   "Postventa oficial",
 ]);
 
-/**
- * Fotos oficiales de Peugeot (galería de los modelos) para el paso a paso:
- * el auto en el "showroom", con luz de concesionario y en la ruta.
- */
-const FOTO_ELEGIS = {
-  url: "https://res.cloudinary.com/drbeomhcu/image/upload/408-galeria-4-desktop_eswlmd.webp",
-  alt: "Peugeot 408 de frente en el desierto",
-  foco: "28% 50%",
-};
-const FOTO_ASESOR = {
-  url: "https://res.cloudinary.com/drbeomhcu/image/upload/5008-galeria-1-desktop_ozrqvi.webp",
-  alt: "Peugeot 5008 con luz cálida",
-};
-const FOTO_MANEJAS = {
-  url: "https://res.cloudinary.com/drbeomhcu/image/upload/3008-galeria-4-desktop_am8cpv.webp",
-  alt: "Peugeot 3008 en movimiento",
-};
-
+// `escena`: la ilustración animada de cada paso (Ilustraciones.jsx).
 export const PASOS_LANDING = Object.freeze([
   {
     titulo: "Completás el formulario",
-    texto: "Te lleva menos de un minuto.",
-    foto: FOTO_ELEGIS,
+    texto: "Tres pasos cortos. Te lleva menos de un minuto.",
+    escena: "formulario",
   },
   {
-    titulo: "Un asesor te contacta",
-    texto: "Por el medio que elegiste, en horario comercial.",
-    foto: FOTO_ASESOR,
+    titulo: "Te asignamos un asesor",
+    texto: "Una persona de Indiana toma tu consulta y prepara la información.",
+    escena: "asesor",
   },
   {
-    titulo: "Coordinamos",
-    texto: "Propuesta, visita o test drive, a tu ritmo.",
-    foto: FOTO_MANEJAS,
+    titulo: "Te contactamos",
+    texto: "Por WhatsApp, llamada o mail, como elegiste, en horario comercial.",
+    escena: "contacto",
   },
 ]);
 
@@ -187,17 +170,17 @@ export const PASOS_GRACIAS = Object.freeze([
   {
     titulo: "Revisamos",
     texto: "Un asesor lee tu consulta y prepara la info.",
-    foto: FOTO_ELEGIS,
+    escena: "asesor",
   },
   {
     titulo: "Te contactamos",
     texto: "Por el medio que elegiste, en horario comercial.",
-    foto: FOTO_ASESOR,
+    escena: "contacto",
   },
   {
     titulo: "Coordinamos",
     texto: "Propuesta, visita o test drive, a tu ritmo.",
-    foto: FOTO_MANEJAS,
+    escena: "agenda",
   },
 ]);
 

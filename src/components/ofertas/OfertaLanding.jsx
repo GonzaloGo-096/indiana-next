@@ -22,22 +22,13 @@ import preguntasStyles from "./Preguntas.module.css";
 const LOGO = "/assets/logos/logos-indiana/indiana-final.webp";
 
 /**
- * `sobreFoto`: transparente encima de la portada (landing). Sin eso, con
- * fondo propio (página de gracias). No lleva botón al formulario: ya está a
- * la vista, y en celular está la barra de abajo.
+ * Encabezado de la página de gracias. La landing no lo usa: ahí el logo va
+ * dentro de la portada (Escenario).
  */
-export function Encabezado({ sobreFoto = false }) {
+export function Encabezado() {
   return (
-    <header
-      className={`${styles.encabezado} ${sobreFoto ? styles.encabezadoSobreFoto : ""}`}
-    >
-      <div
-        className={
-          sobreFoto
-            ? styles.encabezadoInterior
-            : `container ${styles.encabezadoInterior}`
-        }
-      >
+    <header className={styles.encabezado}>
+      <div className={`container ${styles.encabezadoInterior}`}>
         <Image
           src={LOGO}
           alt="Indiana Peugeot"
@@ -103,7 +94,6 @@ export default async function OfertaLanding({ variante }) {
   const fotosStock = await fotosDelStock(v.slug);
   return (
     <>
-      <Encabezado sobreFoto />
       <main>
         <Escenario
           v={v}

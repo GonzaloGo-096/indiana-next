@@ -91,18 +91,38 @@ function Check() {
   );
 }
 
+// El mismo logo que el menú del sitio, sobre fondo oscuro.
+const LOGO = "/assets/logos/logos-indiana/indiana-final.webp";
+
 export default function Escenario({ v, opciones, fotosStock = [] }) {
   const [eleccion, setEleccion] = useState("");
   const alElegir = useCallback((valor) => setEleccion(valor || ""), []);
 
   const conFoto = opciones.filter((o) => o.foto);
   const elegida = conFoto.find((o) => o.value === eleccion);
-  const enEscena = elegida || conFoto[0];
+  const enEscena = elegida || conFoto.find((o) => o.foto.inicial) || conFoto[0];
   const hayFoto = Boolean(enEscena) || fotosStock.length > 0;
 
   return (
     <section className={styles.escenario}>
       <div className={`${styles.visual} ${hayFoto ? "" : styles.sinFoto}`}>
+        <header className={styles.marca}>
+          <Image
+            src={LOGO}
+            alt="Indiana Peugeot"
+            width={1080}
+            height={380}
+            className={styles.logo}
+            unoptimized
+            loading="eager"
+          />
+          <span className={styles.marcaTexto}>
+            Concesionario oficial Peugeot
+            <br />
+            Tucumán
+          </span>
+        </header>
+
         {enEscena ? (
           <FotoDeFondo foto={enEscena.foto} />
         ) : (
@@ -110,12 +130,11 @@ export default function Escenario({ v, opciones, fotosStock = [] }) {
         )}
 
         <div className={styles.texto}>
-          <p className={styles.sobretitulo}>
-            Concesionario oficial Peugeot · Tucumán
-          </p>
           <h1 className={styles.titulo}>{v.subtitulo}</h1>
           <p className={styles.bajada}>{v.bajada}</p>
+        </div>
 
+        <div className={styles.base}>
           {elegida && (
             <p className={styles.elegida} key={elegida.value}>
               <strong>{elegida.label}</strong>

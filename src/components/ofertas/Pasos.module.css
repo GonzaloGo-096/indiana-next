@@ -11,6 +11,14 @@
   scroll-margin-top: var(--spacing-6);
 }
 
+/* Escritorio: alto fijo, igual al del paso más largo, con los botones
+   siempre abajo. Así no saltan de lugar al cambiar de paso. */
+@media (min-width: 992px) {
+  .formulario {
+    min-height: 41.5rem;
+  }
+}
+
 /* Cabecera: qué es y en qué paso estoy */
 .cabecera {
   display: grid;
@@ -138,79 +146,6 @@
 }
 
 /* Acciones */
-.acciones {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-4);
-  padding-top: var(--spacing-1);
-}
-
-.siguiente {
-  display: inline-flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-3);
-  min-height: 3.5rem;
-  padding: 0 var(--spacing-6);
-  font: inherit;
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-white);
-  background: var(--color-brand-500);
-  border: 0;
-  border-radius: var(--border-radius-sm);
-  cursor: pointer;
-  transition:
-    background var(--transition-fast),
-    transform var(--transition-fast);
-}
-
-/* Solo con mouse: en el celular el hover queda pegado después de tocar. */
-@media (hover: hover) {
-  .siguiente:hover {
-    background: var(--color-brand-600);
-  }
-}
-
-.siguiente:active {
-  transform: scale(0.99);
-}
-
-.siguiente:disabled {
-  opacity: 0.7;
-  cursor: wait;
-}
-
-.flecha {
-  transition: transform var(--transition-smooth);
-}
-
-.siguiente:hover .flecha {
-  transform: translateX(4px);
-}
-
-.volver {
-  min-height: 3.5rem;
-  padding: 0 var(--spacing-2);
-  font: inherit;
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-secondary);
-  background: none;
-  border: 0;
-  cursor: pointer;
-  transition: color var(--transition-fast);
-}
-
-.volver:hover {
-  color: var(--color-text-primary);
-}
-
-.siguiente:focus-visible,
-.volver:focus-visible {
-  outline: 2px solid var(--color-brand-500);
-  outline-offset: 3px;
-}
-
 .error {
   margin: 0;
   font-size: var(--font-size-sm);
@@ -231,6 +166,17 @@
   font-size: var(--font-size-xs);
   line-height: 1.5;
   color: var(--color-text-tertiary);
+}
+
+.privacidadOculta {
+  visibility: hidden;
+}
+
+/* En celular no hace falta guardarle el lugar */
+@media (max-width: 991px) {
+  .privacidadOculta {
+    display: none;
+  }
 }
 
 .trampa {

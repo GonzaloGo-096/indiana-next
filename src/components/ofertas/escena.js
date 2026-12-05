@@ -56,6 +56,8 @@ function imagenDe(modelo) {
  * armadas con autos recortados sobre un fondo (investigación del 4-dic-2026).
  */
 function fotoDe(modelo) {
+  const mejor = FOTO_PORTADA[modelo?.slug];
+  if (mejor) return { alt: `Peugeot ${modelo.nombre}`, ...mejor };
   const img = modelo?.heroImage;
   if (!img?.url) return null;
   return {
@@ -66,14 +68,34 @@ function fotoDe(modelo) {
 }
 
 /**
+ * Fotos de galería que funcionan mejor que la de portada del modelo: el auto
+ * abajo y al centro, con cielo o pared lisa arriba, donde va el título.
+ * `inicial`: la que se ve antes de elegir nada.
+ */
+const CLOUDINARY = "https://res.cloudinary.com/drbeomhcu/image/upload";
+const FOTO_PORTADA = {
+  3008: {
+    url: `${CLOUDINARY}/3008-galeria-4-desktop_am8cpv.webp`,
+    foco: "50% 70%",
+    inicial: true,
+  },
+  408: {
+    url: `${CLOUDINARY}/408-galeria-4-desktop_eswlmd.webp`,
+    foco: "42% 70%",
+  },
+  5008: {
+    url: `${CLOUDINARY}/5008-galeria-1-desktop_ozrqvi.webp`,
+    foco: "45% 70%",
+  },
+};
+
+/**
  * Dónde está el auto en cada foto (posición horizontal y vertical). La foto se
  * recorta para llenar la columna, y sin esto el auto queda cortado cuando no
  * está en el centro. Medido a ojo sobre las fotos actuales.
  */
 const FOCO_FOTO = {
   208: "66% 60%",
-  408: "76% 60%",
-  5008: "60% 60%",
   boxer: "80% 60%",
   partner: "42% 60%",
 };
