@@ -20,10 +20,11 @@
 
 /* Usados: sin foto, una luz de marca en el lado donde iría el auto */
 .cierreSinFoto {
+  /* Ancha y suave: con un círculo marcado, el degradé se ve en anillos */
   background: radial-gradient(
-    circle at 80% 40%,
-    color-mix(in srgb, var(--color-brand-500) 55%, transparent) 0%,
-    transparent 60%
+    ellipse 70% 90% at 85% 40%,
+    color-mix(in srgb, var(--color-brand-500) 35%, transparent) 0%,
+    transparent 100%
   );
 }
 
