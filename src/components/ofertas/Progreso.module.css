@@ -271,3 +271,18 @@
     display: none;
   }
 }
+
+/* Pantallas anchas pero bajas: sin la explicación de cada paso */
+@media (min-width: 768px) and (max-height: 700px) {
+  .pasos {
+    --nodo: 2.25rem;
+  }
+
+  .etiqueta {
+    margin-top: var(--spacing-1);
+  }
+
+  .detalle {
+    display: none;
+  }
+}

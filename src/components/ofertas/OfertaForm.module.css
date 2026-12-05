@@ -1,6 +1,9 @@
-/* Campos sueltos del formulario (campos.jsx). La estructura de pasos está en Pasos.module.css. */
+/* Campos sueltos del formulario (campos.jsx). La estructura de pasos está en Pasos.module.css.
+   Pasa las 300 líneas a propósito: campo, aviso de error y botonera comparten
+   los mismos estados (foco, error, listo) y separarlos obligaría a repetirlos. */
 
 .campo {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-2);
@@ -152,12 +155,29 @@
   color: var(--color-error-500);
 }
 
+/* El aviso se monta sobre el borde de abajo del campo, como una etiqueta:
+   no agrega alto, así el paso nunca pasa a desplazarse cuando aparecen
+   errores. Entra en el espacio entre un campo y el siguiente. */
 .error {
+  position: absolute;
+  top: calc(100% - 0.7rem);
+  left: var(--spacing-3);
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: var(--spacing-1);
+  max-width: calc(100% - var(--spacing-6));
+  padding: 1px var(--spacing-2) 1px 2px;
+  overflow: hidden;
   font-size: var(--font-size-xs);
+  line-height: 1.2;
   color: var(--color-error-600);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: var(--color-white);
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px
+    color-mix(in srgb, var(--color-error-600) 25%, transparent);
   animation: aparecerError 0.25s ease both;
 }
 
@@ -175,7 +195,6 @@
   border-radius: 50%;
 }
 
-/* Cómo preferís que te contactemos: control segmentado con fondo que se desliza */
 /* Se lee con lector de pantalla, no se ve */
 .soloLector {
   position: absolute;
@@ -186,6 +205,7 @@
   white-space: nowrap;
 }
 
+/* Cómo preferís que te contactemos: control segmentado con fondo que se desliza */
 .leyenda {
   padding: 0;
   font-size: var(--font-size-sm);
@@ -288,5 +308,13 @@
   .botonOpcion {
     gap: var(--spacing-1);
     font-size: var(--font-size-sm);
+  }
+}
+
+/* Pantallas bajas: campos un poco más bajos, para que el paso 3 entre */
+@media (max-height: 700px) {
+  .input {
+    height: 3.25rem;
+    padding-top: 1.15rem;
   }
 }

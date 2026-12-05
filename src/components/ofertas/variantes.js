@@ -52,7 +52,13 @@ export const VARIANTES = Object.freeze({
     whatsappMensaje: "Hola, dejé mis datos en la web por un 0km",
     titulo: "Pedí tu cotización",
     subtitulo: "Tu Peugeot 0 km, con financiación a medida",
-    bajada: "Te respondemos con precio, financiación y disponibilidad.",
+    // La bajada y la flecha cuentan qué pasa después: unas preguntas y un
+    // asesor que acompaña. Sin "dejanos tus datos": el formulario se
+    // presenta como el comienzo de una charla, no como un trámite.
+    bajada:
+      "No hace falta tenerlo decidido. Contanos qué buscás y un asesor de Indiana te ayuda a elegir el modelo y la financiación.",
+    invitacion: "Contanos qué buscás",
+    invitacionDetalle: "3 preguntas y un asesor te acompaña",
     boton: "Solicitar asesor",
     beneficios: [
       "Tomamos tu usado como parte de pago",

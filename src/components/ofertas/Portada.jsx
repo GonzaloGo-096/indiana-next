@@ -72,8 +72,10 @@ export default function Portada({ v, opciones, fotosStock = [] }) {
               </svg>
             </span>
             <span className={s.bajarTexto}>
-              {v.titulo}
-              <small>3 pasos · menos de un minuto</small>
+              {v.invitacion || v.titulo}
+              <small>
+                {v.invitacionDetalle || "3 pasos · menos de un minuto"}
+              </small>
             </span>
           </CotizarButton>
         </div>

@@ -227,11 +227,6 @@ export default function OfertaForm({
             medio={medio}
             propsEleccion={propsEleccion}
           />
-          {actual.campo && errors[actual.campo] && (
-            <p className={styles.error} role="alert">
-              Elegí una opción para seguir
-            </p>
-          )}
         </div>
       </div>
 
@@ -265,12 +260,18 @@ export default function OfertaForm({
         alVolver={() => cambiarA(paso - 1)}
         alAvanzar={avanzar}
       />
-      {/* Mismo lugar en todos los pasos: garantías, y en el último la
-          aclaración de privacidad. Así el alto no cambia. */}
+      {/* Mismo lugar en todos los pasos: garantías (o el aviso de que falta
+          elegir), y en el último la aclaración de privacidad. Así el alto
+          no cambia. */}
       {ultimo ? (
         <p className={styles.privacidad}>
           Tus datos solo los usa Indiana para contactarte, por el medio que
           elijas.
+        </p>
+      ) : actual.campo && errors[actual.campo] ? (
+        // Ocupa el lugar de las garantías: el aviso no agrega alto
+        <p className={styles.error} role="alert">
+          Elegí una opción para seguir
         </p>
       ) : (
         <Garantias />

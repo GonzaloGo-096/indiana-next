@@ -121,9 +121,14 @@
   color: var(--color-text-secondary);
 }
 
+/* En el lugar de las garantías (Progreso.module.css), con su mismo alto */
 .error {
   margin: 0;
-  font-size: var(--font-size-sm);
+  padding-top: var(--spacing-4);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.5;
+  text-align: right;
   color: var(--color-error-600);
 }
 
@@ -197,7 +202,8 @@
   }
 
   /* El botón va a todo el ancho: el texto de abajo, centrado */
-  .privacidad {
+  .privacidad,
+  .error {
     text-align: center;
   }
 
@@ -230,5 +236,21 @@
 
   .privacidad {
     display: none;
+  }
+}
+
+/* Pantallas anchas pero bajas (notebooks con zoom, ventanas a media altura):
+   todo un poco más apretado, para que ningún paso se desplace */
+@media (min-width: 768px) and (max-height: 700px) {
+  .formulario {
+    gap: var(--spacing-3);
+  }
+
+  .panel {
+    gap: var(--spacing-3);
+  }
+
+  .pregunta {
+    font-size: var(--font-size-xl);
   }
 }
