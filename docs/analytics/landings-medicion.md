@@ -24,7 +24,18 @@ y qué hay que cliquear en GTM y GA4 para que llegue. Código: `src/components/o
 - Nunca viaja nombre, celular ni email (lo cubren tests y se comprobó en el navegador el 5-dic).
 - La campaña (utm, gclid) no hace falta mandarla: GA4 la toma sola de la visita.
 
-## Qué cliquear (lo hace Gonzalo; Claude guía y verifica)
+## Estado (5-dic-2026)
+
+- **GTM v12 publicada** ("v12 landings-ofertas 2026-12-05"). Para volver: publicar la v11.
+- Probado con el GTM publicado, desde localhost: llegan a GA4 `page_view` (uno por página), `form_step` 1 y 2,
+  `form_submit` con `lead_ref` y modelo, y `generate_lead` (`lead_source = form`, marcado como conversión). Sin datos personales.
+- Las 4 dimensiones de GA4 están creadas.
+- Embudo en GA4 → Explorar → **"Embudo landings /ofertas"**, con 3 pasos: entra a `/ofertas/` → `form_step` → `form_submit`.
+  Todavía sin filtros por `step_number` ni `form_id`: GA4 no los ofrece hasta procesar los primeros datos (24–48 h).
+  Después: separar el paso 1 del paso 2 y desglosar por **Formulario** y **Campaña de la sesión**.
+- Tablero de Looker: recién con unos días de visitas reales (las landings tienen que estar en producción).
+
+## Qué cliquear (referencia de cómo se hizo)
 
 ### 1. GTM (nuestro contenedor GTM-TPJCFTBB, nunca el de la agencia)
 
@@ -78,4 +89,4 @@ Contar la página `/gracias` también sirve, pero cuenta una recarga como otra c
 ## Pendiente
 
 - Tablero de Looker: el "Área" no conoce `ofertas`. Sumarlo cuando se rehaga el tablero (PLAN C).
-- Política de privacidad: tiene que nombrar el formulario y el código de referencia.
+- Política de privacidad: borrador en `/privacidad` (sin indexar); faltan los datos legales de Indiana.
