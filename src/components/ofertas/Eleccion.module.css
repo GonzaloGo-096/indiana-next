@@ -124,11 +124,6 @@
   color: var(--color-text-tertiary);
 }
 
-/* Modelos: solo foto y nombre, para que los nueve entren sin hacer scroll */
-.mosaico:not(.mosaicoAncho) .fichaUso {
-  display: none;
-}
-
 /* Planes: lista de filas; foto chica, nombre y versión, y la cuota a la derecha */
 .mosaicoAncho {
   grid-template-columns: 1fr;
@@ -313,6 +308,11 @@
 @media (max-width: 575px) {
   .ficha {
     padding: var(--spacing-2);
+  }
+
+  /* Modelos: tres por fila, solo foto y nombre */
+  .mosaico:not(.mosaicoAncho) .fichaUso {
+    display: none;
   }
 
   .mosaico:not(.mosaicoAncho) .fichaNombre {

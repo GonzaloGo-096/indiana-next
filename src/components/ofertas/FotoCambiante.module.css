@@ -1,0 +1,38 @@
+/* Foto con fundido al cambiar (FotoCambiante.jsx). */
+
+.capa {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.foto {
+  object-fit: cover;
+}
+
+/* Fondo de color: la foto muy desenfocada; se agranda para que el borde
+   borroso quede fuera de la vista. */
+.desenfocada {
+  filter: blur(48px) saturate(1.35);
+  transform: scale(1.25);
+}
+
+.entra {
+  animation: fundir 0.6s ease both;
+}
+
+@keyframes fundir {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entra {
+    animation-duration: 0.01s;
+  }
+}

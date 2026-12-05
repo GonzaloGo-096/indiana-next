@@ -8,6 +8,7 @@
 
 import Image from "next/image";
 import { CONFIANZA, PASOS_LANDING } from "./variantes";
+import Portada from "./Portada";
 import Escenario from "./Escenario";
 import { opcionesEscena } from "./escena";
 import { stockParaLanding } from "./stock";
@@ -23,7 +24,7 @@ const LOGO = "/assets/logos/logos-indiana/indiana-final.webp";
 
 /**
  * Encabezado de la página de gracias. La landing no lo usa: ahí el logo va
- * dentro de la portada (Escenario).
+ * dentro de la portada (Portada).
  */
 export function Encabezado() {
   return (
@@ -92,16 +93,18 @@ async function fotosDelStock(variante) {
 export default async function OfertaLanding({ variante }) {
   const v = variante;
   const fotosStock = await fotosDelStock(v.slug);
+  const opciones = opcionesEscena(v.slug);
   return (
     <>
       <main>
-        <Escenario
-          v={v}
-          opciones={opcionesEscena(v.slug)}
-          fotosStock={fotosStock}
-        />
+        <Portada v={v} opciones={opciones} fotosStock={fotosStock} />
+        <Escenario v={v} opciones={opciones} fotosStock={fotosStock} />
         <Confianza />
-        <OfertaTarjetas variante={v.slug} titulo={v.tarjetasTitulo} />
+        {/* En 0km y planes los modelos ya están en el formulario (decidido
+            el 5-dic-2026); en usados se muestran autos reales del stock. */}
+        {v.slug === "usados" && (
+          <OfertaTarjetas variante={v.slug} titulo={v.tarjetasTitulo} />
+        )}
         <ComoFunciona
           titulo="Cómo funciona"
           bajada="Tres pasos, sin vueltas y sin compromiso."
