@@ -63,7 +63,6 @@ export default function Portada({ v, opciones }) {
   return (
     <section
       className={`${s.portada} ${conFoto ? "" : s.sinFoto} ${conDesfile ? s.conDesfile : ""}`}
-      data-sin-barra
     >
       {/* Celular: el lugar donde se ve el auto del telón */}
       {conFoto && <div className={s.hueco} aria-hidden="true" />}

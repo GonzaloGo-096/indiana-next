@@ -74,7 +74,6 @@ export const VARIANTES = Object.freeze({
       "Financiación y asesoramiento en el concesionario",
       "Test drive en San Miguel o Yerba Buena",
     ],
-    tarjetasTitulo: "Elegí tu modelo",
     preguntas: [
       {
         pregunta: "¿Puedo entregar mi usado?",
@@ -115,7 +114,6 @@ export const VARIANTES = Object.freeze({
       "Adjudicación por sorteo o licitación",
       "Asesoramiento en San Miguel y Yerba Buena",
     ],
-    tarjetasTitulo: "Planes vigentes",
     preguntas: [
       {
         pregunta: "¿Cómo funciona un plan de ahorro?",
@@ -158,7 +156,6 @@ export const VARIANTES = Object.freeze({
       "Tomamos tu usado como parte de pago",
       "Te asesoramos sin compromiso",
     ],
-    tarjetasTitulo: "Algunos autos del stock",
     preguntas: [
       {
         pregunta: "¿Puedo entregar mi auto?",

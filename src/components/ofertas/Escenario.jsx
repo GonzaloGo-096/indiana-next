@@ -99,12 +99,7 @@ export default function Escenario({ v, opciones, children }) {
 
       {children}
 
-      <section
-        ref={seccion}
-        className={s.seccion}
-        aria-label={v.titulo}
-        data-sin-barra
-      >
+      <section ref={seccion} className={s.seccion} aria-label={v.titulo}>
         {/* El símbolo de Indiana firma el formulario, arriba a la izquierda */}
         <div className={s.isotipo} aria-hidden="true">
           <div className="container">
