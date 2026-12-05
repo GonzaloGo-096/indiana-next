@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import CotizarButton from "./CotizarButton";
 import Marca from "./Marca";
 import Destacado from "./Destacado";
+import Desfile from "./Desfile";
 import { Ic } from "./iconos";
 import s from "./Portada.module.css";
 import fx from "./PortadaEfectos.module.css";
@@ -56,14 +57,17 @@ export function fotoInicial(opciones) {
 
 export default function Portada({ v, opciones, fotosStock = [] }) {
   const conFoto = Boolean(fotoInicial(opciones) || fotosStock[0]);
+  // Sin foto (usados): pasan los dibujos de los tipos de auto (Desfile.jsx)
+  const conDesfile = !conFoto && v.slug === "usados";
 
   return (
     <section
-      className={`${s.portada} ${conFoto ? "" : s.sinFoto}`}
+      className={`${s.portada} ${conFoto ? "" : s.sinFoto} ${conDesfile ? s.conDesfile : ""}`}
       data-sin-barra
     >
       {/* Celular: el lugar donde se ve el auto del telón */}
       {conFoto && <div className={s.hueco} aria-hidden="true" />}
+      {conDesfile && <Desfile />}
 
       <header className={`container ${s.barra} ${fx.irsePrimero}`}>
         <Marca claro />

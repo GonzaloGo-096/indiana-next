@@ -241,6 +241,19 @@
   .sinFoto .franja {
     grid-row: 3;
   }
+
+  /* Usados con el desfile: arriba los autos, como el hueco de 0km */
+  .conDesfile {
+    grid-template-rows: auto minmax(7rem, 1fr) auto auto;
+  }
+
+  .conDesfile .cuerpo {
+    grid-row: 3;
+  }
+
+  .conDesfile .franja {
+    grid-row: 4;
+  }
 }
 
 @media (max-width: 575px) {

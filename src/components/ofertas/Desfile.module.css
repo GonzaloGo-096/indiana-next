@@ -1,0 +1,102 @@
+/*
+ * Desfile de usados (Desfile.jsx). Escritorio: a la derecha del título, donde
+ * en 0km va el auto. Celular y tablet: en la fila de arriba, como el hueco del
+ * auto de 0km (Portada.module.css, .conDesfile).
+ *
+ * Los cuatro autos ocupan el mismo lugar y pasan de a uno: entran desde la
+ * derecha, se quedan, y salen por la izquierda, hacia donde miran.
+ */
+
+.desfile {
+  --vuelta: 12s;
+  position: absolute;
+  top: 50%;
+  right: max(
+    var(--container-padding-desktop),
+    calc((100vw - var(--container-max-width)) / 2)
+  );
+  z-index: -1;
+  width: min(40vw, 34rem);
+  color: var(--color-brand-500);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.pista {
+  display: grid;
+  aspect-ratio: 160 / 64;
+}
+
+.auto {
+  grid-area: 1 / 1;
+  animation: pasar var(--vuelta) calc(var(--turno) * var(--vuelta) / 4) infinite
+    both;
+}
+
+/* En grande, el trazo del dibujo de la tarjeta quedaba grueso */
+.auto svg :is(path, circle) {
+  stroke-width: 1.2;
+}
+
+.auto svg circle {
+  stroke-width: 1.6;
+}
+
+/* La línea del piso, que da la idea de calle */
+.piso {
+  height: 1px;
+  margin-top: var(--spacing-2);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-brand-500-rgba-30),
+    transparent
+  );
+}
+
+@keyframes pasar {
+  0% {
+    opacity: 0;
+    transform: translateX(14%);
+  }
+  4%,
+  21% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  25%,
+  100% {
+    opacity: 0;
+    transform: translateX(-14%);
+  }
+}
+
+/* Sin movimiento: queda el primero, quieto */
+@media (prefers-reduced-motion: reduce) {
+  .auto {
+    animation: none;
+    opacity: 0;
+  }
+
+  .auto:first-child {
+    opacity: 1;
+  }
+}
+
+/* Escritorio angosto: más chico, para no pisar el título */
+@media (max-width: 1199px) {
+  .desfile {
+    width: min(34vw, 34rem);
+  }
+}
+
+@media (max-width: 991px) {
+  .desfile {
+    position: static;
+    grid-row: 2;
+    align-self: center;
+    justify-self: center;
+    width: min(78vw, 22rem);
+    transform: none;
+  }
+}
