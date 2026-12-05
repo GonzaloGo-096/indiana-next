@@ -211,20 +211,6 @@
 }
 
 /* Firma: el logo a todo el ancho, casi transparente, cortado abajo */
-.firma {
-  display: flex;
-  justify-content: center;
-  height: clamp(4rem, 12vw, 11rem);
-  overflow: hidden;
-  opacity: 0.06;
-  pointer-events: none;
-}
-
-.firma img {
-  width: 92%;
-  height: auto;
-}
-
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .cierreFoto {

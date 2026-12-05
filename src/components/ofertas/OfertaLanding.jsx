@@ -7,13 +7,12 @@
  */
 
 import Image from "next/image";
-import { CONFIANZA, PASOS_LANDING } from "./variantes";
+import { CONFIANZA } from "./variantes";
 import Portada from "./Portada";
 import Escenario from "./Escenario";
 import { opcionesEscena } from "./escena";
 import { stockParaLanding } from "./stock";
 import OfertaTarjetas from "./OfertaTarjetas";
-import ComoFunciona from "./ComoFunciona";
 import PieOferta from "./PieOferta";
 import BarraCelular from "./BarraCelular";
 import styles from "./OfertaLanding.module.css";
@@ -107,11 +106,8 @@ export default async function OfertaLanding({ variante }) {
         {v.slug === "usados" && (
           <OfertaTarjetas variante={v.slug} titulo={v.tarjetasTitulo} />
         )}
-        <ComoFunciona
-          titulo="Cómo funciona"
-          bajada="Tres pasos, sin vueltas y sin compromiso."
-          pasos={PASOS_LANDING}
-        />
+        {/* Sin "Cómo funciona" (decidido el 5-dic-2026): la portada y los
+            pasos numerados del formulario ya cuentan el camino. */}
         <Preguntas preguntas={v.preguntas} />
       </main>
       <PieOferta v={v} />

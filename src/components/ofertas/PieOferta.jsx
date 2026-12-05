@@ -135,11 +135,6 @@ export default function PieOferta({ v, cierre = true }) {
         </span>
         <Link href="/">indiana.com.ar</Link>
       </div>
-
-      {/* El logo enorme, apenas visible, cortado abajo, como firma. */}
-      <div className={styles.firma} aria-hidden="true">
-        <Image src={LOGO} alt="" width={1080} height={380} unoptimized />
-      </div>
     </footer>
   );
 }
