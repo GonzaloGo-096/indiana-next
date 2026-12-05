@@ -1,4 +1,5 @@
-/* Firma de las landings (Marca.jsx). */
+/* Firma de las landings (Marca.jsx). Más grande desde el 5-dic-2026: es lo
+   que dice quién está detrás de la página. */
 
 .marca {
   display: flex;
@@ -9,7 +10,7 @@
 
 .indiana {
   width: auto;
-  height: 1.75rem;
+  height: 2.25rem;
 }
 
 .divisor {
@@ -28,12 +29,12 @@
 /* El escudo es negro: en fondo oscuro se pasa a blanco */
 .escudo {
   width: auto;
-  height: 2.25rem;
+  height: 2.875rem;
   filter: invert(1);
 }
 
 .oficialTexto {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   line-height: 1.2;
   letter-spacing: 0.06em;
@@ -58,10 +59,16 @@
   }
 
   .indiana {
-    height: 1.375rem;
+    height: 1.625rem;
   }
 
   .escudo {
-    height: 1.875rem;
+    height: 2.125rem;
+  }
+
+  /* Dos renglones siempre: "Concesionario oficial" partido en tres se leía mal */
+  .oficialTexto {
+    font-size: var(--font-size-xs);
+    white-space: nowrap;
   }
 }

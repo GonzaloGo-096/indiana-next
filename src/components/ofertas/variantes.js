@@ -88,9 +88,14 @@ export const VARIANTES = Object.freeze({
     origenTecnom: "Web Indiana | Form. Leads-Planes",
     whatsappMensaje: "Hola, dejé mis datos en la web por un plan de ahorro",
     titulo: "Consultá tu plan",
-    subtitulo: "Tu Peugeot 0 km en cuotas, con Peugeot Plan",
-    bajada: "Te contamos la cuota de hoy y cómo adelantar la adjudicación.",
-    boton: "Quiero asesoramiento",
+    // Mismo esquema que 0km y usados (5-dic-2026)
+    subtitulo: "Tu Peugeot en cuotas, en 3 simples pasos",
+    bajada:
+      "Elegís el plan, nos contás qué cuota te queda cómoda y un asesor de Indiana te acompaña personalmente hasta que tengas tu auto.",
+    destacado: "un asesor de Indiana te acompaña personalmente",
+    invitacion: "Empezar",
+    invitacionDetalle: "Menos de un minuto · sin compromiso",
+    boton: "Quiero que me asesoren",
     beneficios: [
       "Planes oficiales Peugeot Plan",
       "Adjudicación por sorteo o licitación",
