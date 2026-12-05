@@ -1,17 +1,14 @@
 /* Encabezado de pasos y fila de garantías del formulario (Progreso.jsx). */
 
-/* Franja de pasos arriba de todo, de borde a borde de la tarjeta */
+/* Los pasos, arriba y centrados, sin caja: sobre el fondo */
 .progreso {
-  margin: calc(var(--relleno) * -1) calc(var(--relleno) * -1) 0;
-  padding: var(--spacing-6) var(--relleno) var(--spacing-5);
-  background: var(--color-neutral-50);
-  border-bottom: 1px solid var(--color-neutral-200);
-  border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
+  width: min(100%, 36rem);
+  margin-inline: auto;
 }
 
 /* Los pasos: tres nodos y una línea que los une */
 .pasos {
-  --nodo: 3.5rem;
+  --nodo: 3rem;
 
   position: relative;
   display: grid;
@@ -70,8 +67,8 @@
 }
 
 .nodo svg {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.3rem;
+  height: 1.3rem;
 }
 
 .actual .nodo {
@@ -102,7 +99,7 @@
 
 .etiqueta {
   margin-top: var(--spacing-1);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-tertiary);
   transition: color var(--transition-smooth);
@@ -149,7 +146,6 @@
   list-style: none;
   font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
-  border-top: 1px solid var(--color-neutral-100);
 }
 
 .garantias li {

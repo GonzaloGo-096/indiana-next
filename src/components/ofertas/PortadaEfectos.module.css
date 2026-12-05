@@ -49,6 +49,44 @@
   }
 }
 
+/* La flecha que baja al formulario */
+/* Anillo que se expande y se apaga, una y otra vez: invita sin gritar */
+.circulo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-brand-500);
+  border-radius: 50%;
+  animation: onda 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+.circulo svg {
+  animation: flotarFlecha 2.4s ease-in-out infinite;
+}
+
+@keyframes onda {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes flotarFlecha {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+
+  50% {
+    transform: translateY(3px);
+  }
+}
+
 /* Celular: los beneficios corren en una sola línea */
 .pista .copia {
   display: none;
@@ -143,6 +181,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .palabra > span,
+  .circulo::after,
+  .circulo svg,
   .entrar,
   .foto,
   .foto img {

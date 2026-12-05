@@ -72,21 +72,23 @@ export default function Portada({ v, opciones, fotosStock = [] }) {
         <div className={s.texto}>
           <Titulo texto={v.subtitulo} />
           <p className={`${s.bajada} ${fx.entrar}`}>{v.bajada}</p>
-          <div className={`${s.acciones} ${fx.entrar} ${fx.entrarTarde}`}>
-            <CotizarButton valores={{}} className={s.principal}>
-              {v.titulo}
-              <span className={s.flecha} aria-hidden="true">
-                ↓
-              </span>
-            </CotizarButton>
-            <CotizarButton
-              valores={{ medio: "llamada" }}
-              className={s.secundario}
+          {/* Una sola acción: bajar al formulario. La persona viene de un
+              anuncio y ya sabe qué quiere; no hace falta elegir entre botones. */}
+          <CotizarButton
+            valores={{}}
+            className={`${s.bajar} ${fx.entrar} ${fx.entrarTarde}`}
+          >
+            <span
+              className={`${s.bajarCirculo} ${fx.circulo}`}
+              aria-hidden="true"
             >
-              <Ic nombre="telefono" width="18" height="18" />
-              Que me llamen
-            </CotizarButton>
-          </div>
+              <Ic nombre="flechaAbajo" width="26" height="26" strokeWidth="2" />
+            </span>
+            <span className={s.bajarTexto}>
+              {v.titulo}
+              <small>3 pasos · menos de un minuto</small>
+            </span>
+          </CotizarButton>
         </div>
       </div>
 

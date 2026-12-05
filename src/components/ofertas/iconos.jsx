@@ -143,6 +143,7 @@ const TRAZOS = {
   ),
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   lapiz: <path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4" />,
+  flechaAbajo: <path d="M12 4.5v15M6 13.5l6 6 6-6" />,
 };
 
 // Cuotas: tres barras, más llenas cuanto más alta la cuota.

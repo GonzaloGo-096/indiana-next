@@ -103,77 +103,65 @@
   color: var(--color-text-secondary);
 }
 
-.acciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-3);
-  margin-top: var(--spacing-6);
-}
-
-.principal,
-.secundario {
+/* La flecha que baja al formulario: un círculo que respira y el texto */
+.bajar {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--spacing-3);
-  min-height: 3.5rem;
-  padding: 0 var(--spacing-6);
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-6);
+  padding: 0;
   font: inherit;
-  font-weight: var(--font-weight-semibold);
-  border-radius: var(--border-radius-md);
+  text-align: left;
+  color: var(--color-text-primary);
+  background: none;
+  border: 0;
   cursor: pointer;
-  transition:
-    background var(--transition-fast),
-    border-color var(--transition-fast),
-    box-shadow var(--transition-smooth),
-    transform var(--transition-smooth);
 }
 
-.principal {
+.bajarCirculo {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
   color: var(--color-white);
   background: var(--color-brand-500);
-  border: 0;
-  box-shadow: 0 10px 24px -12px var(--color-brand-500);
+  border-radius: 50%;
+  box-shadow: 0 14px 28px -12px var(--color-brand-500);
+  transition:
+    transform var(--transition-smooth),
+    background var(--transition-fast);
 }
 
-.secundario {
-  color: var(--color-text-primary);
-  background: color-mix(in srgb, var(--color-white) 70%, transparent);
-  border: 1px solid var(--color-neutral-200);
-  backdrop-filter: blur(8px);
+.bajarTexto {
+  display: grid;
+  gap: 2px;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
 }
 
-.flecha {
-  display: inline-block;
-  transition: transform var(--transition-smooth);
+.bajarTexto small {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-secondary);
 }
 
 @media (hover: hover) {
-  .principal:hover {
+  .bajar:hover .bajarCirculo {
     background: var(--color-brand-600);
-    box-shadow: 0 16px 30px -14px var(--color-brand-500);
-    transform: translateY(-2px);
-  }
-
-  .principal:hover .flecha {
-    transform: translateY(3px);
-  }
-
-  .secundario:hover {
-    border-color: var(--color-brand-300);
-    transform: translateY(-2px);
+    transform: scale(1.08);
   }
 }
 
-.principal:active,
-.secundario:active {
-  transform: scale(0.98);
+.bajar:active .bajarCirculo {
+  transform: scale(0.95);
 }
 
-.principal:focus-visible,
-.secundario:focus-visible {
+.bajar:focus-visible {
+  border-radius: var(--border-radius-md);
   outline: 2px solid var(--color-brand-500);
-  outline-offset: 3px;
+  outline-offset: 6px;
 }
 
 /* Franja de beneficios al pie de la portada */
@@ -268,13 +256,12 @@
     font-size: var(--font-size-base);
   }
 
-  .acciones {
+  .bajar {
     margin-top: var(--spacing-5);
   }
 
-  .principal,
-  .secundario {
-    width: 100%;
-    min-height: 3.25rem;
+  .bajarCirculo {
+    width: 3.5rem;
+    height: 3.5rem;
   }
 }

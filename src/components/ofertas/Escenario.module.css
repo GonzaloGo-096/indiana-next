@@ -18,7 +18,7 @@
 }
 
 .ambiente > * {
-  opacity: 0.5;
+  opacity: 0.7;
 }
 
 /* Arriba se funde con el blanco del pie de la portada */
@@ -28,11 +28,12 @@
   inset: 0;
   background:
     linear-gradient(180deg, var(--color-white) 0%, transparent 30%),
-    color-mix(in srgb, var(--color-white) 45%, transparent);
+    color-mix(in srgb, var(--color-white) 40%, transparent);
 }
 
 .centro {
   display: flex;
+  align-items: center;
   justify-content: center;
   height: 100%;
 }
