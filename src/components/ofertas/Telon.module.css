@@ -1,0 +1,250 @@
+/*
+ * El telón de la escena (Escenario.jsx): la foto del auto, fija detrás de la
+ * portada y del formulario. La transición entre las dos secciones está atada
+ * al desplazamiento: entre la portada y el formulario hay exactamente una
+ * pantalla, y en ese recorrido el auto avanza, se agranda y se desenfoca
+ * hasta volverse el fondo de color del formulario.
+ */
+
+/* La escena mide portada + formulario (dos pantallas). Su recorrido es la
+   línea de tiempo de la transición. */
+.escena {
+  position: relative;
+  isolation: isolate;
+  view-timeline: --escena block;
+}
+
+/* Fijo arriba mientras dura la escena; el margen negativo hace que la
+   portada empiece arriba de todo, encima del telón. */
+.telon {
+  position: sticky;
+  top: 0;
+  z-index: -1;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  background: var(--color-white);
+}
+
+.telon > * {
+  position: absolute;
+  inset: 0;
+}
+
+.desenfocada {
+  opacity: 0.55;
+}
+
+/* Velo de la portada: blanco a la izquierda (donde va el texto) y abajo */
+.veloPortada {
+  background:
+    linear-gradient(0deg, var(--color-white) 0%, transparent 25%),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-white) 90%, transparent) 25%,
+      color-mix(in srgb, var(--color-white) 55%, transparent) 100%
+    );
+}
+
+/* Velo del formulario: parejo, para leer en cualquier lugar */
+.veloFormulario {
+  opacity: 0;
+  background: color-mix(in srgb, var(--color-white) 40%, transparent);
+}
+
+/* El auto nítido: a la derecha, fundido hacia el texto y hacia abajo */
+.nitida {
+  left: auto;
+  width: 64%;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 38%),
+    linear-gradient(0deg, transparent 0%, #000 22%);
+  mask-composite: intersect;
+  /* Crece desde el borde derecho: avanza hacia el centro sin despegarse del
+     borde, así nunca queda una franja vacía a la derecha */
+  transform-origin: 100% 60%;
+}
+
+/* Al cargar, aparece acercándose; después respira, muy despacio */
+.nitidaInterior {
+  position: absolute;
+  inset: 0;
+  animation:
+    aparecerFoto 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+    respirar 24s 1.6s ease-in-out infinite alternate;
+}
+
+/* Un brillo que cruza la pantalla en la mitad del recorrido */
+.telon::after {
+  content: "";
+  position: absolute;
+  inset: -20% -60%;
+  opacity: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 40%,
+    color-mix(in srgb, var(--color-white) 80%, transparent) 50%,
+    transparent 60%
+  );
+  transform: translateX(-40%);
+  pointer-events: none;
+}
+
+/* La transición, atada al desplazamiento entre portada y formulario.
+   Solo con la escena viva (data-viva en html, Escenario.jsx). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-viva] .nitida,
+    [data-viva] .desenfocada,
+    [data-viva] .veloPortada,
+    [data-viva] .veloFormulario,
+    [data-viva] .telon::after {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --escena;
+      animation-range: contain 0% contain 100%;
+    }
+
+    [data-viva] .nitida {
+      animation-name: avanzar;
+    }
+
+    [data-viva] .desenfocada {
+      animation-name: encender;
+    }
+
+    [data-viva] .veloPortada {
+      animation-name: apagar;
+    }
+
+    [data-viva] .veloFormulario {
+      animation-name: prender;
+    }
+
+    [data-viva] .telon::after {
+      animation-name: brillar;
+    }
+  }
+}
+
+/* Sin esa función (o con movimiento reducido): el mismo cambio, de una
+   vez, cuando el formulario entra en pantalla. */
+.nitida,
+.desenfocada,
+.veloPortada,
+.veloFormulario {
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.9s ease;
+}
+
+.escena[data-fase="formulario"] .nitida {
+  opacity: 0;
+  filter: blur(16px);
+  transform: scale(1.4);
+}
+
+.escena[data-fase="formulario"] .desenfocada {
+  opacity: 0.8;
+}
+
+.escena[data-fase="formulario"] .veloPortada {
+  opacity: 0;
+}
+
+.escena[data-fase="formulario"] .veloFormulario {
+  opacity: 1;
+}
+
+@keyframes avanzar {
+  to {
+    opacity: 0;
+    filter: blur(16px);
+    transform: scale(1.4);
+  }
+}
+
+@keyframes encender {
+  to {
+    opacity: 0.8;
+  }
+}
+
+@keyframes apagar {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes prender {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes brillar {
+  0%,
+  25% {
+    opacity: 0;
+    transform: translateX(-40%);
+  }
+
+  55% {
+    opacity: 1;
+  }
+
+  85%,
+  100% {
+    opacity: 0;
+    transform: translateX(40%);
+  }
+}
+
+@keyframes aparecerFoto {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes respirar {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nitidaInterior {
+    animation: none;
+  }
+}
+
+/* Celular y tablet: el auto arriba, a todo el ancho, fundido hacia abajo */
+@media (max-width: 991px) {
+  .nitida {
+    left: 0;
+    bottom: auto;
+    width: 100%;
+    height: 56svh;
+    mask-image: linear-gradient(0deg, transparent 0%, #000 35%);
+    transform-origin: 50% 40%;
+  }
+
+  .veloPortada {
+    background: linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--color-white) 85%, transparent) 40%,
+      color-mix(in srgb, var(--color-white) 60%, transparent) 100%
+    );
+  }
+}

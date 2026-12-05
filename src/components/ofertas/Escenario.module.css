@@ -1,5 +1,5 @@
-/* Sección del formulario (Escenario.jsx): centrada, sobre la foto del
-   modelo elegido muy desenfocada. */
+/* Sección del formulario (Escenario.jsx). Transparente: el fondo es el
+   telón de la escena (Telon.module.css). */
 
 .seccion {
   position: relative;
@@ -10,27 +10,6 @@
   padding-block: clamp(var(--spacing-3), 3vh, var(--spacing-6));
 }
 
-.ambiente {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--color-white);
-}
-
-.ambiente > * {
-  opacity: 0.7;
-}
-
-/* Arriba se funde con el blanco del pie de la portada */
-.ambiente::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, var(--color-white) 0%, transparent 30%),
-    color-mix(in srgb, var(--color-white) 40%, transparent);
-}
-
 .centro {
   display: flex;
   align-items: center;
@@ -38,25 +17,28 @@
   height: 100%;
 }
 
-/* La tarjeta sube y se aclara al entrar en pantalla */
+/* El formulario entra en la segunda mitad del recorrido, mientras el auto
+   del telón se vuelve fondo (misma línea de tiempo, Telon.module.css) */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .centro {
-      animation: subirTarjeta linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
+    [data-viva] .centro {
+      animation: llegar linear both;
+      animation-timeline: --escena;
+      animation-range: contain 45% contain 95%;
     }
   }
 }
 
-@keyframes subirTarjeta {
+@keyframes llegar {
   from {
-    opacity: 0.4;
-    transform: translateY(8%) scale(0.96);
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(6%) scale(0.98);
   }
 
   to {
     opacity: 1;
+    filter: none;
     transform: none;
   }
 }

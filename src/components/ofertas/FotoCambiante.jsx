@@ -9,7 +9,12 @@ import s from "./FotoCambiante.module.css";
  * aparece, así nunca se ve un hueco mientras carga. `desenfocada` la usa como
  * fondo de color (el "ambiente" de la sección del formulario).
  */
-export default function FotoCambiante({ foto, sizes, desenfocada = false }) {
+export default function FotoCambiante({
+  foto,
+  sizes,
+  desenfocada = false,
+  preload = false,
+}) {
   const [mostrada, setMostrada] = useState(foto);
   const [previa, setPrevia] = useState(null);
   if (foto?.url !== mostrada?.url) {
@@ -38,6 +43,7 @@ export default function FotoCambiante({ foto, sizes, desenfocada = false }) {
           fill
           sizes={sizes}
           className={`${clase} ${previa ? s.entra : ""}`}
+          preload={preload && !previa}
           style={{ objectPosition: mostrada.foco }}
         />
       )}

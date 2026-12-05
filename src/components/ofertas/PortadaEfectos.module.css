@@ -1,7 +1,9 @@
 /*
- * Movimientos de la portada (Portada.jsx). Suaves y cortos: el título entra
- * palabra por palabra, la foto aparece y "respira", y al bajar el texto se
- * despide. Con movimiento reducido, todo queda quieto en su lugar.
+ * Movimientos de la portada (Portada.jsx). Al entrar, el título aparece
+ * palabra por palabra. Al bajar hacia el formulario, todo se despide en
+ * orden (primero la firma y los beneficios, después el texto), sobre la
+ * misma línea de tiempo que el telón (--escena, Telon.module.css). Con
+ * movimiento reducido, todo queda quieto en su lugar.
  */
 
 /* Cada palabra sube desde atrás de una línea invisible. El relleno de
@@ -28,23 +30,18 @@
   animation-delay: 0.6s;
 }
 
-/* La foto aparece acercándose y después respira, muy despacio */
-.foto {
-  animation: aparecerFoto 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-.foto img {
-  animation: respirar 24s ease-in-out infinite alternate;
-}
-
-/* Al bajar, el texto sube y se desvanece: la página "pasa" a la sección
-   del formulario. */
+/* La despedida, atada al recorrido entre portada y formulario */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .cuerpo {
+    [data-viva] .cuerpo,
+    [data-viva] .irsePrimero {
       animation: despedir linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 90%;
+      animation-timeline: --escena;
+      animation-range: contain 0% contain 45%;
+    }
+
+    [data-viva] .irsePrimero {
+      animation-range: contain 0% contain 25%;
     }
   }
 }
@@ -143,32 +140,11 @@
   }
 }
 
-@keyframes aparecerFoto {
-  from {
-    opacity: 0;
-    transform: scale(1.06);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes respirar {
-  from {
-    transform: scale(1);
-  }
-
-  to {
-    transform: scale(1.06);
-  }
-}
-
 @keyframes despedir {
   to {
     opacity: 0;
-    transform: translateY(-10%);
+    filter: blur(6px);
+    transform: translateY(-16%) scale(0.97);
   }
 }
 
@@ -183,9 +159,7 @@
   .palabra > span,
   .circulo::after,
   .circulo svg,
-  .entrar,
-  .foto,
-  .foto img {
+  .entrar {
     animation: none;
   }
 

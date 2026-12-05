@@ -1,8 +1,7 @@
 /*
- * Portada (Portada.jsx): ubicación de las cosas. Tres capas: el fondo (la
- * foto desenfocada bajo un velo blanco), la foto nítida a la derecha que se
- * disuelve hacia el texto y hacia abajo, y el contenido encima. Los
- * movimientos están en PortadaEfectos.module.css.
+ * Portada (Portada.jsx): ubicación de las cosas. Es transparente: el auto y
+ * el fondo son el telón de la escena (Telon.module.css). Los movimientos
+ * están en PortadaEfectos.module.css.
  */
 
 .portada {
@@ -14,51 +13,11 @@
   min-height: 34rem;
   overflow: hidden;
   color: var(--color-neutral-900);
-  background: var(--color-white);
 }
 
-.fondo {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-}
-
-.fondo img {
-  object-fit: cover;
-  filter: blur(60px) saturate(1.4);
-  transform: scale(1.3);
-}
-
-.fondo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(0deg, var(--color-white) 0%, transparent 25%),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--color-white) 90%, transparent) 25%,
-      color-mix(in srgb, var(--color-white) 55%, transparent) 100%
-    );
-}
-
-/* La foto: sin marco. Se funde a la izquierda (hacia el texto) y abajo
-   (hacia la franja de beneficios). */
-.foto {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  z-index: -1;
-  width: 64%;
-  mask-image:
-    linear-gradient(90deg, transparent 0%, #000 38%),
-    linear-gradient(0deg, transparent 0%, #000 22%);
-  mask-composite: intersect;
-}
-
-.foto img {
-  object-fit: cover;
+/* El lugar del auto en el celular; en escritorio el auto va a la derecha */
+.hueco {
+  display: none;
 }
 
 .sinFoto {
@@ -198,21 +157,16 @@
   border-radius: 50%;
 }
 
-/* Celular y tablet: la foto arriba, a todo el ancho, fundida hacia el texto */
-/* Celular y tablet: la foto arriba, a todo el ancho, fundida hacia el
-   texto. Toma el alto que sobra, así todo entra en la pantalla. */
+/* Celular y tablet: arriba el hueco donde se ve el auto del telón; toma el
+   alto que sobra, así todo entra en la pantalla. */
 @media (max-width: 991px) {
   .portada {
     grid-template-rows: auto minmax(7rem, 1fr) auto auto;
   }
 
-  .foto {
-    position: relative;
+  .hueco {
+    display: block;
     grid-row: 2;
-    width: 100%;
-    height: auto;
-    margin-top: calc(var(--spacing-4) * -1);
-    mask-image: linear-gradient(0deg, transparent 0%, #000 30%);
   }
 
   .barra {
@@ -222,10 +176,6 @@
   .cuerpo {
     grid-row: 3;
     padding-block: 0 var(--spacing-4);
-  }
-
-  .fondo::after {
-    background: color-mix(in srgb, var(--color-white) 75%, transparent);
   }
 
   .franja {

@@ -1,12 +1,17 @@
+import { Fragment } from "react";
+import CotizarButton from "./CotizarButton";
+import Marca from "./Marca";
+import { Ic } from "./iconos";
+import s from "./Portada.module.css";
+import fx from "./PortadaEfectos.module.css";
+
 /**
- * Portada de las landings. Diseño integral (5-dic-2026): la foto oficial no
- * va en una tarjeta, se funde con el fondo, que es la misma foto desenfocada.
- * Arriba la firma (Indiana + Peugeot), el texto a la izquierda y los
- * beneficios en una franja al pie. Sin formulario: los botones bajan hasta él.
+ * Portada de las landings: la firma (Indiana + Peugeot), el título, la
+ * bajada y una flecha que baja al formulario; los beneficios al pie.
  *
- * Ocupa el alto exacto de la pantalla. Los movimientos (PortadaEfectos) son
- * todos de CSS: el título entra palabra por palabra, la foto respira y, al
- * bajar, el texto se va y la foto se aleja.
+ * No tiene foto propia: el auto es el telón de la escena (Escenario.jsx),
+ * fijo detrás de la portada y del formulario, y la portada es transparente.
+ * Los movimientos de entrada están en PortadaEfectos.module.css.
  *
  * Es un componente de servidor: llega armado, sin JavaScript.
  */
@@ -27,14 +32,6 @@ function Titulo({ texto }) {
   );
 }
 
-import { Fragment } from "react";
-import Image from "next/image";
-import CotizarButton from "./CotizarButton";
-import Marca from "./Marca";
-import { Ic } from "./iconos";
-import s from "./Portada.module.css";
-import fx from "./PortadaEfectos.module.css";
-
 /** La foto de la portada: la marcada como inicial, o la primera con foto. */
 export function fotoInicial(opciones) {
   const conFoto = opciones.filter((o) => o.foto);
@@ -42,29 +39,17 @@ export function fotoInicial(opciones) {
 }
 
 export default function Portada({ v, opciones, fotosStock = [] }) {
-  const foto = fotoInicial(opciones) || fotosStock[0] || null;
+  const conFoto = Boolean(fotoInicial(opciones) || fotosStock[0]);
 
   return (
-    <section className={`${s.portada} ${foto ? "" : s.sinFoto}`} data-sin-barra>
-      {foto && (
-        <>
-          <div className={s.fondo} aria-hidden="true">
-            <Image src={foto.url} alt="" fill sizes="20vw" />
-          </div>
-          <div className={`${s.foto} ${fx.foto}`}>
-            <Image
-              src={foto.url}
-              alt={foto.alt}
-              fill
-              sizes="(max-width: 991px) 100vw, 65vw"
-              preload
-              style={{ objectPosition: foto.foco }}
-            />
-          </div>
-        </>
-      )}
+    <section
+      className={`${s.portada} ${conFoto ? "" : s.sinFoto}`}
+      data-sin-barra
+    >
+      {/* Celular: el lugar donde se ve el auto del telón */}
+      {conFoto && <div className={s.hueco} aria-hidden="true" />}
 
-      <header className={`container ${s.barra}`}>
+      <header className={`container ${s.barra} ${fx.irsePrimero}`}>
         <Marca claro />
       </header>
 
@@ -94,7 +79,7 @@ export default function Portada({ v, opciones, fotosStock = [] }) {
 
       {/* En el celular la franja corre sola (marquesina); la copia
           aria-hidden es la que hace que el giro no tenga corte. */}
-      <div className={`container ${s.franja} ${fx.franja}`}>
+      <div className={`container ${s.franja} ${fx.franja} ${fx.irsePrimero}`}>
         <ul className={`${s.beneficios} ${fx.pista}`}>
           {[false, true].flatMap((copia) =>
             v.beneficios.map((b) => (

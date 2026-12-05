@@ -97,8 +97,10 @@ export default async function OfertaLanding({ variante }) {
   return (
     <>
       <main>
-        <Portada v={v} opciones={opciones} fotosStock={fotosStock} />
-        <Escenario v={v} opciones={opciones} fotosStock={fotosStock} />
+        {/* Portada y formulario son una sola escena, con el auto de telón */}
+        <Escenario v={v} opciones={opciones} fotosStock={fotosStock}>
+          <Portada v={v} opciones={opciones} fotosStock={fotosStock} />
+        </Escenario>
         <Confianza />
         {/* En 0km y planes los modelos ya están en el formulario (decidido
             el 5-dic-2026); en usados se muestran autos reales del stock. */}
