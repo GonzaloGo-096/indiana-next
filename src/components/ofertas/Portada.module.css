@@ -62,17 +62,10 @@
   color: var(--color-text-secondary);
 }
 
-/* La promesa del asesor: más oscura y con un trazo de marcador ancho y
-   suave, para que no se confunda con un link subrayado */
+/* La promesa del asesor: en azul de marca, sin subrayado ni fondo */
 .bajada strong {
   font-weight: var(--font-weight-semibold);
-  color: var(--color-text-primary);
-  background: linear-gradient(
-      color-mix(in srgb, var(--color-brand-500) 13%, transparent),
-      color-mix(in srgb, var(--color-brand-500) 13%, transparent)
-    )
-    0 92% / 100% 0.5em no-repeat;
-  box-decoration-break: clone;
+  color: var(--color-brand-500);
 }
 
 /* La flecha que baja al formulario: un círculo que respira y el texto */
