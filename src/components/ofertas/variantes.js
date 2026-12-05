@@ -54,6 +54,7 @@ export const VARIANTES = Object.freeze({
     gracias: {
       chat: "Te paso precio y financiación del modelo que elegiste.",
       coordinamos: "Propuesta, visita o test drive, a tu ritmo.",
+      cita: "Test drive",
     },
     titulo: "Pedí tu cotización",
     // Título en dos tamaños: lo que se pide, grande; la promesa, más chica
@@ -97,6 +98,7 @@ export const VARIANTES = Object.freeze({
     gracias: {
       chat: "Te paso las cuotas del plan que elegiste.",
       coordinamos: "Propuesta o visita al concesionario, a tu ritmo.",
+      cita: "Visita al concesionario",
     },
     titulo: "Consultá tu plan",
     // Mismo esquema que 0km y usados (5-dic-2026)
@@ -138,6 +140,7 @@ export const VARIANTES = Object.freeze({
     gracias: {
       chat: "Te paso los autos que tenemos de lo que buscás.",
       coordinamos: "Propuesta, visita para ver el auto o tasación del tuyo.",
+      cita: "Ver el auto",
     },
     titulo: "Contanos qué buscás",
     // Mismo esquema que 0km (5-dic-2026). Sin "presupuesto": el formulario
@@ -183,16 +186,8 @@ export const CONFIANZA = Object.freeze([
 ]);
 
 // `escena`: la ilustración animada de cada paso (Ilustraciones.jsx). El chat
-// de ejemplo y el último paso cambian por landing: en usados y planes no hay
-// "408" ni test drive que ofrecer.
-export function pasosGracias(v) {
-  return [
-    { ...PASOS_GRACIAS[0] },
-    { ...PASOS_GRACIAS[1], chat: v.gracias.chat },
-    { ...PASOS_GRACIAS[2], texto: v.gracias.coordinamos },
-  ];
-}
-
+// de ejemplo y el último paso cambian por landing (pasosGracias): en usados y
+// planes no hay "408" ni test drive que ofrecer.
 const PASOS_GRACIAS = Object.freeze([
   {
     titulo: "Revisamos",
@@ -206,10 +201,18 @@ const PASOS_GRACIAS = Object.freeze([
   },
   {
     titulo: "Coordinamos",
-    texto: "Propuesta, visita o test drive, a tu ritmo.",
     escena: "agenda",
   },
 ]);
+
+export function pasosGracias(v) {
+  const { chat, coordinamos, cita } = v.gracias;
+  return [
+    { ...PASOS_GRACIAS[0] },
+    { ...PASOS_GRACIAS[1], chat },
+    { ...PASOS_GRACIAS[2], texto: coordinamos, cita },
+  ];
+}
 
 export function getVariante(slug) {
   return Object.hasOwn(VARIANTES, slug) ? VARIANTES[slug] : null;

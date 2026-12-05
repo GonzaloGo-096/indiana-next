@@ -16,6 +16,7 @@ describe("pasosGracias", () => {
       ]);
       expect(pasos[1].chat).toBeTruthy();
       expect(pasos[2].texto).toBeTruthy();
+      expect(pasos[2].cita).toBeTruthy();
     }
   });
 

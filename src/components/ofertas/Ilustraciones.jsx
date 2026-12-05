@@ -71,9 +71,7 @@ function Contacto({ chat }) {
         <span className={`${c.globo} ${c.globo1}`}>
           ¡Hola Ana! Soy tu asesor de Indiana 👋
         </span>
-        <span className={`${c.globo} ${c.globo2}`}>
-          {chat}
-        </span>
+        <span className={`${c.globo} ${c.globo2}`}>{chat}</span>
         <span className={`${c.globo} ${c.globoMio}`}>¡Genial, gracias! ✓✓</span>
       </div>
     </div>
@@ -82,14 +80,17 @@ function Contacto({ chat }) {
 
 const DIAS = Array.from({ length: 14 }, (_, i) => i + 8);
 
-function Agenda() {
+// El 12 de diciembre de 2026 cae sábado, como dice la cita
+const DIA_CITA = 12;
+
+function Agenda({ cita }) {
   return (
     <div className={c.agenda}>
       <div className={`${s.tarjeta} ${c.calendario}`}>
         <strong className={c.mes}>Diciembre</strong>
         <div className={c.dias}>
           {DIAS.map((d) => (
-            <span key={d} className={d === 13 ? c.diaElegido : undefined}>
+            <span key={d} className={d === DIA_CITA ? c.diaElegido : undefined}>
               {d}
             </span>
           ))}
@@ -98,8 +99,8 @@ function Agenda() {
       <div className={`${s.tarjeta} ${c.cita}`}>
         <span className={c.citaOk}>✓</span>
         <span>
-          <strong>Test drive</strong>
-          <small>Sábado 13 · 10:00 h</small>
+          <strong>{cita}</strong>
+          <small>Sábado {DIA_CITA} · 10:00 h</small>
         </span>
       </div>
     </div>
@@ -112,12 +113,12 @@ const ESCENAS = {
   agenda: Agenda,
 };
 
-export default function Ilustracion({ escena, chat }) {
+export default function Ilustracion({ escena, chat, cita }) {
   const Escena = ESCENAS[escena];
   if (!Escena) return null;
   return (
     <div className={s.escena} aria-hidden="true">
-      <Escena chat={chat} />
+      <Escena chat={chat} cita={cita} />
     </div>
   );
 }
