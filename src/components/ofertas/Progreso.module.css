@@ -154,9 +154,9 @@
   color: var(--color-brand-500);
 }
 
-/* Celular: no entra una explicación por paso sin cortarse; queda el nombre
-   del paso y, cuando está hecho, la respuesta. La pregunta de abajo ya dice
-   qué se hace. */
+/* Celular: solo el nombre del paso. La explicación no entra sin cortarse,
+   y la respuesta ya está en la vitrina con su "Cambiar"; mostrarla acá
+   agrandaba el encabezado al avanzar y movía todo el formulario. */
 @media (max-width: 575px) {
   .pasos {
     --nodo: 2.5rem;
@@ -170,7 +170,8 @@
     margin-top: var(--spacing-1);
   }
 
-  .detalle {
+  .detalle,
+  .respuesta {
     display: none;
   }
 }

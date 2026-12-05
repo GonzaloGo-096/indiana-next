@@ -20,24 +20,21 @@ describe("respuestasPorPaso", () => {
     );
   });
 
-  it("usados: dice si entrega auto y cuál", () => {
+  it("usados: el tipo y la forma de compra, como en 0km", () => {
     const tipos = [{ value: "sedan", label: "Sedán" }];
     expect(
-      respuestasPorPaso("usados", { tipo: "sedan", entregaUsado: false }, tipos)
-    ).toEqual(["Sedán", "Sin usado"]);
+      respuestasPorPaso("usados", { tipo: "sedan", pago: "contado" }, tipos)
+    ).toEqual(["Sedán", "Contado"]);
+  });
+
+  it("usados desde una tarjeta: muestra el auto puntual del stock", () => {
+    const tipos = [{ value: "stock", label: "Un auto del stock" }];
     expect(
       respuestasPorPaso(
         "usados",
-        { tipo: "sedan", entregaUsado: true, usadoEntrega: "Gol 2015" },
+        { tipo: "stock", autoStock: "Ford Fiesta 2018", pago: "" },
         tipos
-      )[1]
-    ).toBe("Gol 2015");
-    expect(
-      respuestasPorPaso(
-        "usados",
-        { tipo: "sedan", entregaUsado: true },
-        tipos
-      )[1]
-    ).toBe("Entrego mi auto");
+      )[0]
+    ).toBe("Ford Fiesta 2018");
   });
 });

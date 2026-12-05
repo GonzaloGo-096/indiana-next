@@ -17,13 +17,13 @@ describe("ofertaSchema", () => {
   it("acepta una consulta completa de cada variante", () => {
     expect(errores("0km", { ...COMUNES, modelo: "208", pago: "financiado" })).toEqual([]);
     expect(errores("plan-ahorro", { ...COMUNES, plan: "easy", cuota: "hasta-250" })).toEqual([]);
-    expect(errores("usados", { ...COMUNES, tipo: "suv" })).toEqual([]);
+    expect(errores("usados", { ...COMUNES, tipo: "suv", pago: "contado" })).toEqual([]);
   });
 
   it("pide los campos propios de cada variante", () => {
     expect(errores("0km", { ...COMUNES, modelo: "", pago: "" })).toEqual(["modelo", "pago"]);
     expect(errores("plan-ahorro", { ...COMUNES, plan: "", cuota: "" })).toEqual(["plan", "cuota"]);
-    expect(errores("usados", { ...COMUNES, tipo: "" })).toEqual(["tipo"]);
+    expect(errores("usados", { ...COMUNES, tipo: "", pago: "" })).toEqual(["tipo", "pago"]);
   });
 
   it("no acepta opciones que no están en la lista", () => {
@@ -44,8 +44,15 @@ describe("ofertaSchema", () => {
   });
 
   it("si busca un auto puntual del stock, pide cuál", () => {
-    expect(errores("usados", { ...COMUNES, tipo: "stock" })).toEqual(["autoStock"]);
-    expect(errores("usados", { ...COMUNES, tipo: "stock", autoStock: "Corolla 2021" })).toEqual([]);
+    const stock = { ...COMUNES, tipo: "stock", pago: "no-se" };
+    expect(errores("usados", stock)).toEqual(["autoStock"]);
+    expect(errores("usados", { ...stock, autoStock: "Corolla 2021" })).toEqual([]);
+  });
+
+  it("usados: el auto que entrega es opcional", () => {
+    const base = { ...COMUNES, tipo: "sedan", pago: "usado-mas-diferencia" };
+    expect(errores("usados", base)).toEqual([]);
+    expect(errores("usados", { ...base, usadoEntrega: "Gol 2015" })).toEqual([]);
   });
 
   it("pide nombre y celular", () => {

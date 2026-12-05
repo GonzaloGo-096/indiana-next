@@ -22,8 +22,7 @@ import {
 
 const COMPLETA = "Completá este dato";
 
-const elegir = (opciones) =>
-  z.enum(valores(opciones), { error: COMPLETA });
+const elegir = (opciones) => z.enum(valores(opciones), { error: COMPLETA });
 
 /** Celular argentino: entre 10 y 13 dígitos, con o sin 54, 9, 0 o 15. */
 export function celularValido(texto) {
@@ -45,12 +44,7 @@ const base = {
     // Vacío ya lo marca min(1): un solo error por campo.
     .refine((v) => v === "" || celularValido(v), "Revisá el número"),
   medio: elegir(MEDIOS).default("whatsapp"),
-  email: z
-    .string()
-    .trim()
-    .max(120, "Revisá el mail")
-    .optional()
-    .default(""),
+  email: z.string().trim().max(120, "Revisá el mail").optional().default(""),
 };
 
 const porVariante = {
@@ -64,9 +58,20 @@ const porVariante = {
   },
   usados: {
     tipo: elegir(TIPOS_DE_USADO),
-    autoStock: z.string().trim().max(120, "Usá hasta 120 caracteres").optional().default(""),
-    entregaUsado: z.boolean().optional().default(false),
-    usadoEntrega: z.string().trim().max(120, "Usá hasta 120 caracteres").optional().default(""),
+    autoStock: z
+      .string()
+      .trim()
+      .max(120, "Usá hasta 120 caracteres")
+      .optional()
+      .default(""),
+    // La misma pregunta que 0km; "Entrego mi usado" suma qué auto (opcional)
+    pago: elegir(FORMAS_DE_PAGO),
+    usadoEntrega: z
+      .string()
+      .trim()
+      .max(120, "Usá hasta 120 caracteres")
+      .optional()
+      .default(""),
   },
 };
 
@@ -74,12 +79,20 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function reglasCruzadas(datos, ctx) {
   if (datos.email && !EMAIL.test(datos.email)) {
-    ctx.addIssue({ code: "custom", path: ["email"], message: "Revisá el mail" });
+    ctx.addIssue({
+      code: "custom",
+      path: ["email"],
+      message: "Revisá el mail",
+    });
   } else if (datos.medio === "mail" && !datos.email) {
     ctx.addIssue({ code: "custom", path: ["email"], message: COMPLETA });
   }
   if (datos.tipo === "stock" && !datos.autoStock) {
-    ctx.addIssue({ code: "custom", path: ["autoStock"], message: "Contanos qué auto" });
+    ctx.addIssue({
+      code: "custom",
+      path: ["autoStock"],
+      message: "Contanos qué auto",
+    });
   }
 }
 

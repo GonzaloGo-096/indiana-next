@@ -29,14 +29,6 @@ const USO_MODELO = {
   boxer: "Utilitario grande para tu negocio",
 };
 
-const USO_TIPO = {
-  chico: "Fácil de estacionar y económico",
-  sedan: "Baúl grande y viajes cómodos",
-  suv: "Más altura y espacio",
-  pickup: "Para trabajo o campo",
-  stock: "Ya viste uno en la web",
-};
-
 export const NO_SE_0KM = Object.freeze({
   value: "no-se",
   label: "Ayudame a elegir",
@@ -150,9 +142,11 @@ function opcionesPlanes() {
 }
 
 function opcionesUsados() {
+  // Sin fotos: cada tipo lleva su dibujo (Silueta.jsx)
   return TIPOS_DE_USADO.map((t) => ({
     ...t,
-    uso: USO_TIPO[t.value] || "",
+    silueta: t.value,
+    antetitulo: "Buscás",
     imagen: null,
     foto: null,
   }));

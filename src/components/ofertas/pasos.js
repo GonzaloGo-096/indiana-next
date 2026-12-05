@@ -83,13 +83,16 @@ export const PASOS = Object.freeze({
       campos: ["tipo"],
     },
     {
-      id: "entrega",
-      etiqueta: "Tu usado",
-      detalle: "Si entregás tu auto",
-      pregunta: "¿Tenés un auto para entregar?",
-      ayuda: "Lo tomamos como parte de pago.",
+      // Como en 0km, más el auto que entrega si elige esa opción
+      id: "pago",
+      etiqueta: "Condiciones de operación",
+      detalle: "Contado, cuotas o tu usado",
+      pregunta: "¿Qué forma de compra te conviene?",
+      ayuda: "Si entregás tu auto, lo tomamos como parte de pago.",
       tipo: "usado",
-      campos: ["autoStock", "entregaUsado", "usadoEntrega"],
+      campo: "pago",
+      opciones: FORMAS_DE_PAGO,
+      campos: ["pago", "usadoEntrega", "autoStock"],
     },
     CONTACTO,
   ],
@@ -99,7 +102,7 @@ export const PASOS = Object.freeze({
 export const VALORES_INICIALES = Object.freeze({
   "0km": { modelo: "", pago: "" },
   "plan-ahorro": { plan: "", cuota: "" },
-  usados: { tipo: "", autoStock: "", entregaUsado: false, usadoEntrega: "" },
+  usados: { tipo: "", autoStock: "", pago: "", usadoEntrega: "" },
 });
 
 /** En qué paso está un campo (para volver a él si falla al enviar). */

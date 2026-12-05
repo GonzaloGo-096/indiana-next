@@ -133,7 +133,7 @@ export default function OfertaForm({
     let ok = await trigger(actual.campos);
     // La regla cruzada del esquema solo corre con el formulario entero válido.
     if (
-      actual.id === "entrega" &&
+      actual.campos.includes("autoStock") &&
       getValues("tipo") === "stock" &&
       !getValues("autoStock").trim()
     ) {

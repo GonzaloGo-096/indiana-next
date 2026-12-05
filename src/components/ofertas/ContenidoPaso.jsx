@@ -36,10 +36,10 @@ export default function ContenidoPaso({
     case "usado":
       return (
         <PasoUsado
-          register={register}
+          actual={actual}
           errors={errors}
           control={control}
-          setValue={setValue}
+          propsEleccion={propsEleccion}
         />
       );
     case "contacto":

@@ -1,0 +1,6 @@
+/* Paso 2 de usados (PasoDatos.jsx): las cuatro formas de compra en dos
+   columnas, para que el campo del auto que entrega entre sin scroll. */
+
+.enDos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}

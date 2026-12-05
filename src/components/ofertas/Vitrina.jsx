@@ -3,6 +3,7 @@
 import Image, { getImageProps } from "next/image";
 import { Ic, ICONO_OPCION } from "./iconos";
 import { AUTO_ELEGIDO } from "./transicion";
+import Silueta from "./Silueta";
 import s from "./Vitrina.module.css";
 
 const TAMANO_VITRINA = "(max-width: 991px) 30vw, 40vw";
@@ -53,16 +54,23 @@ function partesDelNombre(label = "") {
  */
 export default function Vitrina({ opcion, pasos, paso, respuestas, irA }) {
   if (!opcion) return null;
-  const [marca, modelo] = partesDelNombre(opcion.label);
+  // respuestas[0]: el nombre elegido (en usados, el auto puntual del stock)
+  const [peugeot, modelo] = partesDelNombre(respuestas[0] || opcion.label);
+  const marca = peugeot || opcion.antetitulo;
+  // Todos los pasos intermedios, respondidos o no: el lugar queda reservado
+  // desde el paso 2, así al llegar al 3 la vitrina no se mueve; solo aparece
+  // el dato.
   const datos = pasos
     .map((p, i) => ({ i, etiqueta: p.etiqueta, valor: respuestas[i] }))
-    .filter((d) => d.i > 0 && d.i < paso && d.valor);
+    .filter((d) => d.i > 0 && d.i < pasos.length - 1);
 
   return (
-    <div className={s.vitrina}>
+    <div className={`${s.vitrina} ${opcion.silueta ? s.conSilueta : ""}`}>
       <span className={s.piso} aria-hidden="true" />
       <div className={s.foto} style={{ viewTransitionName: AUTO_ELEGIDO }}>
-        {opcion.imagen ? (
+        {opcion.silueta ? (
+          <Silueta tipo={opcion.silueta} />
+        ) : opcion.imagen ? (
           <Image
             src={opcion.imagen.url}
             alt={opcion.label}
@@ -83,7 +91,11 @@ export default function Vitrina({ opcion, pasos, paso, respuestas, irA }) {
 
       <div className={s.ficha}>
         <strong className={s.nombre}>
-          {marca && <span className={s.marca}>{marca}</span>}
+          {marca && (
+            <span className={`${s.marca} ${peugeot ? "" : s.antetitulo}`}>
+              {marca}
+            </span>
+          )}
           {modelo}
         </strong>
         {opcion.precio && (
@@ -96,9 +108,14 @@ export default function Vitrina({ opcion, pasos, paso, respuestas, irA }) {
         {datos.length > 0 && (
           <ul className={s.datos}>
             {datos.map((d) => (
-              <li key={d.i}>
+              <li
+                key={d.i}
+                className={d.i < paso && d.valor ? "" : s.pendiente}
+                aria-hidden={d.i < paso && d.valor ? undefined : true}
+                inert={d.i < paso && d.valor ? undefined : true}
+              >
                 <span className={s.datoEtiqueta}>{d.etiqueta}</span>
-                <strong className={s.datoValor}>{d.valor}</strong>
+                <strong className={s.datoValor}>{d.valor || "—"}</strong>
                 <button
                   type="button"
                   className={s.cambiar}

@@ -12,7 +12,6 @@ import Portada from "./Portada";
 import Escenario from "./Escenario";
 import { opcionesEscena } from "./escena";
 import { stockParaLanding } from "./stock";
-import OfertaTarjetas from "./OfertaTarjetas";
 import PieOferta from "./PieOferta";
 import BarraCelular from "./BarraCelular";
 import styles from "./OfertaLanding.module.css";
@@ -101,11 +100,9 @@ export default async function OfertaLanding({ variante }) {
           <Portada v={v} opciones={opciones} fotosStock={fotosStock} />
         </Escenario>
         <Confianza />
-        {/* En 0km y planes los modelos ya están en el formulario (decidido
-            el 5-dic-2026); en usados se muestran autos reales del stock. */}
-        {v.slug === "usados" && (
-          <OfertaTarjetas variante={v.slug} titulo={v.tarjetasTitulo} />
-        )}
+        {/* Sin tarjetas en ninguna landing (5-dic-2026): en 0km y planes los
+            modelos ya están en el formulario, y en usados el stock trae
+            autos con datos a medio cargar ("toyota 2005 2009"). */}
         {/* Sin "Cómo funciona" (decidido el 5-dic-2026): la portada y los
             pasos numerados del formulario ya cuentan el camino. */}
         <Preguntas preguntas={v.preguntas} />

@@ -43,6 +43,15 @@
   margin: 10% 11% 2%;
 }
 
+/* Usados: el dibujo trae su propia sombra; el piso es para las fotos */
+.conSilueta .foto {
+  color: var(--color-brand-500);
+}
+
+.conSilueta .piso {
+  display: none;
+}
+
 .foto img {
   object-fit: contain;
   object-position: 50% 70%;
@@ -170,6 +179,15 @@
   color: var(--color-text-primary);
 }
 
+/* Un paso todavía sin responder: ocupa su lugar pero no se ve */
+.pendiente {
+  visibility: hidden;
+}
+
+.datos li:not(.pendiente) {
+  animation: aparecer 0.4s 0.15s ease both;
+}
+
 /* El mismo botón que el del modelo: dos "Cambiar" juntos se ven iguales */
 .datos .cambiar {
   margin-left: auto;
@@ -259,6 +277,31 @@
 
   .datoEtiqueta {
     display: none;
+  }
+}
+
+/* Celular angosto: los nombres de usados son largos ("SUV / crossover",
+   "Entrego mi usado + diferencia"). Sin el "Buscás", más chico, y la
+   respuesta en una línea con puntos suspensivos: el Cambiar siempre entra. */
+@media (max-width: 575px) {
+  .antetitulo {
+    display: none;
+  }
+
+  .nombre {
+    min-width: 0;
+    font-size: var(--font-size-lg);
+  }
+
+  .datos li {
+    flex-wrap: nowrap;
+  }
+
+  .datoValor {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 

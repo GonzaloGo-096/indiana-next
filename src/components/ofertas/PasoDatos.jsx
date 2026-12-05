@@ -3,55 +3,29 @@
 import { useWatch } from "react-hook-form";
 import { Botonera, Campo, Texto } from "./campos";
 import { MEDIOS } from "./opciones";
-import eleccion from "./Eleccion.module.css";
-import { ContenidoOpcion } from "./Eleccion";
+import { Opciones } from "./Eleccion";
+import s from "./PasoDatos.module.css";
 
-/** Paso 2 de usados: el auto del stock (si eligió uno) y el auto para entregar. */
-export function PasoUsado({ register, errors, control, setValue }) {
-  const tipo = useWatch({ control, name: "tipo" });
-  const entrega = useWatch({ control, name: "entregaUsado" });
+const ENTREGA = "usado-mas-diferencia";
 
+/**
+ * Paso 2 de usados: la forma de compra, como en 0km. Si elige "Entrego mi
+ * usado + diferencia" no avanza solo: aparece el campo para contar qué auto
+ * entrega (opcional), y sigue con el botón.
+ */
+export function PasoUsado({ actual, errors, control, propsEleccion }) {
+  const pago = useWatch({ control, name: actual.campo });
+  const { register, avanzar } = propsEleccion;
   return (
     <>
-      {tipo === "stock" && (
-        <Campo
-          id="autoStock"
-          label="¿Qué auto del stock viste?"
-          icono="buscar"
-          error={errors.autoStock?.message}
-        >
-          <Texto
-            id="autoStock"
-            register={register}
-            error={errors.autoStock}
-            placeholder="Ej: Toyota Corolla 2021"
-          />
-        </Campo>
-      )}
-      <div
-        className={eleccion.opciones}
-        role="radiogroup"
-        aria-label="¿Tenés un auto para entregar?"
-      >
-        {[
-          { valor: true, texto: "Sí, tengo uno", icono: "cambio" },
-          { valor: false, texto: "No", icono: "cruz" },
-        ].map((o) => (
-          <button
-            key={o.texto}
-            type="button"
-            role="radio"
-            aria-checked={entrega === o.valor}
-            className={`${eleccion.opcion} ${entrega === o.valor ? eleccion.opcionActiva : ""}`}
-            onClick={() =>
-              setValue("entregaUsado", o.valor, { shouldDirty: true })
-            }
-          >
-            <ContenidoOpcion label={o.texto} icono={o.icono} />
-          </button>
-        ))}
-      </div>
-      {entrega && (
+      <Opciones
+        campo={actual.campo}
+        opciones={actual.opciones}
+        {...propsEleccion}
+        avanzar={(valor) => valor !== ENTREGA && avanzar()}
+        className={s.enDos}
+      />
+      {pago === ENTREGA && (
         <Campo
           id="usadoEntrega"
           label="Marca, modelo y año de tu auto"

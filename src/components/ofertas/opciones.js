@@ -48,7 +48,10 @@ export const TIPOS_DE_USADO = Object.freeze([
   { value: "sedan", label: "Sedán" },
   { value: "suv", label: "SUV / crossover" },
   { value: "pickup", label: "Pick-up / utilitario" },
-  { value: "stock", label: "Un auto puntual del stock" },
+  NO_SE,
+  // No se muestra en el paso 1: lo elige la tarjeta "Consultar" de un auto
+  // del stock, que además completa cuál (autoStock).
+  { value: "stock", label: "Un auto del stock", oculta: true },
 ]);
 
 export const valores = (opciones) => opciones.map((o) => o.value);

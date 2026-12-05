@@ -9,7 +9,8 @@ import styles from "./Eleccion.module.css";
  * moverse entre opciones sería una trampa). `detail` es 0 en esos clicks.
  */
 export function alTocar(e, avanzar) {
-  if (e.detail > 0) avanzar();
+  // El valor tocado viaja: usados no avanza si eligió "Entrego mi usado"
+  if (e.detail > 0) avanzar(e.currentTarget.value);
 }
 
 /**
@@ -37,9 +38,16 @@ export function ContenidoOpcion({ valor, label, uso, icono }) {
 }
 
 /** Una sola elección entre pocas opciones de texto (forma de pago, cuota). */
-export function Opciones({ campo, opciones, register, valorActual, avanzar }) {
+export function Opciones({
+  campo,
+  opciones,
+  register,
+  valorActual,
+  avanzar,
+  className = "",
+}) {
   return (
-    <div className={styles.opciones} role="radiogroup">
+    <div className={`${styles.opciones} ${className}`} role="radiogroup">
       {opciones.map((o, i) => (
         <label
           key={o.value}

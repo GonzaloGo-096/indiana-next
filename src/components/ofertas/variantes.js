@@ -119,9 +119,15 @@ export const VARIANTES = Object.freeze({
     origenTecnom: "Web Indiana | Form. Leads-Usados",
     whatsappMensaje: "Hola, dejé mis datos en la web por un usado",
     titulo: "Contanos qué buscás",
-    subtitulo: "Usados multimarca en Tucumán",
-    bajada: "Te mandamos opciones del stock que encajen con tu presupuesto.",
-    boton: "Quiero un asesor",
+    // Mismo esquema que 0km (5-dic-2026). Sin "presupuesto": el formulario
+    // no lo pregunta; lo charla el asesor.
+    subtitulo: "Tu próximo usado, en 3 simples pasos",
+    bajada:
+      "Elegís qué tipo de auto buscás, nos contás cómo pensás comprarlo y un asesor de Indiana te acompaña personalmente a encontrar el indicado.",
+    destacado: "un asesor de Indiana te acompaña personalmente",
+    invitacion: "Empezar",
+    invitacionDetalle: "Menos de un minuto · sin compromiso",
+    boton: "Quiero que me asesoren",
     beneficios: [
       "Stock multimarca actualizado",
       "Tomamos tu usado como parte de pago",

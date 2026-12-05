@@ -8,17 +8,13 @@ import { etiqueta } from "./opciones";
  */
 export function respuestasPorPaso(variante, valores, opciones) {
   const [primero, segundo] = PASOS[variante];
-  const lista = [etiqueta(opciones, valores[primero.campo]) || ""];
-
-  if (segundo.campo) {
-    lista.push(etiqueta(segundo.opciones, valores[segundo.campo]) || "");
-  } else {
-    // Usados: el segundo paso pregunta si entrega un auto.
-    lista.push(
-      valores.entregaUsado
-        ? valores.usadoEntrega || "Entrego mi auto"
-        : "Sin usado"
-    );
-  }
-  return lista;
+  // Usados desde una tarjeta del stock: el auto puntual, no "Un auto del stock"
+  const elegido =
+    valores[primero.campo] === "stock" && valores.autoStock
+      ? valores.autoStock
+      : etiqueta(opciones, valores[primero.campo]);
+  return [
+    elegido || "",
+    etiqueta(segundo.opciones, valores[segundo.campo]) || "",
+  ];
 }

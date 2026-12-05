@@ -98,6 +98,16 @@
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* Los dibujos de usados (Silueta.jsx): grises, de marca al elegirlos */
+.foto {
+  color: var(--color-neutral-600);
+}
+
+.activa .foto,
+.tarjeta:hover .foto {
+  color: var(--color-brand-500);
+}
+
 .activa .foto img {
   transform: scale(1.04);
 }

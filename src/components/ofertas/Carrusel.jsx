@@ -5,6 +5,7 @@ import Image from "next/image";
 import { alTocar } from "./Eleccion";
 import { Ic, ICONO_OPCION } from "./iconos";
 import { AUTO_ELEGIDO } from "./transicion";
+import Silueta from "./Silueta";
 import s from "./Carrusel.module.css";
 
 /**
@@ -59,56 +60,60 @@ export default function Carrusel({
         aria-invalid={Boolean(error)}
         onScroll={medir}
       >
-        {opciones.map((o, i) => {
-          const activa = valorActual === o.value;
-          return (
-            <label
-              key={o.value}
-              className={`${s.tarjeta} ${activa ? s.activa : ""}`}
-              style={{ "--i": i }}
-            >
-              <input
-                type="radio"
-                value={o.value}
-                className={s.radio}
-                {...register(campo)}
-                onClick={(e) => alTocar(e, avanzar)}
-              />
-              <span
-                className={s.foto}
-                style={
-                  activa ? { viewTransitionName: AUTO_ELEGIDO } : undefined
-                }
+        {opciones
+          .filter((o) => !o.oculta)
+          .map((o, i) => {
+            const activa = valorActual === o.value;
+            return (
+              <label
+                key={o.value}
+                className={`${s.tarjeta} ${activa ? s.activa : ""}`}
+                style={{ "--i": i }}
               >
-                {o.imagen ? (
-                  <Image src={o.imagen.url} alt="" fill sizes="240px" />
-                ) : (
-                  <span className={s.icono}>
-                    <Ic
-                      nombre={ICONO_OPCION[o.value] || "pregunta"}
-                      width="44"
-                      height="44"
-                      strokeWidth="1.4"
-                    />
-                  </span>
-                )}
-              </span>
-              <span className={s.texto}>
-                <span className={s.nombre}>{o.label}</span>
-                {/* Sin descripción del modelo ("Fastback de diseño…"): la
+                <input
+                  type="radio"
+                  value={o.value}
+                  className={s.radio}
+                  {...register(campo)}
+                  onClick={(e) => alTocar(e, avanzar)}
+                />
+                <span
+                  className={s.foto}
+                  style={
+                    activa ? { viewTransitionName: AUTO_ELEGIDO } : undefined
+                  }
+                >
+                  {o.imagen ? (
+                    <Image src={o.imagen.url} alt="" fill sizes="240px" />
+                  ) : o.silueta ? (
+                    <Silueta tipo={o.silueta} />
+                  ) : (
+                    <span className={s.icono}>
+                      <Ic
+                        nombre={ICONO_OPCION[o.value] || "pregunta"}
+                        width="44"
+                        height="44"
+                        strokeWidth="1.4"
+                      />
+                    </span>
+                  )}
+                </span>
+                <span className={s.texto}>
+                  <span className={s.nombre}>{o.label}</span>
+                  {/* Sin descripción del modelo ("Fastback de diseño…"): la
                     foto y el nombre alcanzan. En planes, la cuota sí suma. */}
-                {o.precio && (
-                  <span className={s.precio}>
-                    <small>Cuota desde</small> {o.precio}
-                  </span>
-                )}
-              </span>
-              <span className={s.marca} aria-hidden="true">
-                <Ic nombre="check" width="14" height="14" strokeWidth="2.6" />
-              </span>
-            </label>
-          );
-        })}
+                  {o.precio && (
+                    <span className={s.precio}>
+                      <small>Cuota desde</small> {o.precio}
+                    </span>
+                  )}
+                </span>
+                <span className={s.marca} aria-hidden="true">
+                  <Ic nombre="check" width="14" height="14" strokeWidth="2.6" />
+                </span>
+              </label>
+            );
+          })}
       </div>
 
       <button
