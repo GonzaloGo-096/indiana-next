@@ -1,115 +1,211 @@
-/* Portada "showroom": escenario oscuro con el auto elegido y el formulario. */
+/*
+ * Portada: foto real a la izquierda, formulario en una columna blanca a la
+ * derecha. El formulario no va encima de la foto porque en varias fotos
+ * oficiales el auto está a la derecha y quedaría tapado.
+ */
 
 .escenario {
-  position: relative;
-  overflow: hidden;
-  padding: calc(var(--spacing-6) * 1.5) 0 calc(var(--spacing-6) * 2.5);
-  color: var(--color-text-inverse);
-  background:
-    radial-gradient(ellipse 60% 55% at 32% 58%, var(--color-brand-600) 0%, transparent 70%),
-    linear-gradient(180deg, var(--color-brand-900) 0%, var(--color-brand-800) 100%);
-}
-
-.interior {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: calc(var(--spacing-6) * 2);
-  /* Arriba y no centrado: al cambiar de paso el formulario cambia de alto y
-     el título no tiene que moverse. */
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(26rem, 36%);
+  min-height: min(100svh, 56rem);
+  background: var(--color-white);
 }
 
-.columna {
+/* Lado de la foto */
+.visual {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  flex-direction: column;
-  min-width: 0;
+  align-items: flex-end;
+  overflow: hidden;
+  color: var(--color-text-inverse);
+  background: var(--color-neutral-900);
+}
+
+.fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* Velo para leer el texto sobre cualquier foto: arriba (logo) y abajo-izquierda (título). */
+.fondo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-neutral-900) 70%, transparent) 0%,
+      transparent 26%
+    ),
+    linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--color-neutral-900) 88%, transparent) 0%,
+      color-mix(in srgb, var(--color-neutral-900) 35%, transparent) 45%,
+      transparent 70%
+    );
+}
+
+.foto {
+  object-fit: cover;
+  object-position: 50% 55%;
+  animation: acercar 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* La foto nueva aparece sobre la anterior */
+.fotoEntra {
+  animation:
+    aparecer 0.6s ease both,
+    acercar 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Usados: tres fotos reales del stock, una al lado de la otra */
+.stock {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.stockFoto {
+  position: relative;
+}
+
+.stockFoto img {
+  object-fit: cover;
+}
+
+.sinFoto {
+  background: var(--color-neutral-900);
+}
+
+/* Texto sobre la foto */
+.texto {
+  width: 100%;
+  max-width: 44rem;
+  padding: 7rem clamp(var(--spacing-6), 5vw, 5rem)
+    clamp(var(--spacing-6), 5vw, 4rem);
+}
+
+.texto > * {
+  animation: subir 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.texto > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.texto > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.texto > :nth-child(n + 4) {
+  animation-delay: 0.24s;
 }
 
 .sobretitulo {
   margin: 0 0 var(--spacing-3);
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.12em;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-brand-300);
+  color: color-mix(in srgb, var(--color-white) 78%, transparent);
 }
 
 .titulo {
+  max-width: 18ch;
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--font-hero-xl);
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-/* El auto, con piso y sombra. Cambia con animación al elegir otro. */
-.auto {
-  margin: var(--spacing-6) 0 0;
-  animation: entrada var(--transition-medium) both;
-}
-
-.autoFoto {
-  position: relative;
-  width: 112%;
-  margin-left: -6%;
-  aspect-ratio: 16 / 9;
-}
-
-.autoFoto::after {
-  content: "";
-  position: absolute;
-  right: 8%;
-  bottom: 9%;
-  left: 8%;
-  z-index: -1;
-  height: 14%;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent);
-}
-
-.autoFoto img {
-  object-fit: contain;
-}
-
-.autoTexto {
-  display: grid;
-  gap: var(--spacing-1);
-  padding-left: var(--spacing-1);
-  border-left: 3px solid var(--color-brand-400);
-  padding-inline-start: var(--spacing-3);
-}
-
-.autoNombre {
-  font-family: var(--font-display);
-  font-size: var(--font-size-2xl);
-  text-transform: uppercase;
-}
-
-.autoUso {
-  font-size: var(--font-size-sm);
-  color: var(--color-brand-200);
-}
-
-.autoPrecio {
-  margin-top: var(--spacing-2);
-  font-family: var(--font-display);
-  font-size: var(--font-hero-lg);
-  line-height: 1;
-}
-
-.autoPrecio small {
-  display: block;
-  margin-bottom: var(--spacing-1);
   font-family: var(--font-poppins, var(--font-poppins-fallback));
-  font-size: var(--font-size-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.bajada {
+  max-width: 38ch;
+  margin: var(--spacing-4) 0 0;
+  font-size: var(--font-size-lg);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--color-white) 85%, transparent);
+}
+
+/* Lo que eligió en el formulario */
+.elegida {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-1) var(--spacing-3);
+  margin: var(--spacing-5) 0 0;
+  padding-top: var(--spacing-4);
+  border-top: 1px solid color-mix(in srgb, var(--color-white) 22%, transparent);
+}
+
+.elegida strong {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.elegida span {
+  color: color-mix(in srgb, var(--color-white) 80%, transparent);
+}
+
+.beneficios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2) var(--spacing-5);
+  margin: var(--spacing-5) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+  color: color-mix(in srgb, var(--color-white) 90%, transparent);
+}
+
+.beneficios li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.check {
+  flex-shrink: 0;
   color: var(--color-brand-300);
 }
 
-@keyframes entrada {
+/* Columna del formulario */
+.panel {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(var(--spacing-6), 3vw, 3rem);
+  padding-top: 6rem;
+  animation: aparecer 0.6s 0.2s ease both;
+}
+
+@keyframes acercar {
+  from {
+    transform: scale(1.06);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes aparecer {
   from {
     opacity: 0;
-    transform: translateX(32px);
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 
   to {
@@ -118,97 +214,70 @@
   }
 }
 
-/* Beneficios en una línea, debajo del auto */
-.beneficios {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-2) var(--spacing-5);
-  margin: var(--spacing-6) 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--font-size-sm);
-  color: var(--color-brand-100);
-}
-
-.beneficios li::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: var(--spacing-2);
-  vertical-align: middle;
-  background: var(--color-brand-400);
-  border-radius: 50%;
-}
-
-/* Usados: sin auto, las garantías ocupan el escenario */
-.garantias {
-  display: grid;
-  gap: var(--spacing-4);
-  margin: calc(var(--spacing-6) * 1.5) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.garantias li {
-  padding-left: var(--spacing-4);
-  font-family: var(--font-display);
-  font-size: var(--font-size-2xl);
-  line-height: 1.1;
-  text-transform: uppercase;
-  border-left: 3px solid var(--color-brand-400);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .auto {
+  .foto,
+  .fotoEntra,
+  .texto > *,
+  .panel {
     animation: none;
   }
 }
 
 @media (max-width: 991px) {
-  .autoFoto {
-    width: 100%;
-    margin-left: 0;
+  .escenario {
+    grid-template-columns: 1fr;
+    min-height: 0;
   }
 
-  .interior {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-6);
+  .visual {
+    min-height: 32rem;
+  }
+
+  .sinFoto {
+    min-height: 0;
+  }
+
+  .texto {
+    padding: 6rem var(--spacing-5) var(--spacing-6);
+  }
+
+  .panel {
+    padding: var(--spacing-6) var(--spacing-5) var(--spacing-6);
   }
 }
 
-@media (max-width: 767px) {
-  .escenario {
-    padding: var(--spacing-5) 0 var(--spacing-6);
+/* Celular: la foto arriba entera y el texto debajo, para no tapar el auto. */
+@media (max-width: 575px) {
+  .visual {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
   }
 
-  .auto {
-    margin-top: var(--spacing-3);
+  .fondo {
+    position: relative;
+    z-index: 0;
+    height: 15rem;
   }
 
-  .autoNombre {
-    font-size: var(--font-size-xl);
+  .texto {
+    position: relative;
+    margin-top: calc(var(--spacing-6) * -1);
+    padding: 0 var(--spacing-5) var(--spacing-6);
   }
 
-  /* En celular la ficha del formulario ya dice para quién es. */
-  .autoUso {
-    display: none;
+  .sinFoto .texto {
+    margin-top: 0;
+    padding-top: 5.5rem;
   }
 
-  .autoPrecio {
-    font-size: var(--font-size-2xl);
+  .bajada {
+    font-size: var(--font-size-base);
   }
 
+  /* En celular el formulario ya muestra lo elegido */
+  .elegida,
   .beneficios {
     display: none;
-  }
-
-  .garantias {
-    margin-top: var(--spacing-5);
-    gap: var(--spacing-2);
-  }
-
-  .garantias li {
-    font-size: var(--font-size-xl);
   }
 }

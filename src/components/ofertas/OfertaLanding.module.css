@@ -1,86 +1,93 @@
+/*
+ * Landing de Google Ads, estilo "concesionario oficial": blanco, negro y el
+ * azul de Indiana solo para acentos y botones; títulos en minúscula normal y
+ * esquinas casi rectas, como el sitio de Peugeot Argentina.
+ */
+
 /* Foco de teclado visible en todo lo clickeable de la landing */
-.encabezadoBoton:focus-visible,
 .cierreBoton:focus-visible,
-.pregunta summary:focus-visible,
 .sede a:focus-visible,
-.pie a:focus-visible,
-.barraPrincipal:focus-visible,
-.barraSecundaria:focus-visible {
-  outline: 3px solid var(--color-brand-300);
-  outline-offset: 2px;
+.pie a:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 3px;
 }
 
-/* Encabezado: logo y botón al formulario */
+/* Los h2/h3 del sitio usan la letra condensada (estilos globales); en la
+   landing todos los títulos van en Poppins, por eso se fija en cada uno. */
+
+/* Encabezado */
 .encabezado {
-  position: sticky;
+  background: var(--color-neutral-900);
+}
+
+.encabezadoSobreFoto {
+  position: absolute;
   top: 0;
+  left: 0;
   z-index: var(--z-sticky);
-  background: var(--color-brand-900);
+  background: transparent;
 }
 
 .encabezadoInterior {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   min-height: 4.5rem;
+}
+
+.encabezadoSobreFoto .encabezadoInterior {
+  padding: var(--spacing-4) clamp(var(--spacing-6), 5vw, 5rem);
 }
 
 .logo {
   width: auto;
-  height: 3.25rem;
-}
-
-.encabezadoBoton {
-  padding: var(--spacing-2) var(--spacing-4);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-brand-600);
-  text-decoration: none;
-  background: var(--color-white);
-  border-radius: var(--border-radius-md);
-  transition: background var(--transition-fast);
-}
-
-.encabezadoBoton:hover {
-  background: var(--color-brand-50);
+  height: 2.75rem;
 }
 
 /* Datos de confianza */
 .confianza {
-  background: var(--color-brand-50);
-  border-bottom: 1px solid var(--color-brand-100);
+  border-block: 1px solid var(--color-neutral-200);
 }
 
 .confianzaLista {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--spacing-3);
   margin: 0 auto;
-  padding-block: var(--spacing-5);
+  padding: 0;
   list-style: none;
+}
+
+.confianzaLista li {
+  padding: var(--spacing-5) var(--spacing-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
   text-align: center;
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-brand-600);
+  color: var(--color-neutral-800);
+}
+
+.confianzaLista li + li {
+  border-left: 1px solid var(--color-neutral-200);
 }
 
 /* Secciones comunes */
 .seccion {
-  padding: var(--section-pad-y) 0;
+  padding: clamp(3rem, 7vw, 5.5rem) 0 0;
 }
 
 .seccionTitulo {
-  margin: 0 0 var(--spacing-5);
-  font-family: var(--font-display);
-  font-size: var(--font-size-2xl);
-  text-transform: uppercase;
-  color: var(--color-brand-500);
+  margin: 0 0 clamp(var(--spacing-6), 3vw, 2.5rem);
+  font-family: var(--font-poppins, var(--font-poppins-fallback));
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
 }
 
-/* Pasos */
+/* Cómo funciona: números grandes, sin cajas */
 .pasos {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-4);
+  gap: clamp(var(--spacing-6), 3vw, 3rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -88,80 +95,31 @@
 }
 
 .paso {
-  padding: var(--spacing-5);
-  background: var(--color-surface-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: var(--border-radius-lg);
+  padding-top: var(--spacing-5);
+  border-top: 2px solid var(--color-neutral-900);
   counter-increment: paso;
 }
 
-.paso h3 {
-  margin: 0 0 var(--spacing-2);
-  font-family: var(--font-display);
-  font-size: var(--font-size-lg);
-  text-transform: uppercase;
+.paso::before {
+  content: "0" counter(paso);
+  display: block;
+  margin-bottom: var(--spacing-3);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  color: var(--color-brand-500);
 }
 
-.paso h3::before {
-  content: counter(paso) ". ";
-  color: var(--color-brand-500);
+.paso h3 {
+  font-family: var(--font-poppins, var(--font-poppins-fallback));
+  margin: 0 0 var(--spacing-2);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
 }
 
 .paso p {
   margin: 0;
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
-}
-
-/* Preguntas */
-.preguntas {
-  display: grid;
-  gap: var(--spacing-3);
-  max-width: 48rem;
-}
-
-.pregunta {
-  padding: var(--spacing-4);
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--border-radius-md);
-}
-
-.pregunta summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--spacing-3);
-  font-weight: var(--font-weight-semibold);
-  list-style: none;
-  cursor: pointer;
-}
-
-.pregunta summary::-webkit-details-marker {
-  display: none;
-}
-
-.pregunta summary::after {
-  content: "";
-  flex-shrink: 0;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-right: 2px solid var(--color-brand-500);
-  border-bottom: 2px solid var(--color-brand-500);
-  transform: rotate(45deg);
-  transition: transform var(--transition-fast);
-}
-
-.pregunta[open] summary::after {
-  transform: rotate(-135deg);
-}
-
-.pregunta:hover {
-  border-color: var(--color-brand-200);
-}
-
-.pregunta p {
-  margin: var(--spacing-3) 0 0;
+  line-height: 1.6;
   color: var(--color-text-secondary);
 }
 
@@ -169,72 +127,115 @@
 .sedes {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--spacing-4);
+  gap: clamp(var(--spacing-6), 3vw, 3rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .sede {
-  padding: var(--spacing-5);
-  background: var(--color-surface-elevated);
-  border-radius: var(--border-radius-lg);
+  padding-top: var(--spacing-5);
+  border-top: 1px solid var(--color-neutral-300);
 }
 
 .sede h3 {
+  font-family: var(--font-poppins, var(--font-poppins-fallback));
   margin: 0 0 var(--spacing-2);
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
 }
 
 .sede a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.sede a::after {
+  content: " · Cómo llegar →";
+  font-weight: var(--font-weight-medium);
   color: var(--color-brand-500);
+}
+
+.sede a:hover {
+  color: var(--color-text-primary);
 }
 
 /* Cierre */
 .cierre {
-  padding: calc(var(--section-pad-y) * 1.5) 0;
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+  padding: clamp(3rem, 7vw, 5rem) 0;
   text-align: center;
   color: var(--color-text-inverse);
-  background: var(--color-brand-600);
+  background: var(--color-neutral-900);
 }
 
 .cierreTitulo {
-  margin: 0 0 var(--spacing-2);
-  font-family: var(--font-display);
-  font-size: var(--font-hero-lg);
-  text-transform: uppercase;
+  margin: 0 0 var(--spacing-3);
+  font-family: var(--font-poppins, var(--font-poppins-fallback));
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
 }
 
 .cierre p {
-  margin: 0 0 var(--spacing-5);
-  color: var(--color-brand-100);
+  margin: 0 0 var(--spacing-6);
+  color: var(--color-neutral-300);
 }
 
 .cierreBoton {
-  display: inline-block;
-  padding: var(--spacing-3) var(--spacing-6);
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0 var(--spacing-6);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-brand-600);
+  color: var(--color-white);
   text-decoration: none;
-  background: var(--color-white);
-  border-radius: var(--border-radius-md);
+  background: var(--color-brand-500);
+  border-radius: var(--border-radius-sm);
+  transition: background var(--transition-fast);
+}
+
+.cierreBoton:hover {
+  background: var(--color-brand-600);
 }
 
 /* Pie */
 .pie {
-  padding: var(--spacing-5) 0;
+  padding: var(--spacing-6) 0;
   font-size: var(--font-size-sm);
   text-align: center;
   color: var(--color-text-tertiary);
 }
 
 .pie a {
-  color: var(--color-brand-500);
+  color: var(--color-text-primary);
 }
 
-/* Barra fija del celular */
-.barraCelular {
-  display: none;
+/* Aparición al hacer scroll: solo donde el navegador lo hace sin JavaScript;
+   en el resto, todo se ve desde el principio. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .seccionTitulo,
+    .paso,
+    .sede {
+      animation: revelar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes revelar {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (max-width: 767px) {
@@ -245,49 +246,25 @@
 
   .confianzaLista {
     grid-template-columns: repeat(2, 1fr);
-    font-size: var(--font-size-sm);
   }
 
-  .encabezadoBoton {
-    display: none;
+  .confianzaLista li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .confianzaLista li:nth-child(n + 3) {
+    border-top: 1px solid var(--color-neutral-200);
+  }
+
+  .encabezadoSobreFoto .encabezadoInterior {
+    padding-inline: var(--spacing-5);
+  }
+
+  .logo {
+    height: 2.25rem;
   }
 
   .pie {
-    padding-bottom: 5.5rem;
-  }
-
-  .barraCelular {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: var(--z-fixed);
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: var(--spacing-2);
-    padding: var(--spacing-3);
-    background: var(--color-white);
-    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
-  }
-
-  .barraPrincipal,
-  .barraSecundaria {
-    min-height: 2.875rem;
-    font: inherit;
-    font-weight: var(--font-weight-semibold);
-    border-radius: var(--border-radius-md);
-    cursor: pointer;
-  }
-
-  .barraPrincipal {
-    color: var(--color-white);
-    background: var(--color-brand-500);
-    border: 0;
-  }
-
-  .barraSecundaria {
-    color: var(--color-brand-500);
-    background: var(--color-white);
-    border: 1px solid var(--color-brand-500);
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 }

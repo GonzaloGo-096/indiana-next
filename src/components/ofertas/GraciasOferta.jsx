@@ -12,7 +12,7 @@ import styles from "./Gracias.module.css";
 export default function GraciasOferta({ variante }) {
   return (
     <>
-      <Encabezado conBoton={false} />
+      <Encabezado />
       <main>
         <section className={styles.portada}>
           <div className="container">

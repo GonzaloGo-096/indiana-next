@@ -13,10 +13,21 @@ function alTocar(e, avanzar) {
 }
 
 /** Opciones grandes con foto (modelos, planes) o con texto (tipos de usado). */
-export function Mosaico({ campo, opciones, register, valorActual, avanzar, error }) {
+export function Mosaico({
+  campo,
+  opciones,
+  register,
+  valorActual,
+  avanzar,
+  error,
+}) {
   const conFoto = opciones.some((o) => o.imagen);
   const conPrecio = opciones.some((o) => o.precio);
-  const clase = [styles.mosaico, conPrecio && styles.mosaicoAncho, !conFoto && styles.mosaicoLista]
+  const clase = [
+    styles.mosaico,
+    conPrecio && styles.mosaicoAncho,
+    !conFoto && styles.mosaicoLista,
+  ]
     .filter(Boolean)
     .join(" ");
 

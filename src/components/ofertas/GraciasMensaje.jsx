@@ -18,8 +18,10 @@ function leerDatos() {
 
 export function mensajePorMedio(datos) {
   if (!datos) return "Un asesor se va a contactar con vos a la brevedad.";
-  if (datos.medio === "llamada") return `Un asesor te llama al ${datos.celular}.`;
-  if (datos.medio === "mail" && datos.email) return `Un asesor te escribe a ${datos.email}.`;
+  if (datos.medio === "llamada")
+    return `Un asesor te llama al ${datos.celular}.`;
+  if (datos.medio === "mail" && datos.email)
+    return `Un asesor te escribe a ${datos.email}.`;
   return `Un asesor te escribe por WhatsApp al ${datos.celular}.`;
 }
 
@@ -51,11 +53,17 @@ export default function GraciasMensaje({ whatsappMensaje }) {
       <span className={styles.icono} aria-hidden>
         ✓
       </span>
-      <h1 className={styles.titulo}>{datos?.nombre ? `¡Gracias, ${datos.nombre}!` : "¡Gracias!"}</h1>
+      <h1 className={styles.titulo}>
+        {datos?.nombre ? `¡Gracias, ${datos.nombre}!` : "¡Gracias!"}
+      </h1>
       <p className={styles.mensaje}>
         {mensajePorMedio(datos)} Te respondemos en horario comercial.
       </p>
-      <WhatsAppLink href={href} componentId="whatsapp-oferta-gracias" className={styles.whatsapp}>
+      <WhatsAppLink
+        href={href}
+        componentId="whatsapp-oferta-gracias"
+        className={styles.whatsapp}
+      >
         Adelantar la charla por WhatsApp
       </WhatsAppLink>
     </div>

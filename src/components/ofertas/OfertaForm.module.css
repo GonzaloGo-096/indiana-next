@@ -3,7 +3,7 @@
 .campo {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-1);
+  gap: var(--spacing-2);
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -14,7 +14,7 @@
   padding: 0;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  color: var(--color-text-primary);
+  color: var(--color-neutral-800);
 }
 
 .opcional {
@@ -22,41 +22,75 @@
   color: var(--color-text-tertiary);
 }
 
+/* 16px de letra como mínimo: con menos, el iPhone agranda la página al tocar el campo. */
 .input {
   width: 100%;
-  min-height: 3rem;
-  padding: var(--spacing-2) var(--spacing-3);
+  min-height: 3.5rem;
+  padding: 0 var(--spacing-4);
   font: inherit;
   font-size: var(--font-size-base);
   color: var(--color-text-primary);
   background: var(--color-white);
   border: 1px solid var(--color-neutral-300);
-  border-radius: var(--border-radius-md);
-  transition: border-color var(--transition-fast);
+  border-radius: var(--border-radius-sm);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.input::placeholder {
+  color: var(--color-neutral-400);
 }
 
 .input:hover {
-  border-color: var(--color-neutral-400);
+  border-color: var(--color-neutral-500);
 }
 
 .input:focus {
-  outline: 3px solid var(--color-brand-500-rgba-30);
+  outline: none;
   border-color: var(--color-brand-500);
+  box-shadow: 0 0 0 3px var(--color-brand-500-rgba-15);
 }
 
 .input[aria-invalid="true"] {
   border-color: var(--color-error-500);
 }
 
-.error {
-  font-size: var(--font-size-xs);
-  color: var(--color-error-600);
+.input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-error-500) 18%, transparent);
 }
 
+.error {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-error-600);
+  animation: aparecerError 0.2s ease both;
+}
+
+.error::before {
+  content: "!";
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  font-size: 0.625rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  background: var(--color-error-600);
+  border-radius: 50%;
+}
+
+/* Cómo preferís que te contactemos: control segmentado */
 .botonera {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-2);
+  padding: 3px;
+  background: var(--color-neutral-100);
+  border-radius: var(--border-radius-sm);
 }
 
 .botonOpcion {
@@ -66,33 +100,54 @@
   justify-content: center;
   min-height: 2.75rem;
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
-  border: 1px solid var(--color-neutral-300);
-  border-radius: var(--border-radius-md);
+  border-radius: calc(var(--border-radius-sm) - 1px);
   cursor: pointer;
   transition:
-    border-color var(--transition-fast),
-    background var(--transition-fast);
+    color var(--transition-fast),
+    background var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .botonOpcion:hover {
-  border-color: var(--color-brand-300);
+  color: var(--color-text-primary);
 }
 
 .botonOpcion:has(:focus-visible) {
-  outline: 3px solid var(--color-brand-300);
+  outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;
 }
 
 .botonOpcionActiva {
-  color: var(--color-brand-500);
   font-weight: var(--font-weight-semibold);
-  background: var(--color-brand-50);
-  border-color: var(--color-brand-500);
+  color: var(--color-text-primary);
+  background: var(--color-white);
+  box-shadow:
+    var(--shadow-sm),
+    0 0 0 1px var(--color-neutral-200);
 }
 
 .radioOculto {
   position: absolute;
   opacity: 0;
   pointer-events: none;
+}
+
+@keyframes aparecerError {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error {
+    animation: none;
+  }
 }

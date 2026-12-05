@@ -2,33 +2,37 @@
  * Tarjetas de cada landing: modelos 0km, planes vigentes o autos del stock.
  * "Cotizar" completa el formulario con esa opción (CotizarButton).
  *
- * Los usados se piden al backend en el servidor, como en el inicio
- * (HomeUsadosCarouselServer): si el backend falla, la sección no aparece y la
- * landing sigue funcionando, porque el formulario no depende del stock.
+ * Los usados se piden al backend en el servidor (stock.js): si el backend
+ * falla, la sección no aparece y la landing sigue funcionando.
  */
 
 import Image from "next/image";
-import { unstable_rethrow } from "next/navigation";
-import { getAllModelos, getModelo, getHomeCeroKmCardImage } from "@/data/modelos";
+import {
+  getAllModelos,
+  getModelo,
+  getHomeCeroKmCardImage,
+} from "@/data/modelos";
 import { getAllPlanes, extraerModeloBase } from "@/data/planes";
-import { vehiclesService } from "@/lib/services/vehiclesApi.server";
-import { mapVehiclesPage } from "@/lib/mappers/vehicleMapper";
-import { sinVendidos } from "@/utils/vehicleEstado";
 import { formatPrice, formatKilometraje, formatYear } from "@/utils/formatters";
-import { createLogger } from "@/lib/logger";
 import CotizarButton from "./CotizarButton";
+import { stockParaLanding } from "./stock";
 import base from "./OfertaLanding.module.css";
 import styles from "./Tarjetas.module.css";
 
-const log = createLogger("ofertas:tarjetas");
-const USADOS_EN_LANDING = 6;
-
-function Tarjeta({ imagen, titulo, detalle, precio, valores }) {
+/** `foto`: imagen que llena el recuadro (autos del stock), no un auto recortado. */
+function Tarjeta({ imagen, titulo, detalle, precio, valores, foto = false }) {
   return (
     <li className={styles.tarjeta}>
-      <div className={styles.tarjetaImagen}>
+      <div
+        className={`${styles.tarjetaImagen} ${foto ? styles.tarjetaFoto : ""}`}
+      >
         {imagen?.url && (
-          <Image src={imagen.url} alt={imagen.alt || titulo} fill sizes="(max-width: 768px) 80vw, 280px" />
+          <Image
+            src={imagen.url}
+            alt={imagen.alt || titulo}
+            fill
+            sizes="(max-width: 768px) 80vw, 280px"
+          />
         )}
       </div>
       <div className={styles.tarjetaCuerpo}>
@@ -39,7 +43,9 @@ function Tarjeta({ imagen, titulo, detalle, precio, valores }) {
             <span>Cuota desde</span> {precio}
           </p>
         )}
-        <CotizarButton valores={valores} className={styles.tarjetaBoton} />
+        <CotizarButton valores={valores} className={styles.tarjetaBoton}>
+          Cotizar <span aria-hidden="true">→</span>
+        </CotizarButton>
       </div>
     </li>
   );
@@ -61,7 +67,9 @@ function tarjetasPlanes() {
     <Tarjeta
       key={p.id}
       // La foto es la del modelo del plan, la misma que en las tarjetas de 0km.
-      imagen={getHomeCeroKmCardImage(getModelo(extraerModeloBase(p.modelos[0])))}
+      imagen={getHomeCeroKmCardImage(
+        getModelo(extraerModeloBase(p.modelos[0]))
+      )}
       titulo={p.plan}
       detalle={p.modelos[0]}
       precio={formatPrice(p.cuotas_desde)}
@@ -71,16 +79,7 @@ function tarjetasPlanes() {
 }
 
 async function tarjetasUsados() {
-  let autos = [];
-  try {
-    const data = await vehiclesService.getVehicles({ limit: USADOS_EN_LANDING * 2, cursor: 1 });
-    autos = sinVendidos(mapVehiclesPage(data, 1).vehicles || []).slice(0, USADOS_EN_LANDING);
-  } catch (error) {
-    unstable_rethrow(error);
-    log.error("No se pudo traer el stock para la landing de usados:", error?.message || error);
-    return null;
-  }
-
+  const autos = await stockParaLanding();
   return autos.map((a) => {
     const anio = formatYear(a.anio || a.año);
     const nombre = [a.title, a.version, anio].filter(Boolean).join(" ");
@@ -89,8 +88,11 @@ async function tarjetasUsados() {
         key={a.id}
         imagen={{ url: a.fotoPrincipal, alt: nombre }}
         titulo={a.title}
-        detalle={[anio, formatKilometraje(a.kilometraje || a.kms)].filter(Boolean).join(" · ")}
+        detalle={[anio, formatKilometraje(a.kilometraje || a.kms)]
+          .filter(Boolean)
+          .join(" · ")}
         valores={{ tipo: "stock", autoStock: nombre }}
+        foto
       />
     );
   });

@@ -8,12 +8,15 @@
  * del aviso de cookies porque no usa cookies ni almacenamiento.
  */
 
-const CLAVES = /^(utm_(source|medium|campaign|term|content|id)|gclid|gbraid|wbraid)$/;
+const CLAVES =
+  /^(utm_(source|medium|campaign|term|content|id)|gclid|gbraid|wbraid)$/;
 const MAX_LARGO = 500;
 
 export function campanaDe(search) {
   try {
-    const pares = [...new URLSearchParams(search)].filter(([k, v]) => CLAVES.test(k) && v);
+    const pares = [...new URLSearchParams(search)].filter(
+      ([k, v]) => CLAVES.test(k) && v
+    );
     return new URLSearchParams(pares).toString().slice(0, MAX_LARGO);
   } catch {
     return "";

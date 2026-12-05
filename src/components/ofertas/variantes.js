@@ -56,7 +56,8 @@ export const VARIANTES = Object.freeze({
       },
       {
         pregunta: "¿Tienen financiación?",
-        respuesta: "Sí. Te contamos las opciones vigentes para el modelo que elijas.",
+        respuesta:
+          "Sí. Te contamos las opciones vigentes para el modelo que elijas.",
       },
       PREGUNTA_RESPUESTA,
     ],
@@ -85,7 +86,8 @@ export const VARIANTES = Object.freeze({
       },
       {
         pregunta: "¿Puedo adelantar la adjudicación?",
-        respuesta: "Sí, licitando. Un asesor te explica cuánto y cuándo conviene.",
+        respuesta:
+          "Sí, licitando. Un asesor te explica cuánto y cuándo conviene.",
       },
       PREGUNTA_RESPUESTA,
     ],
@@ -109,11 +111,13 @@ export const VARIANTES = Object.freeze({
     preguntas: [
       {
         pregunta: "¿Puedo entregar mi auto?",
-        respuesta: "Sí. Marcalo en el formulario y un asesor te pide los datos para tasarlo.",
+        respuesta:
+          "Sí. Marcalo en el formulario y un asesor te pide los datos para tasarlo.",
       },
       {
         pregunta: "¿Puedo ver el auto antes?",
-        respuesta: "Sí. Coordinamos una visita en la sede, cuando te quede cómodo.",
+        respuesta:
+          "Sí. Coordinamos una visita en la sede, cuando te quede cómodo.",
       },
       PREGUNTA_RESPUESTA,
     ],
@@ -131,14 +135,29 @@ export const CONFIANZA = Object.freeze([
 
 export const PASOS_LANDING = Object.freeze([
   { titulo: "Completás el formulario", texto: "Te lleva menos de un minuto." },
-  { titulo: "Un asesor te contacta", texto: "Por el medio que elegiste, en horario comercial." },
-  { titulo: "Coordinamos", texto: "Propuesta, visita o test drive, a tu ritmo." },
+  {
+    titulo: "Un asesor te contacta",
+    texto: "Por el medio que elegiste, en horario comercial.",
+  },
+  {
+    titulo: "Coordinamos",
+    texto: "Propuesta, visita o test drive, a tu ritmo.",
+  },
 ]);
 
 export const PASOS_GRACIAS = Object.freeze([
-  { titulo: "Revisamos", texto: "Un asesor lee tu consulta y prepara la info." },
-  { titulo: "Te contactamos", texto: "Por el medio que elegiste, en horario comercial." },
-  { titulo: "Coordinamos", texto: "Propuesta, visita o test drive, a tu ritmo." },
+  {
+    titulo: "Revisamos",
+    texto: "Un asesor lee tu consulta y prepara la info.",
+  },
+  {
+    titulo: "Te contactamos",
+    texto: "Por el medio que elegiste, en horario comercial.",
+  },
+  {
+    titulo: "Coordinamos",
+    texto: "Propuesta, visita o test drive, a tu ritmo.",
+  },
 ]);
 
 export function getVariante(slug) {

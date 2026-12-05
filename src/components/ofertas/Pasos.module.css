@@ -1,41 +1,35 @@
-/* Formulario en pasos de las landings (OfertaForm, Eleccion, PasoDatos, Resumen). */
+/* Formulario en pasos (OfertaForm, PasoDatos, Resumen). Va sobre la columna
+   blanca de la portada, sin tarjeta propia. */
 
 .formulario {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4);
-  padding: calc(var(--spacing-6) * 1.25);
+  gap: var(--spacing-5);
+  width: 100%;
+  max-width: 34rem;
   color: var(--color-text-primary);
-  background: var(--color-white);
-  border-radius: var(--border-radius-2xl);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
-  scroll-margin-top: calc(var(--spacing-6) * 3);
+  scroll-margin-top: var(--spacing-6);
 }
 
-/* En escritorio, alto mínimo parecido al del primer paso: así la portada no
-   salta al avanzar. */
-@media (min-width: 992px) {
-  .formulario {
-    min-height: 40rem;
-  }
-
-  .acciones {
-    margin-top: auto;
-  }
-}
-
-/* Cabecera: dónde estoy */
+/* Cabecera: qué es y en qué paso estoy */
 .cabecera {
   display: grid;
-  gap: var(--spacing-2);
+  gap: var(--spacing-3);
 }
 
 .etiqueta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-3);
   margin: 0;
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.numeroPaso {
+  font-weight: var(--font-weight-normal);
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-tertiary);
 }
 
@@ -49,23 +43,37 @@
 }
 
 .progreso li {
-  height: 4px;
+  height: 3px;
   background: var(--color-neutral-200);
-  border-radius: 2px;
-  transition: background var(--transition-normal);
+  background-image: linear-gradient(
+    var(--color-brand-500),
+    var(--color-brand-500)
+  );
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size var(--transition-medium);
 }
 
 .progreso .progresoHecho {
-  background: var(--color-brand-500);
+  background-size: 100% 100%;
+}
+
+/* Cada paso entra con una transición corta */
+.cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  animation: entrarPaso 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .pregunta {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--font-size-2xl);
-  line-height: 1.1;
-  text-transform: uppercase;
-  color: var(--color-brand-600);
+  font-family: var(--font-poppins, var(--font-poppins-fallback));
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
 }
 
 .pregunta:focus {
@@ -75,6 +83,7 @@
 .ayuda {
   margin: calc(var(--spacing-2) * -1) 0 0;
   font-size: var(--font-size-sm);
+  line-height: 1.5;
   color: var(--color-text-secondary);
 }
 
@@ -82,7 +91,7 @@
 .fila {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-3);
+  gap: var(--spacing-4);
 }
 
 .resumen {
@@ -98,54 +107,73 @@
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-2);
-  padding: var(--spacing-1) var(--spacing-3);
+  min-height: 2.25rem;
+  padding: 0 var(--spacing-3);
   font: inherit;
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-brand-600);
-  background: var(--color-brand-50);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  background: var(--color-neutral-100);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--border-radius-sm);
   cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.resumenItem:hover {
+  background: var(--color-neutral-200);
 }
 
 .resumenItem:focus-visible {
-  outline: 3px solid var(--color-brand-300);
+  outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;
 }
 
 .resumenCambiar {
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-normal);
   text-decoration: underline;
+  text-underline-offset: 2px;
   color: var(--color-text-secondary);
 }
 
 /* Acciones */
 .acciones {
   display: flex;
-  gap: var(--spacing-2);
-}
-
-.siguiente,
-.volver {
-  min-height: 3.25rem;
-  padding: 0 var(--spacing-5);
-  font: inherit;
-  font-weight: var(--font-weight-semibold);
-  border-radius: var(--border-radius-md);
-  cursor: pointer;
-  transition: background var(--transition-fast);
+  align-items: center;
+  gap: var(--spacing-4);
+  padding-top: var(--spacing-1);
 }
 
 .siguiente {
+  display: inline-flex;
   flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-3);
+  min-height: 3.5rem;
+  padding: 0 var(--spacing-6);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-white);
   background: var(--color-brand-500);
   border: 0;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast);
 }
 
-.siguiente:hover {
-  background: var(--color-brand-600);
+/* Solo con mouse: en el celular el hover queda pegado después de tocar. */
+@media (hover: hover) {
+  .siguiente:hover {
+    background: var(--color-brand-600);
+  }
+}
+
+.siguiente:active {
+  transform: scale(0.99);
 }
 
 .siguiente:disabled {
@@ -153,20 +181,34 @@
   cursor: wait;
 }
 
+.flecha {
+  transition: transform var(--transition-smooth);
+}
+
+.siguiente:hover .flecha {
+  transform: translateX(4px);
+}
+
 .volver {
+  min-height: 3.5rem;
+  padding: 0 var(--spacing-2);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
-  background: var(--color-white);
-  border: 1px solid var(--color-neutral-300);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color var(--transition-fast);
 }
 
 .volver:hover {
-  border-color: var(--color-neutral-400);
+  color: var(--color-text-primary);
 }
 
 .siguiente:focus-visible,
 .volver:focus-visible {
-  outline: 3px solid var(--color-brand-300);
-  outline-offset: 2px;
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 3px;
 }
 
 .error {
@@ -177,18 +219,17 @@
 
 .errorEnvio {
   margin: 0;
-  padding: var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-4);
   font-size: var(--font-size-sm);
   color: var(--color-error-700);
   background: var(--color-error-50);
-  border: 1px solid var(--color-error-200);
-  border-radius: var(--border-radius-md);
+  border-left: 3px solid var(--color-error-500);
 }
 
 .privacidad {
   margin: 0;
   font-size: var(--font-size-xs);
-  text-align: center;
+  line-height: 1.5;
   color: var(--color-text-tertiary);
 }
 
@@ -200,11 +241,31 @@
   overflow: hidden;
 }
 
-@media (max-width: 575px) {
-  .formulario {
-    padding: var(--spacing-5) var(--spacing-4);
+@keyframes entrarPaso {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
   }
 
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuerpo {
+    animation: none;
+  }
+}
+
+@media (max-width: 991px) {
+  .formulario {
+    max-width: none;
+  }
+}
+
+@media (max-width: 575px) {
   .fila {
     grid-template-columns: 1fr;
   }

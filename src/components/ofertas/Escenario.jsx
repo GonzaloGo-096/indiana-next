@@ -6,69 +6,137 @@ import OfertaForm from "./OfertaForm";
 import styles from "./Escenario.module.css";
 
 /**
- * Portada "showroom": el auto que la persona elige en el formulario aparece
- * grande en el escenario y cambia en vivo (idea tomada de Porsche y Cupra,
- * investigación del 4-dic-2026). En usados no hay un auto que mostrar: el
- * escenario muestra las garantías.
+ * Portada con foto real a pantalla completa y el formulario al costado, como
+ * los sitios oficiales (Peugeot Argentina, Line Up, Ruiz; investigación del
+ * 4-dic-2026). La foto cambia según lo que la persona elige en el formulario.
+ *
+ * Al cambiar, la foto anterior queda debajo mientras la nueva aparece: así
+ * nunca se ve un hueco mientras carga.
  */
-function AutoEnEscena({ opcion, destacada }) {
-  if (!opcion?.imagen) return null;
+function FotoDeFondo({ foto }) {
+  const [mostrada, setMostrada] = useState(foto);
+  const [previa, setPrevia] = useState(null);
+  if (foto?.url !== mostrada?.url) {
+    setPrevia(mostrada);
+    setMostrada(foto);
+  }
+  const primera = previa === null;
+
   return (
-    <figure className={styles.auto} key={opcion.value}>
-      <div className={styles.autoFoto}>
+    <div className={styles.fondo}>
+      {previa && (
         <Image
-          src={opcion.imagen.url}
-          alt={opcion.imagen.alt || opcion.label}
+          src={previa.url}
+          alt=""
           fill
-          sizes="(max-width: 767px) 92vw, 640px"
-          priority={destacada}
+          sizes="(max-width: 991px) 100vw, 64vw"
+          className={styles.foto}
+          style={{ objectPosition: previa.foco }}
         />
-      </div>
-      <figcaption className={styles.autoTexto}>
-        <span className={styles.autoNombre}>{opcion.label}</span>
-        <span className={styles.autoUso}>{opcion.uso}</span>
-        {/* En planes, la cuota es el dato principal (como Peugeot Francia). */}
-        {opcion.precio && (
-          <span className={styles.autoPrecio}>
-            <small>Cuota desde</small> {opcion.precio}
-          </span>
-        )}
-      </figcaption>
-    </figure>
+      )}
+      {mostrada && (
+        <Image
+          key={mostrada.url}
+          src={mostrada.url}
+          alt={mostrada.alt}
+          fill
+          sizes="(max-width: 991px) 100vw, 64vw"
+          preload={primera}
+          loading={primera ? undefined : "eager"}
+          className={`${styles.foto} ${primera ? "" : styles.fotoEntra}`}
+          style={{ objectPosition: mostrada.foco }}
+        />
+      )}
+    </div>
   );
 }
 
-export default function Escenario({ v, opciones }) {
+/** Usados: no hay un auto que elegir, se muestran fotos reales del stock. */
+function FotosDelStock({ fotos }) {
+  return (
+    <div className={`${styles.fondo} ${styles.stock}`}>
+      {fotos.slice(0, 3).map((f, i) => (
+        <div key={f.url} className={styles.stockFoto}>
+          <Image
+            src={f.url}
+            alt={f.alt}
+            fill
+            sizes="(max-width: 991px) 34vw, 22vw"
+            preload={i === 0}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Check() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      width="16"
+      height="16"
+      aria-hidden="true"
+      className={styles.check}
+    >
+      <path
+        d="M3 8.5l3 3 7-7"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export default function Escenario({ v, opciones, fotosStock = [] }) {
   const [eleccion, setEleccion] = useState("");
   const alElegir = useCallback((valor) => setEleccion(valor || ""), []);
 
-  const conFotos = opciones.filter((o) => o.imagen);
-  const elegida = conFotos.find((o) => o.value === eleccion);
-  const enEscena = elegida || conFotos[0];
+  const conFoto = opciones.filter((o) => o.foto);
+  const elegida = conFoto.find((o) => o.value === eleccion);
+  const enEscena = elegida || conFoto[0];
+  const hayFoto = Boolean(enEscena) || fotosStock.length > 0;
 
   return (
     <section className={styles.escenario}>
-      <div className={`container ${styles.interior}`}>
-        <div className={styles.columna}>
-          <p className={styles.sobretitulo}>Concesionario oficial Peugeot · Tucumán</p>
+      <div className={`${styles.visual} ${hayFoto ? "" : styles.sinFoto}`}>
+        {enEscena ? (
+          <FotoDeFondo foto={enEscena.foto} />
+        ) : (
+          hayFoto && <FotosDelStock fotos={fotosStock} />
+        )}
+
+        <div className={styles.texto}>
+          <p className={styles.sobretitulo}>
+            Concesionario oficial Peugeot · Tucumán
+          </p>
           <h1 className={styles.titulo}>{v.subtitulo}</h1>
-          {enEscena ? (
-            <AutoEnEscena opcion={enEscena} destacada={!elegida} />
-          ) : (
-            <ul className={styles.garantias}>
-              {v.beneficios.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
+          <p className={styles.bajada}>{v.bajada}</p>
+
+          {elegida && (
+            <p className={styles.elegida} key={elegida.value}>
+              <strong>{elegida.label}</strong>
+              <span>
+                {elegida.precio ? `Cuota desde ${elegida.precio}` : elegida.uso}
+              </span>
+            </p>
           )}
-          {enEscena && (
-            <ul className={styles.beneficios}>
-              {v.beneficios.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-          )}
+
+          <ul className={styles.beneficios}>
+            {v.beneficios.map((b) => (
+              <li key={b}>
+                <Check />
+                {b}
+              </li>
+            ))}
+          </ul>
         </div>
+      </div>
+
+      <div className={styles.panel}>
         <OfertaForm
           variante={v.slug}
           titulo={v.titulo}

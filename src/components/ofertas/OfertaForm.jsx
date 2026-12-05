@@ -1,55 +1,37 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ofertaSchema } from "@/schemas/ofertaSchema";
-import { createLogger } from "@/lib/logger";
 import { Mosaico, Opciones } from "./Eleccion";
 import { PasoContacto, PasoUsado } from "./PasoDatos";
 import Resumen from "./Resumen";
 import { PASOS, VALORES_INICIALES, pasoDeCampo } from "./pasos";
-import { campanaDe } from "./campana";
-import { CAMPO_TRAMPA, CLAVE_GRACIAS, ENDPOINT_CONSULTA } from "./consulta";
+import { CAMPO_TRAMPA } from "./consulta";
+import { useEnvio } from "./useEnvio";
 import { EVENTO_ELEGIR, ID_FORMULARIO } from "./elegir";
 import styles from "./Pasos.module.css";
 
-const log = createLogger("ofertas:formulario");
-
-const ERROR_GENERAL =
-  "No pudimos enviar tu consulta. Probá de nuevo o escribinos por WhatsApp.";
-
 // Lo justo para ver la opción marcada antes de pasar al paso siguiente.
 const PAUSA_AL_ELEGIR_MS = 220;
-
-/** Lo que necesita la página de gracias, solo en esta pestaña (ver CLAVE_GRACIAS). */
-function guardarParaGracias({ nombre, medio, celular, email }) {
-  try {
-    const primerNombre = nombre.trim().split(/\s+/)[0];
-    sessionStorage.setItem(
-      CLAVE_GRACIAS,
-      JSON.stringify({ nombre: primerNombre, medio, celular, email }),
-    );
-  } catch {
-    // Sin sessionStorage la página de gracias muestra el mensaje general.
-  }
-}
 
 /**
  * Formulario de las landings en 3 pasos (pasos.js). `opciones` son las del
  * primer paso, con foto; `onEleccion` avisa qué eligió para mostrarlo en el
  * escenario de la portada.
  */
-export default function OfertaForm({ variante, titulo, boton, opciones, onEleccion }) {
-  const router = useRouter();
-  const campana = useRef("");
-  const trampa = useRef(null);
+export default function OfertaForm({
+  variante,
+  titulo,
+  boton,
+  opciones,
+  onEleccion,
+}) {
   const pregunta = useRef(null);
   const cambioDePaso = useRef(false);
   const [paso, setPaso] = useState(0);
-  const [enviando, setEnviando] = useState(false);
-  const [errorEnvio, setErrorEnvio] = useState("");
+  const { enviar, enviando, errorEnvio, trampa } = useEnvio(variante);
 
   const pasos = PASOS[variante];
   const actual = pasos[paso];
@@ -59,17 +41,30 @@ export default function OfertaForm({ variante, titulo, boton, opciones, onElecci
   const schema = useMemo(() => ofertaSchema(variante), [variante]);
   const form = useForm({
     resolver: zodResolver(schema),
-    defaultValues: { nombre: "", celular: "", medio: "whatsapp", email: "", ...VALORES_INICIALES[variante] },
+    defaultValues: {
+      nombre: "",
+      celular: "",
+      medio: "whatsapp",
+      email: "",
+      ...VALORES_INICIALES[variante],
+    },
   });
-  const { register, handleSubmit, setValue, getValues, setError, trigger, watch, formState } = form;
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    getValues,
+    setError,
+    trigger,
+    control,
+    formState,
+  } = form;
   const { errors } = formState;
-  const medio = watch("medio");
-  const eleccion = watch(campoEleccion);
-  const valorPaso = actual.campo ? watch(actual.campo) : undefined;
-
-  useEffect(() => {
-    campana.current = campanaDe(window.location.search);
-  }, []);
+  // useWatch y no watch: watch impide que el React Compiler optimice el componente.
+  const medio = useWatch({ control, name: "medio" });
+  const eleccion = useWatch({ control, name: campoEleccion });
+  const valorCampo = useWatch({ control, name: actual.campo || campoEleccion });
+  const valorPaso = actual.campo ? valorCampo : undefined;
 
   useEffect(() => {
     onEleccion?.(eleccion);
@@ -105,7 +100,11 @@ export default function OfertaForm({ variante, titulo, boton, opciones, onElecci
   async function avanzar() {
     let ok = await trigger(actual.campos);
     // La regla cruzada del esquema solo corre con el formulario entero válido.
-    if (actual.id === "entrega" && getValues("tipo") === "stock" && !getValues("autoStock").trim()) {
+    if (
+      actual.id === "entrega" &&
+      getValues("tipo") === "stock" &&
+      !getValues("autoStock").trim()
+    ) {
       setError("autoStock", { message: "Contanos qué auto" });
       ok = false;
     }
@@ -130,87 +129,105 @@ export default function OfertaForm({ variante, titulo, boton, opciones, onElecci
     if (i >= 0 && i !== paso) irA(i);
   }
 
-  async function enviar(datos) {
-    setEnviando(true);
-    setErrorEnvio("");
-    try {
-      const res = await fetch(ENDPOINT_CONSULTA, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...datos,
-          variante,
-          campana: campana.current,
-          [CAMPO_TRAMPA]: trampa.current?.value || "",
-        }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || !json.ok) {
-        setErrorEnvio(json.error || ERROR_GENERAL);
-        return;
-      }
-      guardarParaGracias(datos);
-      router.push(`/ofertas/${variante}/gracias`);
-    } catch (error) {
-      log.error("Falló el envío del formulario de la landing", { variante, mensaje: error?.message });
-      setErrorEnvio(ERROR_GENERAL);
-    } finally {
-      setEnviando(false);
-    }
+  // Enter en un paso intermedio avanza en vez de enviar. handleSubmit se arma
+  // acá, al enviar, y no en cada render (enviar y alFallar usan refs).
+  function alEnviar(e) {
+    if (ultimo) return handleSubmit(enviar, alFallar)(e);
+    e.preventDefault();
+    avanzar();
   }
 
-  // Enter en un paso intermedio avanza en vez de enviar.
-  const alEnviar = ultimo
-    ? handleSubmit(enviar, alFallar)
-    : (e) => {
-        e.preventDefault();
-        avanzar();
-      };
-
-  const propsEleccion = { register, valorActual: valorPaso, avanzar: avanzarAlElegir };
+  const propsEleccion = {
+    register,
+    valorActual: valorPaso,
+    avanzar: avanzarAlElegir,
+  };
 
   return (
-    <form id={ID_FORMULARIO} className={styles.formulario} onSubmit={alEnviar} noValidate>
+    <form
+      id={ID_FORMULARIO}
+      className={styles.formulario}
+      onSubmit={alEnviar}
+      noValidate
+    >
       <div className={styles.cabecera}>
         <p className={styles.etiqueta}>
-          {titulo} · Paso {paso + 1} de {pasos.length}
+          <span>{titulo}</span>
+          <span className={styles.numeroPaso}>
+            Paso {paso + 1} de {pasos.length}
+          </span>
         </p>
         <ol className={styles.progreso} aria-hidden>
           {pasos.map((p, i) => (
-            <li key={p.id} className={i <= paso ? styles.progresoHecho : undefined} />
+            <li
+              key={p.id}
+              className={i <= paso ? styles.progresoHecho : undefined}
+            />
           ))}
         </ol>
       </div>
 
-      <h2 ref={pregunta} tabIndex={-1} className={styles.pregunta}>
-        {actual.pregunta}
-      </h2>
-      {actual.ayuda && <p className={styles.ayuda}>{actual.ayuda}</p>}
+      {/* key: cada paso entra con una transición corta (Pasos.module.css). */}
+      <div key={actual.id} className={styles.cuerpo}>
+        <h2 ref={pregunta} tabIndex={-1} className={styles.pregunta}>
+          {actual.pregunta}
+        </h2>
+        {actual.ayuda && <p className={styles.ayuda}>{actual.ayuda}</p>}
 
-      {ultimo && <Resumen variante={variante} valores={getValues()} opciones={opciones} irA={irA} />}
+        {ultimo && (
+          <Resumen
+            variante={variante}
+            valores={getValues()}
+            opciones={opciones}
+            irA={irA}
+          />
+        )}
 
-      {actual.tipo === "mosaico" && (
-        <Mosaico campo={actual.campo} opciones={opciones} error={errors[actual.campo]} {...propsEleccion} />
-      )}
-      {actual.tipo === "opciones" && (
-        <Opciones campo={actual.campo} opciones={actual.opciones} {...propsEleccion} />
-      )}
-      {actual.tipo === "usado" && (
-        <PasoUsado register={register} errors={errors} watch={watch} setValue={setValue} />
-      )}
-      {actual.tipo === "contacto" && <PasoContacto register={register} errors={errors} medio={medio} />}
+        {actual.tipo === "mosaico" && (
+          <Mosaico
+            campo={actual.campo}
+            opciones={opciones}
+            error={errors[actual.campo]}
+            {...propsEleccion}
+          />
+        )}
+        {actual.tipo === "opciones" && (
+          <Opciones
+            campo={actual.campo}
+            opciones={actual.opciones}
+            {...propsEleccion}
+          />
+        )}
+        {actual.tipo === "usado" && (
+          <PasoUsado
+            register={register}
+            errors={errors}
+            control={control}
+            setValue={setValue}
+          />
+        )}
+        {actual.tipo === "contacto" && (
+          <PasoContacto register={register} errors={errors} medio={medio} />
+        )}
 
-      {actual.campo && errors[actual.campo] && (
-        <p className={styles.error} role="alert">
-          Elegí una opción para seguir
-        </p>
-      )}
+        {actual.campo && errors[actual.campo] && (
+          <p className={styles.error} role="alert">
+            Elegí una opción para seguir
+          </p>
+        )}
+      </div>
 
       {/* Campo trampa: fuera de la vista y del teclado; solo un robot lo llena. */}
       <div className={styles.trampa} aria-hidden>
         <label>
           Sitio web
-          <input ref={trampa} type="text" name={CAMPO_TRAMPA} tabIndex={-1} autoComplete="off" />
+          <input
+            ref={trampa}
+            type="text"
+            name={CAMPO_TRAMPA}
+            tabIndex={-1}
+            autoComplete="off"
+          />
         </label>
       </div>
 
@@ -222,23 +239,40 @@ export default function OfertaForm({ variante, titulo, boton, opciones, onElecci
 
       <div className={styles.acciones}>
         {paso > 0 && (
-          <button type="button" className={styles.volver} onClick={() => irA(paso - 1)}>
-            Volver
+          <button
+            type="button"
+            className={styles.volver}
+            onClick={() => irA(paso - 1)}
+          >
+            <span aria-hidden="true">←</span> Volver
           </button>
         )}
         {ultimo ? (
-          <button type="submit" className={styles.siguiente} disabled={enviando}>
+          <button
+            type="submit"
+            className={styles.siguiente}
+            disabled={enviando}
+          >
             {enviando ? "Enviando..." : boton}
+            {!enviando && (
+              <span className={styles.flecha} aria-hidden="true">
+                →
+              </span>
+            )}
           </button>
         ) : (
           <button type="button" className={styles.siguiente} onClick={avanzar}>
             Siguiente
+            <span className={styles.flecha} aria-hidden="true">
+              →
+            </span>
           </button>
         )}
       </div>
       {ultimo && (
         <p className={styles.privacidad}>
-          Tus datos solo los usa Indiana para contactarte, por el medio que elijas.
+          Tus datos solo los usa Indiana para contactarte, por el medio que
+          elijas.
         </p>
       )}
     </form>

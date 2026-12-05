@@ -9,7 +9,11 @@
  * sus reservas (investigación del 4-dic-2026, docs/landings-ofertas.md).
  */
 
-import { getAllModelos, getModelo, getHomeCeroKmCardImage } from "@/data/modelos";
+import {
+  getAllModelos,
+  getModelo,
+  getHomeCeroKmCardImage,
+} from "@/data/modelos";
 import { getAllPlanes, extraerModeloBase } from "@/data/planes";
 import { formatPrice } from "@/utils/formatters";
 import { TIPOS_DE_USADO } from "./opciones";
@@ -38,12 +42,41 @@ export const NO_SE_0KM = Object.freeze({
   label: "Ayudame a elegir",
   uso: "Un asesor te recomienda según tu uso",
   imagen: null,
+  foto: null,
 });
 
 function imagenDe(modelo) {
   const img = getHomeCeroKmCardImage(modelo);
   return img ? { url: img.url, alt: img.alt } : null;
 }
+
+/**
+ * Foto de portada: la oficial de la marca, con el auto en un lugar real. Es lo
+ * que distingue a los sitios oficiales (Peugeot, Line Up, Ruiz) de las landings
+ * armadas con autos recortados sobre un fondo (investigación del 4-dic-2026).
+ */
+function fotoDe(modelo) {
+  const img = modelo?.heroImage;
+  if (!img?.url) return null;
+  return {
+    url: img.url,
+    alt: img.alt || `Peugeot ${modelo.nombre}`,
+    foco: FOCO_FOTO[modelo.slug] || "50% 55%",
+  };
+}
+
+/**
+ * Dónde está el auto en cada foto (posición horizontal y vertical). La foto se
+ * recorta para llenar la columna, y sin esto el auto queda cortado cuando no
+ * está en el centro. Medido a ojo sobre las fotos actuales.
+ */
+const FOCO_FOTO = {
+  208: "66% 60%",
+  408: "76% 60%",
+  5008: "60% 60%",
+  boxer: "80% 60%",
+  partner: "42% 60%",
+};
 
 function opciones0km() {
   return [
@@ -52,6 +85,7 @@ function opciones0km() {
       label: `Peugeot ${m.nombre}`,
       uso: USO_MODELO[m.slug] || "",
       imagen: imagenDe(m),
+      foto: fotoDe(m),
     })),
     NO_SE_0KM,
   ];
@@ -65,13 +99,23 @@ function opcionesPlanes() {
       uso: p.modelos[0],
       precio: formatPrice(p.cuotas_desde),
       imagen: imagenDe(getModelo(extraerModeloBase(p.modelos[0]))),
+      foto: fotoDe(getModelo(extraerModeloBase(p.modelos[0]))),
     })),
-    { ...NO_SE_0KM, label: "Todavía no sé", uso: "Te ayudamos a elegir el plan" },
+    {
+      ...NO_SE_0KM,
+      label: "Todavía no sé",
+      uso: "Te ayudamos a elegir el plan",
+    },
   ];
 }
 
 function opcionesUsados() {
-  return TIPOS_DE_USADO.map((t) => ({ ...t, uso: USO_TIPO[t.value] || "", imagen: null }));
+  return TIPOS_DE_USADO.map((t) => ({
+    ...t,
+    uso: USO_TIPO[t.value] || "",
+    imagen: null,
+    foto: null,
+  }));
 }
 
 const POR_VARIANTE = {

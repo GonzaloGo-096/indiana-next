@@ -66,7 +66,12 @@ export function Botonera({ name, legend, opciones, register, valorActual }) {
             key={o.value}
             className={`${styles.botonOpcion} ${valorActual === o.value ? styles.botonOpcionActiva : ""}`}
           >
-            <input type="radio" value={o.value} className={styles.radioOculto} {...register(name)} />
+            <input
+              type="radio"
+              value={o.value}
+              className={styles.radioOculto}
+              {...register(name)}
+            />
             {o.label}
           </label>
         ))}

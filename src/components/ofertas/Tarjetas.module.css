@@ -2,7 +2,7 @@
 
 .tarjetas {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: var(--spacing-4);
   margin: 0;
   padding: 0;
@@ -12,33 +12,52 @@
 .tarjeta {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   background: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--card-border-radius);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--border-radius-sm);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-smooth);
+}
+
+.tarjeta:hover {
+  border-color: var(--color-neutral-300);
+  box-shadow: var(--shadow-lg);
 }
 
 .tarjetaImagen {
   position: relative;
   aspect-ratio: 16 / 10;
-  background: var(--color-surface-subtle);
+  overflow: hidden;
+  background: var(--color-neutral-50);
 }
 
 .tarjetaImagen img {
   object-fit: contain;
+  transition: transform var(--transition-slow);
+}
+
+.tarjetaFoto img {
+  object-fit: cover;
+}
+
+.tarjeta:hover .tarjetaImagen img {
+  transform: scale(1.04);
 }
 
 .tarjetaCuerpo {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--spacing-2);
-  padding: var(--spacing-4);
+  gap: var(--spacing-1);
+  padding: var(--spacing-4) var(--spacing-5) var(--spacing-5);
 }
 
 .tarjetaTitulo {
+  font-family: var(--font-poppins, var(--font-poppins-fallback));
   margin: 0;
   font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
 }
 
@@ -49,42 +68,75 @@
 }
 
 .tarjetaPrecio {
-  margin: 0;
-  font-family: var(--font-display);
+  margin: var(--spacing-2) 0 0;
   font-size: var(--font-size-xl);
-  color: var(--color-brand-600);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
 }
 
 .tarjetaPrecio span {
   display: block;
-  font-family: var(--font-poppins, var(--font-poppins-fallback));
   font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
   color: var(--color-text-tertiary);
 }
 
+/* Un enlace con flecha, no un botón más: el botón grande es el del formulario. */
 .tarjetaBoton {
+  align-self: flex-start;
   margin-top: auto;
-  min-height: 2.5rem;
+  padding: var(--spacing-3) 0 0;
   font: inherit;
   font-weight: var(--font-weight-semibold);
   color: var(--color-brand-500);
-  background: var(--color-white);
-  border: 1px solid var(--color-brand-500);
-  border-radius: var(--border-radius-md);
+  background: none;
+  border: 0;
   cursor: pointer;
-  transition:
-    color var(--transition-fast),
-    background var(--transition-fast);
 }
 
-.tarjetaBoton:hover {
-  color: var(--color-white);
-  background: var(--color-brand-500);
+.tarjetaBoton span {
+  display: inline-block;
+  transition: transform var(--transition-smooth);
+}
+
+.tarjeta:hover .tarjetaBoton span {
+  transform: translateX(4px);
 }
 
 .tarjetaBoton:focus-visible {
-  outline: 3px solid var(--color-brand-300);
-  outline-offset: 2px;
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 3px;
+}
+
+/* Aparece al llegar con el scroll (mismo criterio que OfertaLanding.module.css) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tarjeta {
+      animation: revelar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes revelar {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta:hover .tarjetaImagen img,
+  .tarjeta:hover .tarjetaBoton span {
+    transform: none;
+  }
 }
 
 @media (max-width: 767px) {
@@ -99,5 +151,9 @@
 
   .tarjetaTitulo {
     font-size: var(--font-size-base);
+  }
+
+  .tarjetaPrecio {
+    font-size: var(--font-size-lg);
   }
 }
