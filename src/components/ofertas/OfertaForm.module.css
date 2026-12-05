@@ -213,8 +213,8 @@
   align-items: center;
   justify-content: center;
   gap: var(--spacing-2);
-  min-height: 2.75rem;
-  font-size: var(--font-size-sm);
+  min-height: 3.25rem;
+  font-size: var(--font-size-base);
   font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
   cursor: pointer;
@@ -271,5 +271,12 @@
   .label,
   .botoneraFondo {
     transition: none;
+  }
+}
+
+@media (max-width: 575px) {
+  .botonOpcion {
+    gap: var(--spacing-1);
+    font-size: var(--font-size-sm);
   }
 }

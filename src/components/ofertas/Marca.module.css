@@ -1,0 +1,67 @@
+/* Firma de las landings (Marca.jsx). */
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--color-white);
+}
+
+.indiana {
+  width: auto;
+  height: 1.75rem;
+}
+
+.divisor {
+  align-self: stretch;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.25;
+}
+
+.oficial {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+/* El escudo es negro: en fondo oscuro se pasa a blanco */
+.escudo {
+  width: auto;
+  height: 2.25rem;
+  filter: invert(1);
+}
+
+.oficialTexto {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.claro {
+  color: var(--color-neutral-900);
+}
+
+.claro .indiana {
+  filter: brightness(0);
+}
+
+.claro .escudo {
+  filter: none;
+}
+
+@media (max-width: 575px) {
+  .marca {
+    gap: var(--spacing-3);
+  }
+
+  .indiana {
+    height: 1.375rem;
+  }
+
+  .escudo {
+    height: 1.875rem;
+  }
+}

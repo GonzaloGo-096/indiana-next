@@ -1,38 +1,55 @@
-/* Formulario en pasos (OfertaForm, PasoDatos, Resumen): una tarjeta blanca
-   sobre la columna gris clara de la portada. */
+/*
+ * Formulario en pasos (OfertaForm): una tarjeta que ocupa el alto de la
+ * pantalla, para que la sección entera se vea sin desplazarse. Arriba los
+ * pasos, en el medio el paso (con la vitrina en los pasos 2 y 3) y abajo
+ * los botones, siempre en el mismo lugar.
+ */
 
 .formulario {
+  --relleno: clamp(var(--spacing-4), 2.5vw, 2rem);
+
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-5);
+  gap: clamp(var(--spacing-3), 2vh, var(--spacing-5));
   width: 100%;
-  max-width: 34rem;
-  padding: clamp(var(--spacing-5), 2vw, 1.75rem);
+  max-width: 74rem;
+  height: 100%;
+  padding: var(--relleno);
   color: var(--color-text-primary);
   background: var(--color-white);
   border: 1px solid var(--color-neutral-200);
   border-radius: var(--border-radius-xl);
   box-shadow: var(--shadow-xl);
-  scroll-margin-top: var(--spacing-6);
 }
 
-/* Escritorio: alto fijo, igual al del paso más largo (la lista de planes),
-   con los botones siempre abajo. Así no saltan de lugar al cambiar de paso. */
-@media (min-width: 992px) {
-  .formulario {
-    min-height: 52rem;
-  }
-}
-
-/* Cada paso entra con una transición corta */
+/* El medio crece y se achica; si en una pantalla muy baja no entra, se
+   desplaza solo el paso y no la página. */
 .cuerpo {
+  flex: 1;
+  min-height: 0;
   display: flex;
+}
+
+.dividido {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 1fr);
+  gap: clamp(var(--spacing-4), 3vw, 2.5rem);
+}
+
+.panel {
+  display: flex;
+  flex: 1;
   flex-direction: column;
   gap: var(--spacing-4);
-  animation: entrarPaso 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden auto;
+  /* Lugar para el anillo de foco sin que el desplazamiento lo corte */
+  padding: 3px;
+  animation: entrarPaso 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.cuerpoAtras {
+.panelAtras {
   animation-name: entrarPasoAtras;
 }
 
@@ -57,58 +74,6 @@
   color: var(--color-text-secondary);
 }
 
-/* Paso 3 */
-.fila {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-4);
-}
-
-.resumen {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.resumenItem {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  min-height: 2.25rem;
-  padding: 0 var(--spacing-3);
-  font: inherit;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-brand-700);
-  background: var(--color-brand-50);
-  border: 0;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background var(--transition-fast);
-}
-
-.resumenItem:hover {
-  background: var(--color-brand-100);
-}
-
-.resumenItem:focus-visible {
-  outline: 2px solid var(--color-brand-500);
-  outline-offset: 2px;
-}
-
-.resumenCambiar {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-normal);
-  color: var(--color-text-secondary);
-}
-
-/* Acciones */
 .error {
   margin: 0;
   font-size: var(--font-size-sm);
@@ -168,19 +133,41 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cuerpo {
+  .panel {
     animation: none;
   }
 }
 
-@media (max-width: 991px) {
-  .formulario {
-    max-width: none;
+/* Celular: la vitrina pasa a ser una franja arriba del paso */
+@media (max-width: 767px) {
+  .dividido {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--spacing-3);
+  }
+
+  .panel {
+    gap: var(--spacing-3);
   }
 }
 
-@media (max-width: 575px) {
-  .fila {
-    grid-template-columns: 1fr;
+/* Pantallas bajas (notebooks de 768 px de alto, celulares chicos) */
+@media (max-height: 820px) {
+  .ayuda {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 740px) {
+  .formulario {
+    gap: var(--spacing-3);
+  }
+
+  .pregunta {
+    font-size: var(--font-size-lg);
+  }
+
+  .privacidad {
+    display: none;
   }
 }

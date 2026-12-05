@@ -1,41 +1,17 @@
 /* Encabezado de pasos y fila de garantías del formulario (Progreso.jsx). */
 
+/* Franja de pasos arriba de todo, de borde a borde de la tarjeta */
 .progreso {
-  display: grid;
-  gap: var(--spacing-4);
-}
-
-.cabecera {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-3);
-  margin: 0;
-}
-
-.titulo {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-primary);
-}
-
-/* Píldora de aliento: cambia (y entra de nuevo) en cada paso */
-.aliento {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-1);
-  padding: var(--spacing-1) var(--spacing-3);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-brand-500);
-  background: var(--color-brand-50);
-  border-radius: 999px;
-  animation: entrarAliento 0.4s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+  margin: calc(var(--relleno) * -1) calc(var(--relleno) * -1) 0;
+  padding: var(--spacing-6) var(--relleno) var(--spacing-5);
+  background: var(--color-neutral-50);
+  border-bottom: 1px solid var(--color-neutral-200);
+  border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
 }
 
 /* Los pasos: tres nodos y una línea que los une */
 .pasos {
-  --nodo: 2.25rem;
+  --nodo: 3.5rem;
 
   position: relative;
   display: grid;
@@ -69,7 +45,10 @@
   z-index: 1;
   display: grid;
   justify-items: center;
-  gap: var(--spacing-2);
+  gap: 2px;
+  min-width: 0;
+  padding-inline: var(--spacing-2);
+  text-align: center;
 }
 
 .nodo {
@@ -91,14 +70,14 @@
 }
 
 .nodo svg {
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .actual .nodo {
   color: var(--color-brand-500);
   border-color: var(--color-brand-500);
-  box-shadow: 0 0 0 5px var(--color-brand-100);
+  box-shadow: 0 0 0 6px var(--color-brand-100);
 }
 
 .hecho .nodo {
@@ -122,8 +101,9 @@
 }
 
 .etiqueta {
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
+  margin-top: var(--spacing-1);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-tertiary);
   transition: color var(--transition-smooth);
 }
@@ -131,6 +111,31 @@
 .actual .etiqueta,
 .hecho .etiqueta {
   color: var(--color-text-primary);
+}
+
+/* Lo que eligió en ese paso */
+.respuesta {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--font-size-xs);
+  color: var(--color-brand-500);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 575px) {
+  .pasos {
+    --nodo: 2.75rem;
+  }
+
+  .nodo svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .etiqueta {
+    font-size: var(--font-size-sm);
+  }
 }
 
 /* Garantías */
@@ -157,18 +162,6 @@
   color: var(--color-success-600);
 }
 
-@keyframes entrarAliento {
-  from {
-    opacity: 0;
-    transform: translateY(-4px) scale(0.9);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @keyframes marcarNodo {
   from {
     transform: scale(0.6);
@@ -180,12 +173,35 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aliento,
   .hecho .nodo {
     animation: none;
   }
 
   .pasos::after {
     transition: none;
+  }
+}
+
+/* Celulares bajos (iPhone SE y parecidos): pasos más chicos, sin garantías */
+@media (max-width: 767px) and (max-height: 740px) {
+  .progreso {
+    padding-block: var(--spacing-3);
+  }
+
+  .pasos {
+    --nodo: 2.25rem;
+  }
+
+  .nodo svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .etiqueta {
+    font-size: var(--font-size-xs);
+  }
+
+  .garantias {
+    display: none;
   }
 }

@@ -1,124 +1,102 @@
-/* Portada "fondo ambiente" (Portada.jsx). */
+/*
+ * Portada (Portada.jsx): ubicación de las cosas. Tres capas: el fondo (la
+ * foto desenfocada bajo un velo blanco), la foto nítida a la derecha que se
+ * disuelve hacia el texto y hacia abajo, y el contenido encima. Los
+ * movimientos están en PortadaEfectos.module.css.
+ */
 
 .portada {
   position: relative;
   isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100svh;
+  min-height: 34rem;
   overflow: hidden;
-  padding-bottom: clamp(3rem, 6vw, 5rem);
   color: var(--color-neutral-900);
+  background: var(--color-white);
 }
 
-/* Fondo: la foto desenfocada, bajo un velo blanco que se abre hacia la derecha
-   y se funde con la sección siguiente abajo. */
-.ambiente {
+.fondo {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(
-      circle at 80% 30%,
-      var(--color-brand-100) 0%,
-      transparent 55%
-    ),
-    var(--color-neutral-50);
+  z-index: -2;
 }
 
-.ambienteFoto {
+.fondo img {
   object-fit: cover;
-  opacity: 0.6;
-  filter: blur(56px) saturate(1.4);
+  filter: blur(60px) saturate(1.4);
   transform: scale(1.3);
 }
 
-.ambiente::after {
+.fondo::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
+    linear-gradient(0deg, var(--color-white) 0%, transparent 25%),
     linear-gradient(
       90deg,
-      color-mix(in srgb, var(--color-white) 88%, transparent) 0%,
-      color-mix(in srgb, var(--color-white) 35%, transparent) 70%
+      color-mix(in srgb, var(--color-white) 90%, transparent) 25%,
+      color-mix(in srgb, var(--color-white) 55%, transparent) 100%
+    );
+}
+
+/* La foto: sin marco. Se funde a la izquierda (hacia el texto) y abajo
+   (hacia la franja de beneficios). */
+.foto {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: 64%;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 38%),
+    linear-gradient(0deg, transparent 0%, #000 22%);
+  mask-composite: intersect;
+}
+
+.foto img {
+  object-fit: cover;
+}
+
+.sinFoto {
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      var(--color-brand-100) 0%,
+      transparent 50%
     ),
-    linear-gradient(0deg, var(--color-white) 0%, transparent 30%);
+    var(--color-white);
 }
 
-.interior {
-  padding-top: var(--spacing-6);
+.barra {
+  padding-block: var(--spacing-5);
 }
 
-.logo {
-  width: auto;
-  height: 2.75rem;
-  /* El archivo trae aire transparente a la izquierda */
-  margin-left: calc(var(--spacing-3) * -1);
-  filter: brightness(0);
-}
-
-.grilla {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(var(--spacing-6), 5vw, 5rem);
+.cuerpo {
+  display: flex;
   align-items: center;
-  padding-top: clamp(var(--spacing-6), 5vh, 3.5rem);
+  padding-block: var(--spacing-6) clamp(var(--spacing-6), 6vh, 4rem);
 }
 
-.sinVisual {
-  grid-template-columns: minmax(0, 46rem);
-}
-
-/* Texto */
-.texto > * {
-  animation: subir 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-.texto > :nth-child(2) {
-  animation-delay: 0.06s;
-}
-
-.texto > :nth-child(3) {
-  animation-delay: 0.12s;
-}
-
-.texto > :nth-child(n + 4) {
-  animation-delay: 0.18s;
-}
-
-.sobretitulo {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  margin: 0 0 var(--spacing-4);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-brand-500);
-}
-
-/* Punto que "late": señal de que hay alguien del otro lado */
-.punto {
-  width: 0.5rem;
-  height: 0.5rem;
-  background: var(--color-success-600);
-  border-radius: 50%;
-  box-shadow: 0 0 0 0 var(--color-success-300);
-  animation: latir 2s ease-out infinite;
+.texto {
+  max-width: 34rem;
 }
 
 .titulo {
-  max-width: 15ch;
   margin: 0;
   font-family: var(--font-poppins, var(--font-poppins-fallback));
-  font-size: clamp(2.25rem, 4.4vw, 3.875rem);
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
   font-weight: var(--font-weight-semibold);
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
 .bajada {
-  max-width: 36ch;
+  max-width: 30ch;
   margin: var(--spacing-5) 0 0;
   font-size: var(--font-size-lg);
   line-height: 1.55;
@@ -136,6 +114,7 @@
 .secundario {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--spacing-3);
   min-height: 3.5rem;
   padding: 0 var(--spacing-6);
@@ -159,7 +138,7 @@
 
 .secundario {
   color: var(--color-text-primary);
-  background: color-mix(in srgb, var(--color-white) 75%, transparent);
+  background: color-mix(in srgb, var(--color-white) 70%, transparent);
   border: 1px solid var(--color-neutral-200);
   backdrop-filter: blur(8px);
 }
@@ -197,79 +176,105 @@
   outline-offset: 3px;
 }
 
+/* Franja de beneficios al pie de la portada */
+.franja {
+  border-top: 1px solid
+    color-mix(in srgb, var(--color-neutral-900) 10%, transparent);
+}
+
 .beneficios {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-2) var(--spacing-5);
-  margin: var(--spacing-6) 0 0;
-  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-4);
+  margin: 0;
+  padding: var(--spacing-5) 0;
   list-style: none;
   font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
 }
 
 .beneficios li {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: var(--spacing-2);
+  gap: var(--spacing-3);
 }
 
-.beneficios svg {
+.beneficioIcono {
+  display: grid;
   flex-shrink: 0;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
   color: var(--color-success-600);
+  background: var(--color-success-50);
+  border-radius: 50%;
 }
 
-@keyframes subir {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes latir {
-  70% {
-    box-shadow: 0 0 0 8px transparent;
-  }
-
-  100% {
-    box-shadow: 0 0 0 0 transparent;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .texto > *,
-  .punto {
-    animation: none;
-  }
-}
-
+/* Celular y tablet: la foto arriba, a todo el ancho, fundida hacia el texto */
+/* Celular y tablet: la foto arriba, a todo el ancho, fundida hacia el
+   texto. Toma el alto que sobra, así todo entra en la pantalla. */
 @media (max-width: 991px) {
-  .grilla {
-    grid-template-columns: 1fr;
+  .portada {
+    grid-template-rows: auto minmax(7rem, 1fr) auto auto;
+  }
+
+  .foto {
+    position: relative;
+    grid-row: 2;
+    width: 100%;
+    height: auto;
+    margin-top: calc(var(--spacing-4) * -1);
+    mask-image: linear-gradient(0deg, transparent 0%, #000 30%);
+  }
+
+  .barra {
+    grid-row: 1;
+  }
+
+  .cuerpo {
+    grid-row: 3;
+    padding-block: 0 var(--spacing-4);
+  }
+
+  .fondo::after {
+    background: color-mix(in srgb, var(--color-white) 75%, transparent);
+  }
+
+  .franja {
+    grid-row: 4;
+  }
+
+  /* Usados sin fotos del stock: el texto al medio del alto */
+  .sinFoto {
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .sinFoto .cuerpo {
+    grid-row: 2;
+  }
+
+  .sinFoto .franja {
+    grid-row: 3;
   }
 }
 
 @media (max-width: 575px) {
-  .logo {
-    height: 2.25rem;
+  .barra {
+    padding-block: var(--spacing-4);
   }
 
   .bajada {
+    margin-top: var(--spacing-3);
     font-size: var(--font-size-base);
+  }
+
+  .acciones {
+    margin-top: var(--spacing-5);
   }
 
   .principal,
   .secundario {
-    justify-content: center;
     width: 100%;
-  }
-
-  .beneficios {
-    flex-direction: column;
+    min-height: 3.25rem;
   }
 }

@@ -3,7 +3,6 @@
 import { useWatch } from "react-hook-form";
 import { Botonera, Campo, Texto } from "./campos";
 import { MEDIOS } from "./opciones";
-import styles from "./Pasos.module.css";
 import eleccion from "./Eleccion.module.css";
 import { ContenidoOpcion } from "./Eleccion";
 
@@ -72,41 +71,14 @@ export function PasoUsado({ register, errors, control, setValue }) {
   );
 }
 
-/** Último paso: quién es y cómo prefiere que lo contacten. */
+/**
+ * Último paso. Primero cómo prefiere que lo contacten (un toque, sin
+ * escribir), después nombre y celular, y el mail al final: obligatorio solo
+ * si eligió mail.
+ */
 export function PasoContacto({ register, errors, medio }) {
   return (
     <>
-      <div className={styles.fila}>
-        <Campo
-          id="nombre"
-          label="Tu nombre"
-          icono="usuario"
-          error={errors.nombre?.message}
-        >
-          <Texto
-            id="nombre"
-            register={register}
-            error={errors.nombre}
-            autoComplete="given-name"
-          />
-        </Campo>
-        <Campo
-          id="celular"
-          label="Celular con característica"
-          icono="telefono"
-          error={errors.celular?.message}
-        >
-          <Texto
-            id="celular"
-            register={register}
-            error={errors.celular}
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            placeholder="381 555 1234"
-          />
-        </Campo>
-      </div>
       <Botonera
         name="medio"
         legend="¿Cómo preferís que te contactemos?"
@@ -114,6 +86,35 @@ export function PasoContacto({ register, errors, medio }) {
         register={register}
         valorActual={medio}
       />
+      <Campo
+        id="nombre"
+        label="Tu nombre"
+        icono="usuario"
+        error={errors.nombre?.message}
+      >
+        <Texto
+          id="nombre"
+          register={register}
+          error={errors.nombre}
+          autoComplete="given-name"
+        />
+      </Campo>
+      <Campo
+        id="celular"
+        label="Celular con característica"
+        icono="telefono"
+        error={errors.celular?.message}
+      >
+        <Texto
+          id="celular"
+          register={register}
+          error={errors.celular}
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          placeholder="381 555 1234"
+        />
+      </Campo>
       <Campo
         id="email"
         label="Email"

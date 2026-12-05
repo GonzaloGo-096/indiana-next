@@ -1,0 +1,256 @@
+/* Paso 1 del formulario: tarjetas en una fila que se desliza (Carrusel.jsx). */
+
+/* Ocupa todo el alto libre del paso: las tarjetas crecen hasta llenarlo */
+.carrusel {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.fila {
+  display: grid;
+  flex: 1;
+  grid-auto-columns: clamp(13rem, 24%, 17rem);
+  grid-template-rows: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--spacing-4);
+  /* Aire para que la tarjeta levantada y el foco no se corten */
+  padding: var(--spacing-3) var(--spacing-1) var(--spacing-5);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--spacing-1);
+  scrollbar-width: none;
+  /* Los bordes se esfuman: se nota que hay más hacia los costados */
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 var(--sombra-inicio, 2.5rem),
+    #000 calc(100% - var(--sombra-fin, 2.5rem)),
+    transparent 100%
+  );
+}
+
+.fila::-webkit-scrollbar {
+  display: none;
+}
+
+.carrusel[data-inicio] .fila {
+  --sombra-inicio: 0rem;
+}
+
+.carrusel[data-fin] .fila {
+  --sombra-fin: 0rem;
+}
+
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: 26rem;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: var(--color-white);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--border-radius-lg);
+  cursor: pointer;
+  /* Entran en cascada, de izquierda a derecha */
+  animation: entrarTarjeta 0.6s calc(var(--i) * 55ms + 0.05s)
+    cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-smooth),
+    transform var(--transition-smooth);
+}
+
+.foto {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-height: 7rem;
+  /* Las fotos ya traen su sombra de piso: acá solo una luz de estudio */
+  background: linear-gradient(
+    180deg,
+    var(--color-neutral-50) 0%,
+    var(--color-white) 100%
+  );
+}
+
+.foto img {
+  object-fit: contain;
+  object-position: 50% 65%;
+  padding: var(--spacing-3);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--color-brand-500);
+}
+
+.texto {
+  display: grid;
+  gap: 2px;
+  padding: var(--spacing-3) var(--spacing-4) var(--spacing-4);
+}
+
+.nombre {
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.25;
+}
+
+.uso {
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+.precio {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-500);
+}
+
+.precio small {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-tertiary);
+}
+
+.marca {
+  position: absolute;
+  top: var(--spacing-3);
+  right: var(--spacing-3);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: transparent;
+  border: 1.5px solid var(--color-neutral-300);
+  border-radius: 50%;
+  background: var(--color-white);
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+@media (hover: hover) {
+  .tarjeta:hover {
+    border-color: var(--color-brand-300);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+
+  /* El auto "arranca": se acerca y avanza un poco */
+  .tarjeta:hover .foto img {
+    transform: scale(1.07) translateX(3%);
+  }
+}
+
+.tarjeta:active {
+  transform: scale(0.98);
+}
+
+.tarjeta:has(:focus-visible) {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 3px;
+}
+
+.activa {
+  border-color: var(--color-brand-500);
+  box-shadow:
+    0 0 0 1px var(--color-brand-500),
+    var(--shadow-lg);
+}
+
+.activa .marca {
+  color: var(--color-white);
+  background: var(--color-brand-500);
+  border-color: var(--color-brand-500);
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Flechas: solo con mouse, y solo si hay más para ese lado */
+.flecha {
+  position: absolute;
+  top: 40%;
+  display: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font: inherit;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+  background: var(--color-white);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: 50%;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition:
+    opacity var(--transition-smooth),
+    transform var(--transition-smooth);
+}
+
+.flechaAtras {
+  left: var(--spacing-2);
+}
+
+.flechaAdelante {
+  right: var(--spacing-2);
+}
+
+@media (hover: hover) and (min-width: 768px) {
+  .flecha {
+    display: grid;
+  }
+
+  .flecha:hover {
+    transform: scale(1.08);
+  }
+}
+
+.carrusel[data-inicio] .flechaAtras,
+.carrusel[data-fin] .flechaAdelante {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes entrarTarjeta {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta {
+    animation: none;
+  }
+
+  .foto img {
+    transition: none;
+  }
+}
+
+@media (max-width: 575px) {
+  .fila {
+    grid-auto-columns: 58%;
+    gap: var(--spacing-3);
+  }
+}

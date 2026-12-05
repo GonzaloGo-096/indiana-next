@@ -4,9 +4,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ofertaSchema } from "@/schemas/ofertaSchema";
-import { Mosaico, Opciones } from "./Eleccion";
-import { PasoContacto, PasoUsado } from "./PasoDatos";
-import Resumen from "./Resumen";
+import ContenidoPaso from "./ContenidoPaso";
+import Vitrina, { VistaPrevia } from "./Vitrina";
+import { conTransicion } from "./transicion";
+import { respuestasPorPaso } from "./respuestas";
 import Progreso, { Garantias } from "./Progreso";
 import { PASOS, VALORES_INICIALES, pasoDeCampo } from "./pasos";
 import { CAMPO_TRAMPA } from "./consulta";
@@ -19,9 +20,10 @@ import botones from "./Acciones.module.css";
 const PAUSA_AL_ELEGIR_MS = 320;
 
 /**
- * Formulario de las landings en 3 pasos (pasos.js). `opciones` son las del
- * primer paso, con foto; `onEleccion` avisa qué eligió para mostrarlo en el
- * escenario de la portada.
+ * Formulario de las landings en 3 pasos (pasos.js): arriba los pasos; en el
+ * primero, las opciones en fila; en el segundo y el tercero, lo elegido en
+ * una vitrina a la izquierda y el paso a la derecha. `onEleccion` avisa qué
+ * eligió, para el color de fondo de la sección.
  */
 export default function OfertaForm({
   variante,
@@ -72,19 +74,21 @@ export default function OfertaForm({
   const eleccion = useWatch({ control, name: campoEleccion });
   const valorCampo = useWatch({ control, name: actual.campo || campoEleccion });
   const valorPaso = actual.campo ? valorCampo : undefined;
+  const elegida = opciones.find((o) => o.value === eleccion);
 
   useEffect(() => {
     onEleccion?.(eleccion);
   }, [eleccion, onEleccion]);
 
   // Al cambiar de paso, el foco va a la nueva pregunta (lectores de pantalla y
-  // teclado); en la primera carga no, para no mover la página.
+  // teclado) y la sección entera queda a la vista; en la primera carga no,
+  // para no mover la página.
   useEffect(() => {
     if (!cambioDePaso.current || !pregunta.current) return;
     pregunta.current.focus({ preventScroll: true });
-    const { top } = pregunta.current.getBoundingClientRect();
-    if (top < 0 || top > window.innerHeight * 0.6) {
-      pregunta.current.scrollIntoView({ block: "center", behavior: "smooth" });
+    const seccion = pregunta.current.closest("section");
+    if (seccion && Math.abs(seccion.getBoundingClientRect().top) > 40) {
+      seccion.scrollIntoView({ block: "start", behavior: "smooth" });
     }
   }, [paso]);
 
@@ -98,7 +102,7 @@ export default function OfertaForm({
       if (campoEleccion in valores) {
         cambioDePaso.current = true;
         setHaciaAtras(false);
-        setPaso(1);
+        conTransicion(() => setPaso(1));
       }
     }
     window.addEventListener(EVENTO_ELEGIR, alElegir);
@@ -118,8 +122,10 @@ export default function OfertaForm({
     }
     if (!ok) return;
     cambioDePaso.current = true;
-    setHaciaAtras(false);
-    setPaso((i) => Math.min(i + 1, pasos.length - 1));
+    conTransicion(() => {
+      setHaciaAtras(false);
+      setPaso((i) => Math.min(i + 1, pasos.length - 1));
+    });
   }
 
   function avanzarAlElegir() {
@@ -128,8 +134,10 @@ export default function OfertaForm({
 
   function irA(i) {
     cambioDePaso.current = true;
-    setHaciaAtras(i < paso);
-    setPaso(i);
+    conTransicion(() => {
+      setHaciaAtras(i < paso);
+      setPaso(i);
+    });
   }
 
   // Si al enviar falla un dato de un paso anterior, se vuelve a ese paso.
@@ -157,62 +165,54 @@ export default function OfertaForm({
     <form
       id={ID_FORMULARIO}
       className={styles.formulario}
+      aria-label={titulo}
       onSubmit={alEnviar}
       noValidate
     >
-      <Progreso titulo={titulo} pasos={pasos} paso={paso} irA={irA} />
+      <Progreso
+        pasos={pasos}
+        paso={paso}
+        irA={irA}
+        respuestas={respuestasPorPaso(variante, getValues(), opciones)}
+      />
 
-      {/* key: cada paso entra con una transición corta (Pasos.module.css). */}
       <div
-        key={actual.id}
-        className={`${styles.cuerpo} ${haciaAtras ? styles.cuerpoAtras : ""}`}
+        className={`${styles.cuerpo} ${elegida && paso > 0 ? styles.dividido : ""}`}
       >
-        <h2 ref={pregunta} tabIndex={-1} className={styles.pregunta}>
-          {actual.pregunta}
-        </h2>
-        {actual.ayuda && <p className={styles.ayuda}>{actual.ayuda}</p>}
-
-        {ultimo && (
-          <Resumen
-            variante={variante}
-            valores={getValues()}
-            opciones={opciones}
-            irA={irA}
-          />
+        {paso > 0 && (
+          <Vitrina opcion={elegida} alCambiar={() => irA(0)}>
+            {actual.tipo === "contacto" && (
+              <VistaPrevia control={control} opcion={elegida} />
+            )}
+          </Vitrina>
         )}
 
-        {actual.tipo === "mosaico" && (
-          <Mosaico
-            campo={actual.campo}
+        {/* key: cada paso entra con una transición corta (Pasos.module.css).
+            La vitrina queda afuera: no se vuelve a armar entre los pasos 2 y 3. */}
+        <div
+          key={actual.id}
+          className={`${styles.panel} ${haciaAtras ? styles.panelAtras : ""}`}
+        >
+          <h2 ref={pregunta} tabIndex={-1} className={styles.pregunta}>
+            {actual.pregunta}
+          </h2>
+          {actual.ayuda && <p className={styles.ayuda}>{actual.ayuda}</p>}
+          <ContenidoPaso
+            actual={actual}
             opciones={opciones}
-            error={errors[actual.campo]}
-            {...propsEleccion}
-          />
-        )}
-        {actual.tipo === "opciones" && (
-          <Opciones
-            campo={actual.campo}
-            opciones={actual.opciones}
-            {...propsEleccion}
-          />
-        )}
-        {actual.tipo === "usado" && (
-          <PasoUsado
             register={register}
             errors={errors}
             control={control}
             setValue={setValue}
+            medio={medio}
+            propsEleccion={propsEleccion}
           />
-        )}
-        {actual.tipo === "contacto" && (
-          <PasoContacto register={register} errors={errors} medio={medio} />
-        )}
-
-        {actual.campo && errors[actual.campo] && (
-          <p className={styles.error} role="alert">
-            Elegí una opción para seguir
-          </p>
-        )}
+          {actual.campo && errors[actual.campo] && (
+            <p className={styles.error} role="alert">
+              Elegí una opción para seguir
+            </p>
+          )}
+        </div>
       </div>
 
       {/* Campo trampa: fuera de la vista y del teclado; solo un robot lo llena. */}

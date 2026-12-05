@@ -1,0 +1,286 @@
+/*
+ * Vitrina de los pasos 2 y 3 (Vitrina.jsx): el nombre gigante de fondo, el
+ * auto sobre un piso con luz, su ficha y la vista previa del contacto.
+ */
+
+.vitrina {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 45%,
+      var(--color-white) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      160deg,
+      var(--color-brand-50) 0%,
+      var(--color-neutral-50) 100%
+    );
+  border-radius: var(--border-radius-lg);
+}
+
+/* El nombre enorme detrás del auto, que entra deslizándose */
+.gigante {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  z-index: -1;
+  font-family: var(--font-poppins, var(--font-poppins-fallback));
+  font-size: clamp(4rem, 11vw, 10rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-brand-200);
+  transform: translateX(-50%);
+  animation: deslizarNombre 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Luz en el piso, debajo del auto */
+.piso {
+  position: absolute;
+  right: 10%;
+  bottom: 22%;
+  left: 10%;
+  z-index: -1;
+  height: 18%;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    color-mix(in srgb, var(--color-neutral-900) 22%, transparent) 0%,
+    transparent 70%
+  );
+  animation: aparecer 0.8s 0.2s ease both;
+}
+
+.foto {
+  position: relative;
+  min-height: 0;
+  margin: 12% 6% 0;
+}
+
+.foto img {
+  object-fit: contain;
+  object-position: 50% 70%;
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--color-brand-500);
+}
+
+.ficha {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 var(--spacing-4);
+  padding: var(--spacing-4) var(--spacing-5);
+  background: color-mix(in srgb, var(--color-white) 70%, transparent);
+  border-top: 1px solid var(--color-neutral-200);
+  backdrop-filter: blur(10px);
+}
+
+.etiqueta {
+  grid-column: 1;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand-500);
+}
+
+.nombre {
+  grid-column: 1;
+  font-family: var(--font-poppins, var(--font-poppins-fallback));
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.25;
+}
+
+.detalle {
+  grid-column: 1;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.cambiar {
+  display: inline-flex;
+  grid-row: 1 / span 3;
+  grid-column: 2;
+  align-items: center;
+  gap: var(--spacing-2);
+  min-height: 2.5rem;
+  padding: 0 var(--spacing-4);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-500);
+  background: var(--color-white);
+  border: 1px solid var(--color-brand-200);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.cambiar:hover {
+  background: var(--color-brand-50);
+  border-color: var(--color-brand-500);
+}
+
+.cambiar:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+/* Vista previa del contacto, flotando arriba a la derecha */
+.previa {
+  position: absolute;
+  top: var(--spacing-4);
+  right: var(--spacing-4);
+  display: grid;
+  gap: var(--spacing-2);
+  width: min(17rem, 60%);
+  padding: var(--spacing-3);
+  font-size: var(--font-size-sm);
+  background: var(--color-white);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-xl);
+  animation: flotar 0.6s 0.3s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+}
+
+.previaCabecera {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.previaIcono {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--color-white);
+  background: var(--color-brand-500);
+  border-radius: 50%;
+}
+
+.previaIcono[data-medio="whatsapp"] {
+  background: var(--color-success-600);
+}
+
+.globo {
+  margin: 0;
+  padding: var(--spacing-2) var(--spacing-3);
+  line-height: 1.45;
+  background: var(--color-success-50);
+  border-radius: 2px 12px 12px;
+  animation: aparecer 0.35s ease both;
+}
+
+@keyframes deslizarNombre {
+  from {
+    opacity: 0;
+    transform: translateX(-42%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes flotar {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gigante,
+  .piso,
+  .previa,
+  .globo {
+    animation: none;
+  }
+}
+
+/* Celular: la vitrina se vuelve una franja chica arriba del paso */
+@media (max-width: 767px) {
+  .vitrina {
+    grid-template-columns: 6.5rem 1fr;
+    grid-template-rows: auto;
+  }
+
+  .gigante,
+  .piso,
+  .previa {
+    display: none;
+  }
+
+  .foto {
+    aspect-ratio: 4 / 3;
+    margin: var(--spacing-2);
+  }
+
+  .ficha {
+    padding: var(--spacing-2) var(--spacing-3) var(--spacing-2) 0;
+    background: none;
+    border: 0;
+    backdrop-filter: none;
+  }
+
+  .etiqueta {
+    display: none;
+  }
+
+  .nombre {
+    font-size: var(--font-size-base);
+  }
+
+  .detalle {
+    font-size: var(--font-size-xs);
+  }
+
+  .cambiar {
+    min-height: 2.25rem;
+    padding: 0 var(--spacing-3);
+  }
+}
+
+@media (max-width: 767px) and (max-height: 740px) {
+  .vitrina {
+    grid-template-columns: 4.5rem 1fr;
+  }
+
+  .detalle {
+    display: none;
+  }
+}

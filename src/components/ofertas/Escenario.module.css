@@ -1,105 +1,57 @@
-/*
- * Sección del formulario (Escenario.jsx): foto del modelo elegido a la
- * izquierda, formulario a la derecha, sobre la foto desenfocada como fondo.
- */
+/* Sección del formulario (Escenario.jsx): centrada, sobre la foto del
+   modelo elegido muy desenfocada. */
 
 .seccion {
   position: relative;
   isolation: isolate;
+  height: 100svh;
+  min-height: 34rem;
   overflow: hidden;
-  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  padding-block: clamp(var(--spacing-3), 3vh, var(--spacing-6));
 }
 
-/* Fondo de color: la foto desenfocada, aclarada, que arriba se funde con el
-   blanco del final de la portada. */
 .ambiente {
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* Blanco, como el final de la portada: el borde del desenfoque no se nota */
   background: var(--color-white);
 }
 
 .ambiente > * {
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
+/* Arriba se funde con el blanco del pie de la portada */
 .ambiente::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, var(--color-white) 0%, transparent 25%),
+    linear-gradient(180deg, var(--color-white) 0%, transparent 30%),
     color-mix(in srgb, var(--color-white) 45%, transparent);
 }
 
-.grilla {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(24rem, 34rem);
-  gap: clamp(var(--spacing-6), 4vw, 4rem);
-  align-items: start;
-}
-
-.soloFormulario {
-  grid-template-columns: minmax(0, 34rem);
-  justify-content: center;
-}
-
-/* Lado de la foto: queda fijo mientras se completa el formulario */
-.lado {
-  position: sticky;
-  top: var(--spacing-6);
-  display: grid;
-  gap: var(--spacing-4);
-}
-
-.marco {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: var(--border-radius-2xl);
-  box-shadow: 0 30px 60px -30px
-    color-mix(in srgb, var(--color-neutral-900) 45%, transparent);
-}
-
-.leyenda {
-  display: grid;
-  gap: 2px;
-  padding: var(--spacing-4) var(--spacing-5);
-  background: color-mix(in srgb, var(--color-white) 80%, transparent);
-  border-radius: var(--border-radius-lg);
-  box-shadow: var(--shadow-md);
-  backdrop-filter: blur(12px);
-  animation: subir 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-.leyendaEtiqueta {
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-brand-500);
-}
-
-.leyenda strong {
-  font-family: var(--font-poppins, var(--font-poppins-fallback));
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-semibold);
-}
-
-.leyenda span:last-child {
-  color: var(--color-text-secondary);
-}
-
-.panel {
+.centro {
   display: flex;
   justify-content: center;
+  height: 100%;
 }
 
-@keyframes subir {
+/* La tarjeta sube y se aclara al entrar en pantalla */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .centro {
+      animation: subirTarjeta linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes subirTarjeta {
   from {
-    opacity: 0;
-    transform: translateY(8px);
+    opacity: 0.4;
+    transform: translateY(8%) scale(0.96);
   }
 
   to {
@@ -108,20 +60,12 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .leyenda {
-    animation: none;
-  }
-}
-
-/* Celular y tablet: solo el formulario (la portada ya mostró la foto) */
-@media (max-width: 991px) {
-  .grilla {
-    grid-template-columns: minmax(0, 34rem);
-    justify-content: center;
+@media (max-width: 575px) {
+  .seccion {
+    padding: var(--spacing-2) 0;
   }
 
-  .lado {
-    display: none;
+  .centro {
+    padding-inline: var(--spacing-2);
   }
 }

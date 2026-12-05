@@ -1,21 +1,39 @@
 /**
- * Portada de las landings: texto a la izquierda y la foto oficial en un marco
- * a la derecha, sobre un fondo hecho con la misma foto muy desenfocada. Así
- * el color de la página sale del auto y el diseño queda limpio, sin velos
- * oscuros (decidido el 5-dic-2026, opción "fondo ambiente").
+ * Portada de las landings. Diseño integral (5-dic-2026): la foto oficial no
+ * va en una tarjeta, se funde con el fondo, que es la misma foto desenfocada.
+ * Arriba la firma (Indiana + Peugeot), el texto a la izquierda y los
+ * beneficios en una franja al pie. Sin formulario: los botones bajan hasta él.
  *
- * No lleva el formulario: está en la sección siguiente, y los botones bajan
- * hasta él. Es un componente de servidor: llega armado, sin JavaScript.
+ * Ocupa el alto exacto de la pantalla. Los movimientos (PortadaEfectos) son
+ * todos de CSS: el título entra palabra por palabra, la foto respira y, al
+ * bajar, el texto se va y la foto se aleja.
+ *
+ * Es un componente de servidor: llega armado, sin JavaScript.
  */
 
+/** El título partido en palabras, cada una con su turno para entrar. */
+function Titulo({ texto }) {
+  return (
+    <h1 className={s.titulo}>
+      {texto.split(" ").map((palabra, i) => (
+        // El espacio va afuera: dentro de un inline-block se pierde.
+        <Fragment key={i}>
+          <span className={fx.palabra}>
+            <span style={{ "--i": i }}>{palabra}</span>
+          </span>{" "}
+        </Fragment>
+      ))}
+    </h1>
+  );
+}
+
+import { Fragment } from "react";
 import Image from "next/image";
 import CotizarButton from "./CotizarButton";
+import Marca from "./Marca";
 import { Ic } from "./iconos";
 import s from "./Portada.module.css";
-import m from "./PortadaMarco.module.css";
-
-// El logo es blanco sobre transparente; en la portada clara se pinta de negro (CSS).
-const LOGO = "/assets/logos/logos-indiana/indiana-final.webp";
+import fx from "./PortadaEfectos.module.css";
 
 /** La foto de la portada: la marcada como inicial, o la primera con foto. */
 export function fotoInicial(opciones) {
@@ -23,123 +41,74 @@ export function fotoInicial(opciones) {
   return (conFoto.find((o) => o.foto.inicial) || conFoto[0])?.foto || null;
 }
 
-function Marco({ foto, fotosStock }) {
-  if (foto) {
-    return (
-      <figure className={m.marco}>
-        <Image
-          src={foto.url}
-          alt={foto.alt}
-          fill
-          sizes="(max-width: 991px) 100vw, 50vw"
-          preload
-          className={m.foto}
-          style={{ objectPosition: foto.foco }}
-        />
-        <Chip />
-      </figure>
-    );
-  }
-  if (fotosStock.length === 0) return null;
-  return (
-    <figure className={`${m.marco} ${m.mosaico}`}>
-      {fotosStock.slice(0, 3).map((f, i) => (
-        <div key={f.url} className={m.mosaicoFoto}>
-          <Image
-            src={f.url}
-            alt={f.alt}
-            fill
-            sizes="(max-width: 991px) 50vw, 25vw"
-            preload={i === 0}
-          />
-        </div>
-      ))}
-      <Chip />
-    </figure>
-  );
-}
-
-function Chip() {
-  return (
-    <figcaption className={m.chip}>
-      <span className={m.chipIcono}>
-        <Ic nombre="check" width="16" height="16" strokeWidth="2.6" />
-      </span>
-      <span>
-        <strong>Concesionario oficial</strong>
-        <small>Peugeot · Tucumán</small>
-      </span>
-    </figcaption>
-  );
-}
-
 export default function Portada({ v, opciones, fotosStock = [] }) {
-  const foto = fotoInicial(opciones);
-  const fondo = foto || fotosStock[0];
-  const conVisual = Boolean(foto) || fotosStock.length > 0;
+  const foto = fotoInicial(opciones) || fotosStock[0] || null;
 
   return (
-    <section className={s.portada}>
-      <div className={s.ambiente} aria-hidden="true">
-        {fondo && (
-          <Image
-            src={fondo.url}
-            alt=""
-            fill
-            sizes="30vw"
-            className={s.ambienteFoto}
-          />
-        )}
+    <section className={`${s.portada} ${foto ? "" : s.sinFoto}`} data-sin-barra>
+      {foto && (
+        <>
+          <div className={s.fondo} aria-hidden="true">
+            <Image src={foto.url} alt="" fill sizes="20vw" />
+          </div>
+          <div className={`${s.foto} ${fx.foto}`}>
+            <Image
+              src={foto.url}
+              alt={foto.alt}
+              fill
+              sizes="(max-width: 991px) 100vw, 65vw"
+              preload
+              style={{ objectPosition: foto.foco }}
+            />
+          </div>
+        </>
+      )}
+
+      <header className={`container ${s.barra}`}>
+        <Marca claro />
+      </header>
+
+      <div className={`container ${s.cuerpo} ${fx.cuerpo}`}>
+        <div className={s.texto}>
+          <Titulo texto={v.subtitulo} />
+          <p className={`${s.bajada} ${fx.entrar}`}>{v.bajada}</p>
+          <div className={`${s.acciones} ${fx.entrar} ${fx.entrarTarde}`}>
+            <CotizarButton valores={{}} className={s.principal}>
+              {v.titulo}
+              <span className={s.flecha} aria-hidden="true">
+                ↓
+              </span>
+            </CotizarButton>
+            <CotizarButton
+              valores={{ medio: "llamada" }}
+              className={s.secundario}
+            >
+              <Ic nombre="telefono" width="18" height="18" />
+              Que me llamen
+            </CotizarButton>
+          </div>
+        </div>
       </div>
 
-      <div className={`container ${s.interior}`}>
-        <header className={s.marca}>
-          <Image
-            src={LOGO}
-            alt="Indiana Peugeot"
-            width={1080}
-            height={380}
-            className={s.logo}
-            unoptimized
-            loading="eager"
-          />
-        </header>
-
-        <div className={`${s.grilla} ${conVisual ? "" : s.sinVisual}`}>
-          <div className={s.texto}>
-            <p className={s.sobretitulo}>
-              <span className={s.punto} aria-hidden="true" />
-              Concesionario oficial Peugeot · Tucumán
-            </p>
-            <h1 className={s.titulo}>{v.subtitulo}</h1>
-            <p className={s.bajada}>{v.bajada}</p>
-            <div className={s.acciones}>
-              <CotizarButton valores={{}} className={s.principal}>
-                {v.titulo}
-                <span className={s.flecha} aria-hidden="true">
-                  ↓
-                </span>
-              </CotizarButton>
-              <CotizarButton
-                valores={{ medio: "llamada" }}
-                className={s.secundario}
+      {/* En el celular la franja corre sola (marquesina); la copia
+          aria-hidden es la que hace que el giro no tenga corte. */}
+      <div className={`container ${s.franja} ${fx.franja}`}>
+        <ul className={`${s.beneficios} ${fx.pista}`}>
+          {[false, true].flatMap((copia) =>
+            v.beneficios.map((b) => (
+              <li
+                key={`${b}${copia}`}
+                className={copia ? fx.copia : undefined}
+                aria-hidden={copia || undefined}
               >
-                <Ic nombre="telefono" width="18" height="18" />
-                Que me llamen
-              </CotizarButton>
-            </div>
-            <ul className={s.beneficios}>
-              {v.beneficios.map((b) => (
-                <li key={b}>
+                <span className={s.beneficioIcono}>
                   <Ic nombre="check" width="16" height="16" strokeWidth="2.4" />
-                  {b}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {conVisual && <Marco foto={foto} fotosStock={fotosStock} />}
-        </div>
+                </span>
+                {b}
+              </li>
+            ))
+          )}
+        </ul>
       </div>
     </section>
   );

@@ -1,182 +1,27 @@
-/* Elegir en el formulario: fichas con foto (paso 1) y opciones de texto (paso 2). */
-/* Pasa las 300 líneas: fichas y opciones comparten estados (hover, elegido,
-   foco) y se leen juntas. Se separa cuando se reorganice el formulario. */
-
-/* Fichas */
-.mosaico {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-2);
-}
-
-.ficha {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-2);
-  padding: var(--spacing-3);
-  background: var(--color-white);
-  border: 1px solid var(--color-neutral-200);
-  border-radius: var(--border-radius-md);
-  cursor: pointer;
-  transition:
-    border-color var(--transition-fast),
-    box-shadow var(--transition-smooth),
-    transform var(--transition-smooth);
-}
+/* Opciones de texto del formulario (pago, cuota, tipo de usado, entrego
+   mi usado). Las tarjetas del paso 1 están en Carrusel.module.css. */
 
 @media (hover: hover) {
-  .ficha:hover {
-    border-color: var(--color-brand-200);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
-  }
-
   .opcion:hover {
     background: var(--color-brand-50);
     border-color: var(--color-brand-300);
   }
 }
 
-.ficha:active,
+/* Entran de a una, en cascada. "backwards" y no "both": al terminar la
+   animación suelta el transform, y el :active sigue funcionando. */
+.opcion {
+  animation: aparecerOpcion 0.45s calc(var(--i, 0) * 60ms + 0.1s)
+    cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
 .opcion:active {
   transform: scale(0.98);
 }
 
-.ficha:has(:focus-visible) {
-  outline: 2px solid var(--color-brand-500);
-  outline-offset: 2px;
-}
-
-/* Elegida: borde de 2px sin mover nada (el segundo píxel es una sombra) y una marca arriba a la derecha. */
-.fichaActiva {
-  border-color: var(--color-brand-500);
-  box-shadow: inset 0 0 0 1px var(--color-brand-500);
-}
-
-.fichaActiva::after {
-  content: "✓";
-  position: absolute;
-  top: var(--spacing-2);
-  right: var(--spacing-2);
-  display: grid;
-  place-items: center;
-  width: 1.25rem;
-  height: 1.25rem;
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-white);
-  background: var(--color-brand-500);
-  border-radius: 50%;
-  animation: marcar 0.25s cubic-bezier(0.3, 1.4, 0.5, 1) both;
-}
-
-.fichaFoto {
-  position: relative;
-  aspect-ratio: 16 / 9;
-}
-
-.fichaFoto img {
-  object-fit: contain;
-  transition: transform var(--transition-smooth);
-}
-
-.ficha:hover .fichaFoto img {
-  transform: scale(1.05);
-}
-
-.fichaSinFoto {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  color: var(--color-brand-500);
-}
-
-.fichaTexto {
-  display: grid;
-  gap: 2px;
-}
-
-.fichaNombre {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.3;
-  color: var(--color-text-primary);
-}
-
-.fichaUso {
-  font-size: var(--font-size-xs);
-  line-height: 1.4;
-  color: var(--color-text-tertiary);
-}
-
-.fichaPrecio {
-  margin-top: var(--spacing-1);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-brand-500);
-}
-
-.fichaPrecio small {
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-normal);
-  color: var(--color-text-tertiary);
-}
-
-/* Planes: lista de filas; foto chica, nombre y versión, y la cuota a la derecha */
-.mosaicoAncho {
-  grid-template-columns: 1fr;
-}
-
-.mosaicoAncho .ficha {
-  flex-direction: row;
-  align-items: center;
-  gap: var(--spacing-3);
-  padding: var(--spacing-1) var(--spacing-4) var(--spacing-1) var(--spacing-2);
-}
-
-.mosaicoAncho .fichaFoto {
-  flex-shrink: 0;
-  width: 4rem;
-}
-
-.mosaicoAncho .fichaTexto {
-  flex: 1;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--spacing-3);
-  align-items: center;
-}
-
-.mosaicoAncho .fichaUso {
-  grid-column: 1;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.mosaicoAncho .fichaPrecio {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  margin: 0;
-  text-align: right;
-}
-
-.mosaicoAncho .fichaPrecio small {
-  display: block;
-}
-
-/* La marca de elegido va sobre la foto: a la derecha está la cuota */
-.mosaicoAncho .fichaActiva::after {
-  right: auto;
-  left: var(--spacing-2);
-}
-
-/* Opciones de texto (pago, cuota, tipo de usado, entrego mi usado): fila
-   con ícono, texto y una marca a la derecha que se llena al elegir. */
 .opciones {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: var(--spacing-2);
 }
 
@@ -271,17 +116,22 @@
   animation: marcar 0.3s cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
 
-/* Escritorio: una debajo de la otra, llenan el alto fijo del formulario */
-@media (min-width: 992px) {
-  .opciones {
-    grid-template-columns: 1fr;
-  }
-}
-
 .radioOculto {
   position: absolute;
   opacity: 0;
   pointer-events: none;
+}
+
+@keyframes aparecerOpcion {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes marcar {
@@ -295,31 +145,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fichaActiva::after,
+  .opcion,
   .opcionActiva .opcionMarca {
     animation: none;
-  }
-
-  .ficha:hover .fichaFoto img {
-    transform: none;
-  }
-}
-
-@media (max-width: 575px) {
-  .ficha {
-    padding: var(--spacing-2);
-  }
-
-  /* Modelos: tres por fila, solo foto y nombre */
-  .mosaico:not(.mosaicoAncho) .fichaUso {
-    display: none;
-  }
-
-  .mosaico:not(.mosaicoAncho) .fichaNombre {
-    font-size: var(--font-size-xs);
-  }
-
-  .opciones {
-    grid-template-columns: 1fr;
   }
 }

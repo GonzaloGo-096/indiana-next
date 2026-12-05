@@ -11,7 +11,10 @@ export const ID_FORMULARIO = "formulario";
 /** @param {Record<string, string | boolean>} valores - campos a completar */
 export function elegirEnFormulario(valores = {}) {
   window.dispatchEvent(new CustomEvent(EVENTO_ELEGIR, { detail: valores }));
-  document
-    .getElementById(ID_FORMULARIO)
-    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  // A la sección entera, no al formulario: ocupa la pantalla justa.
+  const formulario = document.getElementById(ID_FORMULARIO);
+  (formulario?.closest("section") || formulario)?.scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
 }

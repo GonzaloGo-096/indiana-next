@@ -3,28 +3,14 @@
 import { Ic } from "./iconos";
 import s from "./Progreso.module.css";
 
-// Lo que se le dice en cada paso: cuánto falta, en positivo.
-function aliento(paso, total) {
-  if (paso === 0) return { icono: "reloj", texto: "Menos de 1 minuto" };
-  if (paso === total - 1) return { icono: "check", texto: "Último paso" };
-  return { icono: "check", texto: "¡Vas muy bien!" };
-}
-
 /**
- * Encabezado del formulario: los pasos como íconos unidos por una línea que
- * se llena. Los pasos hechos se pueden tocar para volver a ellos.
+ * Lo primero del formulario: los pasos grandes, unidos por una línea que se
+ * llena. Debajo de cada paso hecho va lo que eligió; tocándolo se vuelve a
+ * ese paso para cambiarlo.
  */
-export default function Progreso({ titulo, pasos, paso, irA }) {
-  const { icono, texto } = aliento(paso, pasos.length);
+export default function Progreso({ pasos, paso, irA, respuestas = [] }) {
   return (
     <div className={s.progreso}>
-      <p className={s.cabecera}>
-        <span className={s.titulo}>{titulo}</span>
-        <span className={s.aliento} key={paso}>
-          <Ic nombre={icono} width="14" height="14" />
-          {texto}
-        </span>
-      </p>
       <ol
         className={s.pasos}
         style={{ "--avance": paso / (pasos.length - 1) }}
@@ -32,6 +18,7 @@ export default function Progreso({ titulo, pasos, paso, irA }) {
       >
         {pasos.map((p, i) => {
           const hecho = i < paso;
+          const respuesta = hecho ? respuestas[i] : "";
           const clase = hecho ? s.hecho : i === paso ? s.actual : "";
           return (
             <li key={p.id} className={clase}>
@@ -40,7 +27,11 @@ export default function Progreso({ titulo, pasos, paso, irA }) {
                   type="button"
                   className={s.nodo}
                   onClick={() => irA(i)}
-                  aria-label={`Volver a ${p.etiqueta}`}
+                  aria-label={
+                    respuesta
+                      ? `Cambiar ${p.etiqueta}: ${respuesta}`
+                      : `Volver a ${p.etiqueta}`
+                  }
                 >
                   <Ic nombre="check" />
                 </button>
@@ -53,6 +44,9 @@ export default function Progreso({ titulo, pasos, paso, irA }) {
                 </span>
               )}
               <span className={s.etiqueta}>{p.etiqueta}</span>
+              <span className={s.respuesta} aria-hidden="true">
+                {respuesta || " "}
+              </span>
             </li>
           );
         })}
