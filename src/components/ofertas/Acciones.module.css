@@ -1,86 +1,143 @@
-/* Botones del formulario: Siguiente / enviar y Volver (OfertaForm). */
+/*
+ * Botones del pie del formulario (Acciones.jsx). "Volver" discreto a la
+ * izquierda; el principal a la derecha, donde termina la lectura, con el
+ * destino escrito y una flecha larga.
+ *
+ * Dos estados del principal: en espera (vidrio claro, texto azul) mientras
+ * el paso no tiene respuesta, y listo (azul lleno) cuando la tiene. El cambio
+ * de uno a otro es la señal de "ya podés seguir".
+ */
 
 .acciones {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: var(--spacing-4);
   padding-top: var(--spacing-1);
 }
 
 .siguiente {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
-  flex: 1;
   align-items: center;
-  justify-content: center;
-  gap: var(--spacing-3);
+  justify-content: space-between;
+  gap: var(--spacing-5);
+  min-width: min(100%, 19rem);
   min-height: 3.5rem;
-  padding: 0 var(--spacing-6);
+  padding: 0 var(--spacing-5) 0 var(--spacing-6);
+  overflow: hidden;
   font: inherit;
   font-weight: var(--font-weight-semibold);
-  color: var(--color-white);
-  background: var(--color-brand-500);
-  border: 0;
+  color: var(--color-brand-500);
+  background: color-mix(in srgb, var(--color-white) 75%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-brand-500) 30%, transparent);
   border-radius: var(--border-radius-sm);
-  box-shadow: 0 6px 16px -8px var(--color-brand-500);
+  backdrop-filter: blur(8px);
   cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
   transition:
-    background var(--transition-fast),
-    box-shadow var(--transition-smooth),
+    color 0.4s ease,
+    background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
     transform var(--transition-smooth);
 }
 
-/* Brillo que cruza el botón al pasar el mouse */
+.listo {
+  color: var(--color-white);
+  background: var(--color-brand-500);
+  border-color: var(--color-brand-500);
+  box-shadow: 0 14px 28px -14px var(--color-brand-500);
+}
+
+/* El brillo que lo cruza una vez al encenderse (y al pasar el mouse) */
 .siguiente::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: linear-gradient(
-    110deg,
-    transparent 35%,
-    color-mix(in srgb, var(--color-white) 22%, transparent) 50%,
-    transparent 65%
+    105deg,
+    transparent 30%,
+    color-mix(in srgb, var(--color-white) 30%, transparent) 50%,
+    transparent 70%
   );
-  transform: translateX(-100%);
+  transform: translateX(-110%);
+}
+
+.listo::after {
+  animation: barrer 0.9s 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.texto {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+/* Adónde lleva: separado por una línea fina, con menos peso */
+.destino {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  font-weight: var(--font-weight-normal);
+  opacity: 0.85;
+}
+
+.destino::before {
+  content: "";
+  width: 1px;
+  height: 1.1em;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.flecha {
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 /* Solo con mouse: en el celular el hover queda pegado después de tocar. */
 @media (hover: hover) {
   .siguiente:hover {
-    background: var(--color-brand-600);
-    box-shadow: 0 12px 24px -10px var(--color-brand-500);
-    transform: translateY(-1px);
+    border-color: var(--color-brand-500);
   }
 
-  .siguiente:hover::after {
-    transform: translateX(100%);
+  .listo:hover {
+    background: var(--color-brand-600);
+    box-shadow: 0 18px 32px -14px var(--color-brand-500);
+  }
+
+  .siguiente:hover .flecha {
+    transform: translateX(5px);
+  }
+
+  .listo:hover::after {
+    transform: translateX(110%);
     transition: transform 0.7s ease;
   }
 }
 
+/* Al apretar, la flecha sale disparada: el paso nuevo viene de ese lado */
 .siguiente:active {
-  box-shadow: 0 4px 10px -6px var(--color-brand-500);
-  transform: translateY(0) scale(0.985);
+  transform: scale(0.985);
+}
+
+.siguiente:active .flecha {
+  transform: translateX(10px);
 }
 
 .siguiente:disabled {
-  opacity: 0.7;
+  opacity: 0.75;
   cursor: wait;
 }
 
-.flecha {
-  transition: transform var(--transition-smooth);
-}
-
-.siguiente:hover .flecha {
-  transform: translateX(4px);
-}
-
 .volver {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
   min-height: 3.5rem;
+  margin-right: auto;
   padding: 0 var(--spacing-2);
   font: inherit;
   font-weight: var(--font-weight-medium);
@@ -91,17 +148,20 @@
   transition: color var(--transition-fast);
 }
 
-.volver:hover {
-  color: var(--color-text-primary);
-}
-
 .flechaVolver {
-  display: inline-block;
-  transition: transform var(--transition-smooth);
+  width: 1.5rem;
+  transform: scaleX(-1);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.volver:hover .flechaVolver {
-  transform: translateX(-4px);
+@media (hover: hover) {
+  .volver:hover {
+    color: var(--color-text-primary);
+  }
+
+  .volver:hover .flechaVolver {
+    transform: scaleX(-1) translateX(4px);
+  }
 }
 
 .siguiente:focus-visible,
@@ -120,9 +180,25 @@
   animation: girar 0.7s linear infinite;
 }
 
+@keyframes barrer {
+  from {
+    transform: translateX(-110%);
+  }
+
+  to {
+    transform: translateX(110%);
+  }
+}
+
 @keyframes girar {
   to {
     transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listo::after {
+    animation: none;
   }
 }
 
@@ -131,5 +207,26 @@
 @media (min-width: 992px) {
   .acciones {
     margin-top: auto;
+  }
+}
+
+/* Celular: el principal a todo el ancho, al alcance del pulgar */
+@media (max-width: 767px) {
+  .acciones {
+    gap: var(--spacing-2);
+  }
+
+  .siguiente {
+    flex: 1;
+    min-width: 0;
+    padding: 0 var(--spacing-4) 0 var(--spacing-5);
+  }
+
+  .volver {
+    margin-right: 0;
+  }
+
+  .volver .flechaVolver {
+    display: none;
   }
 }

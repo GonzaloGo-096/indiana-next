@@ -4,9 +4,9 @@ import { Ic } from "./iconos";
 import s from "./Progreso.module.css";
 
 /**
- * Lo primero del formulario: los pasos grandes, unidos por una línea que se
- * llena. Debajo de cada paso hecho va lo que eligió; tocándolo se vuelve a
- * ese paso para cambiarlo.
+ * El encabezado del formulario: los tres pasos numerados, unidos por una
+ * línea que se llena. Debajo de cada uno, qué se hace en ese paso; cuando ya
+ * está hecho, lo que eligió. Tocando un paso hecho se vuelve a él.
  */
 export default function Progreso({ pasos, paso, irA, respuestas = [] }) {
   return (
@@ -33,19 +33,24 @@ export default function Progreso({ pasos, paso, irA, respuestas = [] }) {
                       : `Volver a ${p.etiqueta}`
                   }
                 >
-                  <Ic nombre="check" />
+                  <Ic nombre="check" strokeWidth="2.4" />
                 </button>
               ) : (
                 <span
                   className={s.nodo}
                   aria-current={i === paso ? "step" : undefined}
                 >
-                  <Ic nombre={p.icono} />
+                  {i + 1}
                 </span>
               )}
               <span className={s.etiqueta}>{p.etiqueta}</span>
-              <span className={s.respuesta} aria-hidden="true">
-                {respuesta || " "}
+              {/* key: al cambiar de explicación a respuesta, entra de nuevo */}
+              <span
+                key={respuesta ? "respuesta" : "detalle"}
+                className={respuesta ? s.respuesta : s.detalle}
+                aria-hidden="true"
+              >
+                {respuesta || p.detalle}
               </span>
             </li>
           );

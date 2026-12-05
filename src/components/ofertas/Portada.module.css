@@ -63,10 +63,14 @@
 }
 
 /* La flecha que baja al formulario: un círculo que respira y el texto */
+/* La flecha al formulario: la línea a la izquierda, el texto arriba a su
+   lado. Sin fondo ni borde; las mayúsculas espaciadas son el tono de las
+   marcas de autos. El movimiento está en PortadaEfectos (.riel). */
 .bajar {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-4);
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  column-gap: var(--spacing-4);
+  align-items: start;
   margin-top: var(--spacing-6);
   padding: 0;
   font: inherit;
@@ -77,50 +81,75 @@
   cursor: pointer;
 }
 
-.bajarCirculo {
+.riel {
+  --largo: clamp(5.5rem, 14vh, 9rem);
+
   position: relative;
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 4rem;
-  height: 4rem;
-  color: var(--color-white);
-  background: var(--color-brand-500);
-  border-radius: 50%;
-  box-shadow: 0 14px 28px -12px var(--color-brand-500);
-  transition:
-    transform var(--transition-smooth),
-    background var(--transition-fast);
+  width: 14px;
+  height: var(--largo);
+}
+
+/* La línea fija, apenas marcada */
+.riel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 3px;
+  left: 50%;
+  width: 2px;
+  background: color-mix(in srgb, var(--color-neutral-900) 22%, transparent);
+  transform: translateX(-50%);
+}
+
+.punta {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  fill: none;
+  stroke: var(--color-brand-500);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .bajarTexto {
   display: grid;
-  gap: 2px;
-  font-size: var(--font-size-lg);
+  gap: var(--spacing-1);
+  padding-top: 2px;
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color var(--transition-smooth);
 }
 
 .bajarTexto small {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-normal);
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--color-text-secondary);
 }
 
 @media (hover: hover) {
-  .bajar:hover .bajarCirculo {
-    background: var(--color-brand-600);
-    transform: scale(1.08);
+  .bajar:hover .bajarTexto {
+    color: var(--color-brand-500);
+  }
+
+  .bajar:hover .punta {
+    transform: translateY(5px);
   }
 }
 
-.bajar:active .bajarCirculo {
-  transform: scale(0.95);
+.bajar:active .punta {
+  transform: translateY(9px);
 }
 
 .bajar:focus-visible {
-  border-radius: var(--border-radius-md);
+  border-radius: var(--border-radius-sm);
   outline: 2px solid var(--color-brand-500);
-  outline-offset: 6px;
+  outline-offset: 8px;
 }
 
 /* Franja de beneficios al pie de la portada */
@@ -210,8 +239,7 @@
     margin-top: var(--spacing-5);
   }
 
-  .bajarCirculo {
-    width: 3.5rem;
-    height: 3.5rem;
+  .riel {
+    --largo: clamp(3.5rem, 8vh, 5rem);
   }
 }

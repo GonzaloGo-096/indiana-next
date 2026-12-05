@@ -14,7 +14,7 @@ import { CAMPO_TRAMPA } from "./consulta";
 import { useEnvio } from "./useEnvio";
 import { EVENTO_ELEGIR, ID_FORMULARIO } from "./elegir";
 import styles from "./Pasos.module.css";
-import botones from "./Acciones.module.css";
+import Acciones from "./Acciones";
 
 // Lo justo para ver la opción marcada antes de pasar al paso siguiente.
 const PAUSA_AL_ELEGIR_MS = 320;
@@ -193,6 +193,10 @@ export default function OfertaForm({
           key={actual.id}
           className={`${styles.panel} ${haciaAtras ? styles.panelAtras : ""}`}
         >
+          {/* El número une la pregunta con el encabezado de pasos */}
+          <p className={styles.numero}>
+            Paso {paso + 1} de {pasos.length}
+          </p>
           <h2 ref={pregunta} tabIndex={-1} className={styles.pregunta}>
             {actual.pregunta}
           </h2>
@@ -235,44 +239,16 @@ export default function OfertaForm({
         </p>
       )}
 
-      <div className={botones.acciones}>
-        {paso > 0 && (
-          <button
-            type="button"
-            className={botones.volver}
-            onClick={() => irA(paso - 1)}
-          >
-            <span className={botones.flechaVolver} aria-hidden="true">
-              ←
-            </span>{" "}
-            Volver
-          </button>
-        )}
-        {ultimo ? (
-          <button
-            type="submit"
-            className={botones.siguiente}
-            disabled={enviando}
-          >
-            {enviando && (
-              <span className={botones.ruedita} aria-hidden="true" />
-            )}
-            {enviando ? "Enviando..." : boton}
-            {!enviando && (
-              <span className={botones.flecha} aria-hidden="true">
-                →
-              </span>
-            )}
-          </button>
-        ) : (
-          <button type="button" className={botones.siguiente} onClick={avanzar}>
-            Siguiente
-            <span className={botones.flecha} aria-hidden="true">
-              →
-            </span>
-          </button>
-        )}
-      </div>
+      <Acciones
+        paso={paso}
+        ultimo={ultimo}
+        listo={!actual.campo || Boolean(valorPaso)}
+        enviando={enviando}
+        boton={boton}
+        destino={pasos[paso + 1]?.etiqueta}
+        alVolver={() => irA(paso - 1)}
+        alAvanzar={avanzar}
+      />
       {/* Mismo lugar en todos los pasos: garantías, y en el último la
           aclaración de privacidad. Así el alto no cambia. */}
       {ultimo ? (

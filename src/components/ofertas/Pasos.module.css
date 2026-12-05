@@ -39,11 +39,41 @@
   overflow: hidden auto;
   /* Lugar para el anillo de foco sin que el desplazamiento lo corte */
   padding: 3px;
-  animation: entrarPaso 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  /* De qué lado entra el paso nuevo: adelante, desde la derecha */
+  --desde: 2rem;
 }
 
 .panelAtras {
-  animation-name: entrarPasoAtras;
+  --desde: -2rem;
+}
+
+/* Las piezas del paso llegan en cascada (número, pregunta, ayuda, opciones),
+   con un leve enfoque: se lee en el orden en que llegan */
+.panel > * {
+  animation: entrarPieza 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.panel > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.panel > :nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.panel > :nth-child(n + 4) {
+  animation-delay: 180ms;
+}
+
+/* El número del paso: chico, en azul y espaciado; une la pregunta con el
+   encabezado sin competir con ella */
+.numero {
+  margin: 0 0 calc(var(--spacing-3) * -1);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand-500);
 }
 
 .pregunta {
@@ -88,7 +118,7 @@
   padding-top: var(--spacing-4);
   font-size: var(--font-size-xs);
   line-height: 1.5;
-  text-align: center;
+  text-align: right;
   color: var(--color-text-tertiary);
 }
 
@@ -100,38 +130,39 @@
   overflow: hidden;
 }
 
-@keyframes entrarPasoAtras {
+@keyframes entrarPieza {
   from {
     opacity: 0;
-    transform: translateX(-20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes entrarPaso {
-  from {
-    opacity: 0;
-    transform: translateX(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
+    filter: blur(4px);
+    transform: translateX(var(--desde));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel {
+  .panel > * {
     animation: none;
   }
 }
 
 /* Celular: la vitrina pasa a ser una franja arriba del paso */
 @media (max-width: 767px) {
+  /* El tope de alto es para escritorio (que el formulario no flote en una
+     pantalla grande); en el celular se usa la pantalla entera */
+  .formulario {
+    height: 100%;
+  }
+
+  /* La ayuda se va: justo arriba están los pasos y el número del paso,
+     que ya dicen dónde está; así cada paso entra sin desplazarse */
+  .ayuda {
+    display: none;
+  }
+
+  /* El botón va a todo el ancho: el texto de abajo, centrado */
+  .privacidad {
+    text-align: center;
+  }
+
   .dividido {
     grid-template-columns: 1fr;
     grid-template-rows: auto minmax(0, 1fr);

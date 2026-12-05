@@ -58,16 +58,18 @@ export default function Portada({ v, opciones, fotosStock = [] }) {
           <Titulo texto={v.subtitulo} />
           <p className={`${s.bajada} ${fx.entrar}`}>{v.bajada}</p>
           {/* Una sola acción: bajar al formulario. La persona viene de un
-              anuncio y ya sabe qué quiere; no hace falta elegir entre botones. */}
+              anuncio y ya sabe qué quiere; no hace falta elegir entre botones.
+              Es un botón (teclado, lector de pantalla) que no se ve como tal. */}
           <CotizarButton
             valores={{}}
             className={`${s.bajar} ${fx.entrar} ${fx.entrarTarde}`}
           >
-            <span
-              className={`${s.bajarCirculo} ${fx.circulo}`}
-              aria-hidden="true"
-            >
-              <Ic nombre="flechaAbajo" width="26" height="26" strokeWidth="2" />
+            {/* La flecha: una línea larga, como la de un carril, que una luz
+                recorre hacia abajo; termina en una punta fina */}
+            <span className={`${s.riel} ${fx.riel}`} aria-hidden="true">
+              <svg className={s.punta} viewBox="0 0 14 8" width="14" height="8">
+                <path d="M1 1l6 6 6-6" />
+              </svg>
             </span>
             <span className={s.bajarTexto}>
               {v.titulo}

@@ -5,6 +5,7 @@
  *
  * Los datos que se piden son exactamente los del esquema (ofertaSchema): solo
  * cambia el orden. `campos` son los que se validan antes de pasar al siguiente.
+ * `detalle` explica el paso en el encabezado mientras no tiene respuesta.
  */
 
 import { FORMAS_DE_PAGO, CUOTAS } from "./opciones";
@@ -12,7 +13,7 @@ import { FORMAS_DE_PAGO, CUOTAS } from "./opciones";
 const CONTACTO = Object.freeze({
   id: "contacto",
   etiqueta: "Tus datos",
-  icono: "usuario",
+  detalle: "Cómo te contactamos",
   pregunta: "¿A quién le escribimos?",
   ayuda: "Último paso. Un asesor te contacta por el medio que elijas.",
   tipo: "contacto",
@@ -24,7 +25,7 @@ export const PASOS = Object.freeze({
     {
       id: "modelo",
       etiqueta: "Modelo",
-      icono: "auto",
+      detalle: "Elegí tu Peugeot",
       pregunta: "¿Qué Peugeot te interesa?",
       ayuda: "Elegí uno. Si todavía no sabés, te ayudamos.",
       tipo: "mosaico",
@@ -34,7 +35,7 @@ export const PASOS = Object.freeze({
     {
       id: "pago",
       etiqueta: "Pago",
-      icono: "pago",
+      detalle: "Contado, cuotas o usado",
       pregunta: "¿Cómo pensás pagarlo?",
       ayuda: "Así el asesor te llega con números concretos.",
       tipo: "opciones",
@@ -48,7 +49,7 @@ export const PASOS = Object.freeze({
     {
       id: "plan",
       etiqueta: "Plan",
-      icono: "cuotas",
+      detalle: "Elegí tu plan",
       pregunta: "¿Qué plan te interesa?",
       ayuda: "Te mostramos la cuota de hoy de cada uno.",
       tipo: "mosaico",
@@ -58,7 +59,7 @@ export const PASOS = Object.freeze({
     {
       id: "cuota",
       etiqueta: "Cuota",
-      icono: "nivel2",
+      detalle: "La que te queda cómoda",
       pregunta: "¿Qué cuota mensual te queda cómoda?",
       ayuda: "Con esto te recomendamos el plan que mejor encaja.",
       tipo: "opciones",
@@ -72,7 +73,7 @@ export const PASOS = Object.freeze({
     {
       id: "tipo",
       etiqueta: "Auto",
-      icono: "auto",
+      detalle: "Qué estás buscando",
       pregunta: "¿Qué tipo de auto buscás?",
       ayuda: "Con esto te mandamos opciones del stock que encajen.",
       tipo: "mosaico",
@@ -82,7 +83,7 @@ export const PASOS = Object.freeze({
     {
       id: "entrega",
       etiqueta: "Tu usado",
-      icono: "cambio",
+      detalle: "Si entregás tu auto",
       pregunta: "¿Tenés un auto para entregar?",
       ayuda: "Lo tomamos como parte de pago.",
       tipo: "usado",
