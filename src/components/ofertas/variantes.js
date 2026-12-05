@@ -56,9 +56,9 @@ export const VARIANTES = Object.freeze({
     // asesor que acompaña. Sin "dejanos tus datos": el formulario se
     // presenta como el comienzo de una charla, no como un trámite.
     bajada:
-      "No hace falta tenerlo decidido. Contanos qué buscás y un asesor de Indiana te ayuda a elegir el modelo y la financiación.",
-    invitacion: "Contanos qué buscás",
-    invitacionDetalle: "3 preguntas y un asesor te acompaña",
+      "Elegís tu Peugeot, nos contás cómo pensás pagarlo y un asesor de Indiana te contacta para armar la mejor opción. Así de simple.",
+    invitacion: "Empezar",
+    invitacionDetalle: "3 pasos · te asesoramos personalmente",
     boton: "Solicitar asesor",
     beneficios: [
       "Tomamos tu usado como parte de pago",
