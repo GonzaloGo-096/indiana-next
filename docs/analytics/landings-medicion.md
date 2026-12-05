@@ -35,7 +35,7 @@ y qué hay que cliquear en GTM y GA4 para que llegue. Código: `src/components/o
      (`form_step`, `form_error`, `form_submit` de las 3 landings) y 2 etiquetas (`form_step`, `form_error`).
    - Modificadas: la etiqueta de `form_submit` (lleva `lead_ref` y el modelo) y el puente
      `generate_lead`, que ahora también se dispara con las landings.
-   - Si dice que borra algo, **no publicar**: avisar.
+   - Si borra algo distinto de esos 3, **no publicar**: avisar.
 4. Vista previa en `localhost:3000/ofertas/0km`, con `NEXT_PUBLIC_ANALYTICS_TEST=true`. Hacer una
    consulta y ver en DebugView: `form_step` ×2, `form_submit` y `generate_lead`.
 5. Publicar con el nombre "landings ofertas: embudo del formulario".
