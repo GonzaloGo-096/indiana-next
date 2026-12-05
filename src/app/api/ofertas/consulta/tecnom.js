@@ -90,10 +90,15 @@ function vehiculos(variante, d) {
  * La consulta en formato ADF. `datos` ya pasó por ofertaSchema; `campana` es
  * el texto "utm_source=...&gclid=..." (campana.js).
  */
+// El código de leadRef.js: 5 letras y números sin 0/O ni 1/I/L. Cualquier
+// otra cosa no se manda (llega del navegador, no se confía en ella).
+const REFERENCIA = /^[A-HJKMNP-Z2-9]{5}$/;
+
 export function adfDeConsulta({
   variante,
   datos,
   campana = "",
+  referencia = "",
   ahora = new Date(),
 }) {
   const v = getVariante(variante);
@@ -104,6 +109,8 @@ export function adfDeConsulta({
     ...lineasDeVariante(variante, datos),
     ["Prefiere que lo contacten por", etiqueta(MEDIOS, datos.medio)],
     ["Campaña", campana],
+    // Cruza esta consulta con su visita en GA4 (lead_ref), como los WhatsApp
+    ["Ref. web", REFERENCIA.test(String(referencia)) ? referencia : ""],
   ].filter(([, valor]) => valor);
 
   const contacto = {

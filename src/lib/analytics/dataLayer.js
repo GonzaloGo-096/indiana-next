@@ -72,6 +72,9 @@ export const RESET_KEYS = Object.freeze([
   "page_title",
   "results_count",
   "filters_count",
+  "step_number",
+  "step_name",
+  "error_type",
 ]);
 
 /**
@@ -95,7 +98,8 @@ export function track(event, params = {}) {
     // existe en el navegador.
     if (debug) console.debug("[analytics]", payload);
     const fuente = LEAD_COMPAT.leadSource[event];
-    const esLead = fuente && (event !== EVENTS.FORM_SUBMIT || payload.form_id === LEAD_COMPAT.formId);
+    const esLead =
+      fuente && (event !== EVENTS.FORM_SUBMIT || LEAD_COMPAT.formIds.includes(payload.form_id));
     if (esLead) window.dataLayer.push({ ...payload, event: LEAD_COMPAT.event, lead_source: fuente });
   } catch (err) {
     // Se registra y se sigue: un error de medición no puede romper un clic.

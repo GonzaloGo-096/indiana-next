@@ -25,9 +25,11 @@ como "SOLICITAR COTIZACIÓN"). Cambiar esos textos les rompe la medición.
 | `whatsapp_click` | Clic en cualquier botón de WhatsApp | `component_id`, `lead_ref` (solo con la medición aceptada) + el auto si es de una ficha (también el flotante) | No, hasta la Fase 7 (ver puente) |
 | `phone_click` | Clic en un teléfono | `component_id` | No, hasta la Fase 7 (ver puente) |
 | `view_search_results` | Aplicar filtros en usados (no al limpiarlos) | `results_count`, `filters_count`, `marca` | No |
-| `form_submit` | Postulación enviada en Trabajá con nosotros | `form_id` | No |
+| `form_submit` | Postulación enviada, o consulta de una landing /ofertas que llegó a Tecnom | `form_id` (`careers`, `oferta-0km`, `oferta-plan-ahorro`, `oferta-usados`); en las landings además `lead_ref` (con la medición aceptada) y el modelo o plan elegido como `item_*` | No, hasta la Fase 7 (ver puente) |
+| `form_step` | Paso del formulario de una landing completado, una vez por visita | `form_id`, `step_number` (1, 2), `step_name` (`modelo`, `pago`, `plan`, `cuota`, `tipo`) | No |
+| `form_error` | La consulta de una landing NO llegó | `form_id`, `error_type` (`red`, `validacion`, `limite`, `no_disponible`, `servidor`) | No |
 
-**El puente (lo arma GTM):** en cada `whatsapp_click`, `phone_click` y `form_submit` de empleo,
+**El puente (lo arma GTM):** en cada `whatsapp_click`, `phone_click` y `form_submit` (empleo y landings),
 el GTM nuevo manda además un `generate_lead` con `lead_source` (whatsapp, phone o form). Así el
 tablero de Looker sigue funcionando y `generate_lead` sigue siendo el **único** evento clave.
 Propuesta de la auditoría del 2026-10-26, pendiente de aprobación: dejarlo **permanente**
@@ -88,6 +90,10 @@ Es al azar, pero está hecho para unirse a un chat con nombre y teléfono: una v
 es un dato personal. Por eso quien rechaza o todavía no eligió escribe sin código y su
 `whatsapp_click` va sin `lead_ref` (el contacto se cuenta igual). Tiene que figurar en la
 política de privacidad del sitio.
+
+Las consultas de las landings /ofertas llevan el mismo código: va a GA4 como `lead_ref` y a
+Tecnom en el comentario, "Ref. web K7Q2M" (`src/components/ofertas/medicion.js`). El servidor
+solo lo copia si tiene la forma exacta del código.
 
 En una ficha, el WhatsApp flotante manda el auto de esa ficha (`pageItem.js`): lo anota
 `ItemViewTracker` y el flotante lo lee al hacer clic (`itemFromPage`).

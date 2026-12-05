@@ -113,6 +113,34 @@ describe("adfDeConsulta", () => {
   });
 });
 
+describe("referencia web", () => {
+  const base = {
+    variante: "0km",
+    datos: { ...COMUNES, modelo: "208", pago: "contado" },
+    ahora: AHORA,
+  };
+
+  it("va en el comentario para cruzar la consulta con GA4", () => {
+    const adf = adfDeConsulta({ ...base, referencia: "K7Q2M" });
+    expect(adf.prospect.customer.comments).toContain("Ref. web: K7Q2M");
+  });
+
+  it("si no tiene la forma del código, no se manda", () => {
+    for (const referencia of [
+      "",
+      "k7q2m",
+      "K7Q2",
+      "<b>X</b>",
+      "OOOOO",
+      12345,
+    ]) {
+      expect(
+        adfDeConsulta({ ...base, referencia }).prospect.customer.comments
+      ).not.toContain("Ref. web");
+    }
+  });
+});
+
 describe("enviarATecnom", () => {
   it("manda con Basic Auth a la URL configurada y devuelve el id", async () => {
     const fetcher = respuestaFalsa(201, { id: 388592 });

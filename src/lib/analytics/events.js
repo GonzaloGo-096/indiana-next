@@ -10,15 +10,23 @@ export const EVENTS = Object.freeze({
   PHONE_CLICK: "phone_click",
   VIEW_SEARCH_RESULTS: "view_search_results",
   FORM_SUBMIT: "form_submit",
+  // Formulario de las landings /ofertas: cada paso completado y cada envío
+  // que no llegó (ver src/components/ofertas/medicion.js)
+  FORM_STEP: "form_step",
+  FORM_ERROR: "form_error",
 });
 
 /**
  * form_id de cada formulario. El puente de GTM cuenta como generate_lead el
- * form_submit con form_id = CAREERS: cambiar el valor sin cambiar GTM deja de
- * contar postulaciones (el test de contrato lo detecta).
+ * form_submit con estos form_id: cambiar un valor sin cambiar GTM deja de
+ * contar esos contactos (el test de contrato lo detecta). Las landings son
+ * "oferta-" + la variante (0km, plan-ahorro, usados).
  */
 export const FORM_IDS = Object.freeze({
   CAREERS: "careers",
+  OFERTA_0KM: "oferta-0km",
+  OFERTA_PLAN_AHORRO: "oferta-plan-ahorro",
+  OFERTA_USADOS: "oferta-usados",
 });
 
 /**
@@ -37,8 +45,8 @@ export const LEAD_COMPAT = Object.freeze({
     [EVENTS.PHONE_CLICK]: "phone",
     [EVENTS.FORM_SUBMIT]: "form",
   }),
-  // Solo la postulación es un form_submit que cuenta como lead.
-  formId: FORM_IDS.CAREERS,
+  // Los form_submit que cuentan como lead: la postulación y las landings.
+  formIds: Object.freeze(Object.values(FORM_IDS)),
 });
 
 export const LOCATIONS = Object.freeze({
@@ -51,6 +59,8 @@ export const LOCATIONS = Object.freeze({
   PLAN_DETAIL: "plan_detail",
   POSTVENTA: "postventa",
   CAREERS: "careers",
+  // Landings de Google Ads y sus páginas de gracias
+  OFERTAS: "ofertas",
   // Rutas fuera de estas secciones (404, páginas sueltas).
   OTHER: "other",
 });

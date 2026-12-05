@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createLogger } from "@/lib/logger";
+import { analyticsAceptada } from "@/lib/analytics/consent";
+import { newLeadRef } from "@/lib/analytics/leadRef";
+import { medirEnvio, medirError } from "./medicion";
 import { campanaDe } from "./campana";
 import { CAMPO_TRAMPA, CLAVE_GRACIAS, ENDPOINT_CONSULTA } from "./consulta";
 
@@ -26,7 +29,9 @@ function guardarParaGracias({ nombre, medio, celular, email }) {
 
 /**
  * Envío del formulario de la landing: suma la campaña del anuncio y el campo
- * trampa, y si sale bien lleva a la página de gracias.
+ * trampa, y si sale bien lleva a la página de gracias. Lo mide en GA4
+ * (medicion.js): enviada o fallida. Con la medición aceptada suma un código de
+ * referencia que va a Tecnom y a GA4, como el de los WhatsApp (leadRef.js).
  */
 export function useEnvio(variante) {
   const router = useRouter();
@@ -42,6 +47,7 @@ export function useEnvio(variante) {
   async function enviar(datos) {
     setEnviando(true);
     setErrorEnvio("");
+    const referencia = analyticsAceptada() ? newLeadRef() : undefined;
     try {
       const res = await fetch(ENDPOINT_CONSULTA, {
         method: "POST",
@@ -50,14 +56,18 @@ export function useEnvio(variante) {
           ...datos,
           variante,
           campana: campana.current,
+          referencia,
           [CAMPO_TRAMPA]: trampa.current?.value || "",
         }),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.ok) {
+        medirError(variante, res.status);
         setErrorEnvio(json.error || ERROR_GENERAL);
         return;
       }
+      // Un robot (campo trampa lleno) recibe "ok" igual: no es un contacto
+      if (!trampa.current?.value) medirEnvio(variante, datos, referencia);
       guardarParaGracias(datos);
       router.push(`/ofertas/${variante}/gracias`);
     } catch (error) {
@@ -65,6 +75,7 @@ export function useEnvio(variante) {
         variante,
         mensaje: error?.message,
       });
+      medirError(variante, 0);
       setErrorEnvio(ERROR_GENERAL);
     } finally {
       setEnviando(false);

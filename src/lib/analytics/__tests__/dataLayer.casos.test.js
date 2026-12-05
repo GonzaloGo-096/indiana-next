@@ -19,7 +19,7 @@ beforeEach(() => {
 
 // Lo mínimo que manda cada emisor real (asunción tomada de los componentes:
 // WhatsAppLink sin item, TelLink, PageViewTracker, ItemViewTracker, el hook
-// del listado sin marca y CareersForm).
+// del listado sin marca, CareersForm y el formulario de las landings).
 const MINIMO = {
   page_view: { page_location: "http://x/", page_title: "t" },
   view_item: { item_id: "a", item_name: "A", item_category: "0km" },
@@ -27,6 +27,8 @@ const MINIMO = {
   phone_click: { component_id: "footer-tel" },
   view_search_results: { results_count: 1, filters_count: 1 },
   form_submit: { form_id: "careers" },
+  form_step: { form_id: "oferta-0km", step_number: 1, step_name: "modelo" },
+  form_error: { form_id: "oferta-0km", error_type: "red" },
 };
 
 // Todo lo que algún evento puede dejar "pegado" en el modelo de datos de GTM.
@@ -38,6 +40,9 @@ const TODO = {
   item_category: "usado",
   marca: "Ford",
   form_id: "careers",
+  step_number: 9,
+  step_name: "viejo",
+  error_type: "viejo",
 };
 
 /** Parámetros que GTM lee cuando llega `ev` (su etiqueta + el puente si dispara). */

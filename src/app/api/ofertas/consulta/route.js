@@ -60,7 +60,13 @@ export async function POST(request) {
     });
   }
 
-  const { variante, campana, [CAMPO_TRAMPA]: trampa, ...campos } = body || {};
+  const {
+    variante,
+    campana,
+    referencia,
+    [CAMPO_TRAMPA]: trampa,
+    ...campos
+  } = body || {};
   if (!VARIANTES_CON_FORMULARIO.includes(variante)) {
     return respuesta(400, { ok: false, error: "Formulario desconocido." });
   }
@@ -102,6 +108,7 @@ export async function POST(request) {
     variante,
     datos: resultado.data,
     campana: typeof campana === "string" ? campana : "",
+    referencia,
   });
   const envio = await enviarATecnom(adf);
   if (!envio.ok) {

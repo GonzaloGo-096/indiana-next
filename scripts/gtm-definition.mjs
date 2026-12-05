@@ -22,7 +22,9 @@ export const CONTRATO = Object.freeze({
   whatsapp_click: ["location", "component_id", "lead_ref", "item_id", "item_name", "item_category"],
   phone_click: ["location", "component_id"],
   view_search_results: ["location", "results_count", "filters_count", "marca"],
-  form_submit: ["location", "form_id"],
+  form_submit: ["location", "form_id", "lead_ref", "item_id", "item_name", "item_category"],
+  form_step: ["location", "form_id", "step_number", "step_name"],
+  form_error: ["location", "form_id", "error_type"],
 });
 
 /**
@@ -38,14 +40,21 @@ export const MARCA_PRUEBA = "analytics_test";
  * Puente de transición (decisión del 2026-10-07): GTM sigue mandando
  * `generate_lead` en cada contacto para que el tablero viejo de Looker
  * ("Leads" = eventos generate_lead) siga funcionando y `generate_lead` siga
- * siendo el ÚNICO evento clave. Mismos disparadores que antes: WhatsApp,
- * teléfono y la postulación a empleo. Se borra en la Fase 7.
+ * siendo el ÚNICO evento clave. Disparadores: WhatsApp, teléfono, la
+ * postulación a empleo y el envío de las landings /ofertas (5-dic-2026).
  */
 export const PUENTE = Object.freeze({
   evento: "generate_lead",
-  // "evento" o "evento:form_id". El form_id tiene que ser FORM_IDS.CAREERS de
+  // "evento" o "evento:form_id". Los form_id tienen que ser los de FORM_IDS en
   // src/lib/analytics/events.js (el test de contrato lo compara).
-  disparadores: ["whatsapp_click", "phone_click", "form_submit:careers"],
+  disparadores: [
+    "whatsapp_click",
+    "phone_click",
+    "form_submit:careers",
+    "form_submit:oferta-0km",
+    "form_submit:oferta-plan-ahorro",
+    "form_submit:oferta-usados",
+  ],
   parametros: ["location", "component_id", "lead_ref", "item_id", "item_name", "item_category", "form_id"],
   leadSource: { whatsapp_click: "whatsapp", phone_click: "phone", form_submit: "form" },
 });
@@ -57,7 +66,11 @@ const consent = { consentStatus: "NOT_SET" };
 
 export function buildContainer({ exportTime = "2026-10-07 00:00:00" } = {}) {
   const eventos = Object.keys(CONTRATO);
-  const nombres = [...new Set([...Object.values(CONTRATO).flat(), ...PUENTE.parametros, MARCA_PRUEBA])];
+  const leidos = [...new Set([...Object.values(CONTRATO).flat(), ...PUENTE.parametros])];
+  // Los ids son por posición. En la versión publicada la marca de prueba es la
+  // 13.ª (id 112): los parámetros nuevos van después, para que GTM no vea
+  // cambiar el id de una variable que ya existe al importar.
+  const nombres = [...leidos.slice(0, 12), MARCA_PRUEBA, ...leidos.slice(12)];
 
   const variable = [
     ...nombres.map((name, i) => ({

@@ -8,7 +8,8 @@
  *  - un parámetro que el código manda y GTM no lee, o que GTM lee y nadie manda;
  *  - el JSON para importar desactualizado, o con referencias a variables que no existen;
  *  - una etiqueta de GA4 sin debug_mode, o la marca de prueba colándose en un evento;
- *  - el form_id de la postulación distinto al que filtra el puente generate_lead.
+ *  - un form_id (postulación o landing) distinto al que filtra el puente generate_lead;
+ *  - un id ya publicado en GTM que cambia (al importar chocaría).
  *
  * Cada emisor se ejerce con el código real: componentes renderizados, el hook
  * del listado de usados y el formulario de empleo enviado de verdad.
@@ -40,6 +41,8 @@ const { default: PageViewTracker, FICHA_MAX_MS } = await import("@/components/an
 const { useVehiclesList } = await import("@/app/(site)/usados/vehiculos/useVehiclesList");
 const { default: CareersForm } = await import("@/components/careers/CareersForm");
 const { jobPositions } = await import("@/lib/careers.data");
+const medicion = await import("@/components/ofertas/medicion");
+const { VARIANTE_SLUGS } = await import("@/components/ofertas/variantes");
 
 const RAIZ = path.resolve(__dirname, "../../../..");
 const enviadas = (e) => Object.keys(e).filter((k) => k !== "event" && e[k] !== undefined);
@@ -107,6 +110,13 @@ beforeAll(async () => {
   global.fetch = fetchOriginal;
   cleanup();
 
+  // form_step, form_submit y form_error de las landings, con las funciones
+  // reales que usan el formulario (OfertaForm) y su envío (useEnvio)
+  window.history.pushState({}, "", "/ofertas/0km");
+  medicion.crearMedidorDePasos("0km")(0, "modelo");
+  medicion.medirEnvio("0km", { modelo: "208" }, "K7Q2M");
+  medicion.medirError("0km", 503);
+
   todos = window.dataLayer.filter((e) => e && e.event && !String(e.event).startsWith("gtm"));
   // El aviso de compatibilidad es para la v9 y el GTM nuevo no lo escucha:
   // tiene sus propios tests al final.
@@ -118,7 +128,7 @@ afterEach(() => {
 });
 
 describe("contrato código ↔ GTM", () => {
-  it("se ejercieron los seis emisores", () => {
+  it("se ejercieron todos los emisores", () => {
     expect([...new Set(capturados.map((e) => e.event))].sort()).toEqual(Object.keys(CONTRATO).sort());
   });
 
@@ -189,12 +199,31 @@ describe("GTM: debug_mode y puente", () => {
   it("el puente se dispara con WhatsApp, teléfono y la postulación, usando el form_id que manda el formulario", () => {
     const puente = tag.find((t) => t.parameter.some((p) => p.key === "eventName" && p.value === "generate_lead"));
     const nombre = (id) => trigger.find((t) => t.triggerId === id).name;
-    expect(puente.firingTriggerId.map(nombre).sort()).toEqual(["CE - form_submit (empleo)", "CE - phone_click", "CE - whatsapp_click"]);
+    expect(puente.firingTriggerId.map(nombre).sort()).toEqual([
+      "CE - form_submit (empleo)",
+      "CE - form_submit (oferta-0km)",
+      "CE - form_submit (oferta-plan-ahorro)",
+      "CE - form_submit (oferta-usados)",
+      "CE - phone_click",
+      "CE - whatsapp_click",
+    ]);
 
     const empleo = trigger.find((t) => t.name === "CE - form_submit (empleo)");
     expect(empleo.filter[0].parameter.map((p) => p.value)).toEqual(["{{DLV - form_id}}", FORM_IDS.CAREERS]);
     // y es el valor que el formulario real empujó
     expect(capturados.find((e) => e.event === "form_submit").form_id).toBe(FORM_IDS.CAREERS);
+  });
+
+  it("cada landing manda un form_id que el puente cuenta", () => {
+    for (const variante of VARIANTE_SLUGS) {
+      const formId = medicion.formIdDe(variante);
+      expect(Object.values(FORM_IDS)).toContain(formId);
+      expect(PUENTE.disparadores).toContain(`form_submit:${formId}`);
+    }
+  });
+
+  it("los ids ya publicados no cambian (la marca de prueba sigue en 112)", () => {
+    expect(variable.find((v) => v.name === `DLV - ${MARCA_PRUEBA}`).variableId).toBe("112");
   });
 
   it("los parámetros del puente existen en los eventos que lo disparan", () => {
@@ -226,12 +255,12 @@ describe("aviso de compatibilidad generate_lead (para el GTM v9)", () => {
   it("sale de los mismos contactos que el puente, con el mismo lead_source", () => {
     expect(LEAD_COMPAT.event).toBe(PUENTE.evento);
     expect(LEAD_COMPAT.leadSource).toEqual(PUENTE.leadSource);
-    expect(PUENTE.disparadores).toContain(`${EVENTS.FORM_SUBMIT}:${LEAD_COMPAT.formId}`);
+    for (const id of LEAD_COMPAT.formIds) expect(PUENTE.disparadores).toContain(`${EVENTS.FORM_SUBMIT}:${id}`);
   });
 
   it("con los emisores reales, cada contacto deja exactamente un aviso", () => {
     const contactos = todos.filter(
-      (e) => e.event in LEAD_COMPAT.leadSource && (e.event !== EVENTS.FORM_SUBMIT || e.form_id === LEAD_COMPAT.formId),
+      (e) => e.event in LEAD_COMPAT.leadSource && (e.event !== EVENTS.FORM_SUBMIT || LEAD_COMPAT.formIds.includes(e.form_id)),
     );
     const avisos = todos.filter((e) => e.event === LEAD_COMPAT.event);
     expect(avisos.length).toBe(contactos.length);

@@ -12,6 +12,7 @@ import Progreso, { Garantias } from "./Progreso";
 import { PASOS, VALORES_INICIALES, pasoDeCampo } from "./pasos";
 import { CAMPO_TRAMPA } from "./consulta";
 import { useEnvio } from "./useEnvio";
+import { crearMedidorDePasos } from "./medicion";
 import { EVENTO_ELEGIR, ID_FORMULARIO } from "./elegir";
 import styles from "./Pasos.module.css";
 import Acciones from "./Acciones";
@@ -40,6 +41,7 @@ export default function OfertaForm({
   // Mientras el paso actual se va: a qué paso se pasa cuando termine de irse.
   const [saliendo, setSaliendo] = useState(null);
   const { enviar, enviando, errorEnvio, trampa } = useEnvio(variante);
+  const [medirPasoCompleto] = useState(() => crearMedidorDePasos(variante));
 
   const pasos = PASOS[variante];
   const actual = pasos[paso];
@@ -49,8 +51,7 @@ export default function OfertaForm({
   const schema = useMemo(() => ofertaSchema(variante), [variante]);
   const form = useForm({
     resolver: zodResolver(schema),
-    // Errores al apretar el botón, no al pasar por un campo vacío: el paso de
-    // contacto arrancaba en rojo. Lo escrito se revisa al salir (registrar).
+    // Errores al apretar el botón: el paso de contacto arrancaba en rojo.
     mode: "onSubmit",
     defaultValues: {
       nombre: "",
@@ -73,8 +74,7 @@ export default function OfertaForm({
     formState,
   } = form;
 
-  // Con algo escrito se revisa al salir; vacío, no. Si ya está en rojo, se
-  // revisa mientras se corrige, así el error se va apenas queda bien.
+  // Escrito: se revisa al salir. En rojo: se revisa mientras se corrige.
   function registrar(nombre, opciones) {
     return register(nombre, {
       ...opciones,
@@ -101,8 +101,7 @@ export default function OfertaForm({
     vitrinaLista.current = precargarVitrina(elegida);
   }, [eleccion, elegida, onEleccion]);
 
-  // Al cambiar de paso, el foco va a la nueva pregunta y la sección queda a la
-  // vista; en la primera carga no, para no mover la página.
+  // Al cambiar de paso, foco a la pregunta y sección a la vista (no al cargar).
   useEffect(() => {
     if (!cambioDePaso.current || !pregunta.current) return;
     pregunta.current.focus({ preventScroll: true });
@@ -141,6 +140,7 @@ export default function OfertaForm({
       ok = false;
     }
     if (!ok) return;
+    medirPasoCompleto(paso, actual.id);
     cambiarA(Math.min(paso + 1, pasos.length - 1));
   }
 
