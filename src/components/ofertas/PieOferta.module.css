@@ -140,13 +140,6 @@
   border-top: 1px solid color-mix(in srgb, var(--color-white) 10%, transparent);
 }
 
-.marca p {
-  max-width: 30ch;
-  margin: var(--spacing-4) 0 0;
-  font-size: var(--font-size-sm);
-  line-height: 1.6;
-}
-
 .logo {
   width: auto;
   height: 3.5rem;

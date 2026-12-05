@@ -78,10 +78,6 @@ export default function PieOferta({ v, cierre = true }) {
             className={styles.logo}
             unoptimized
           />
-          <p>
-            Concesionario oficial Peugeot en Tucumán. 0km, planes de ahorro,
-            usados multimarca y postventa oficial.
-          </p>
         </div>
 
         <div className={styles.columna}>

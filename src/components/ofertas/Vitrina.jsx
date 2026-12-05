@@ -101,10 +101,11 @@ export default function Vitrina({ opcion, pasos, paso, respuestas, irA }) {
                 <strong className={s.datoValor}>{d.valor}</strong>
                 <button
                   type="button"
-                  className={s.datoCambiar}
+                  className={s.cambiar}
                   onClick={() => irA(d.i)}
                   aria-label={`Cambiar ${d.etiqueta}: ${d.valor}`}
                 >
+                  <Ic nombre="lapiz" width="15" height="15" />
                   Cambiar
                 </button>
               </li>
