@@ -40,7 +40,8 @@ function Cierre({ v }) {
         <p className={styles.sobretitulo}>
           Concesionario oficial Peugeot · Tucumán
         </p>
-        <h2 className={styles.cierreTitulo}>{v.titulo}</h2>
+        {/* El mismo título que la portada: un solo mensaje de punta a punta */}
+        <h2 className={styles.cierreTitulo}>{v.subtitulo}</h2>
         <p className={styles.cierreBajada}>{v.bajada}</p>
         <div className={styles.acciones}>
           <a href={`#${ID_FORMULARIO}`} className={styles.botonPrincipal}>

@@ -154,24 +154,6 @@ export const CONFIANZA = Object.freeze([
 ]);
 
 // `escena`: la ilustración animada de cada paso (Ilustraciones.jsx).
-export const PASOS_LANDING = Object.freeze([
-  {
-    titulo: "Completás el formulario",
-    texto: "Tres pasos cortos. Te lleva menos de un minuto.",
-    escena: "formulario",
-  },
-  {
-    titulo: "Te asignamos un asesor",
-    texto: "Una persona de Indiana toma tu consulta y prepara la información.",
-    escena: "asesor",
-  },
-  {
-    titulo: "Te contactamos",
-    texto: "Por WhatsApp, llamada o mail, como elegiste, en horario comercial.",
-    escena: "contacto",
-  },
-]);
-
 export const PASOS_GRACIAS = Object.freeze([
   {
     titulo: "Revisamos",

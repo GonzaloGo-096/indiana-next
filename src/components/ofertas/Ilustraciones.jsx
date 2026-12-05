@@ -1,7 +1,6 @@
 /**
  * Ilustraciones animadas del paso a paso: pantallitas armadas con HTML y CSS
- * que cuentan cada paso (completar el formulario, el asesor, el contacto, la
- * cita). Se eligió esto y no un GIF o un video: pesan casi nada, se ven
+ * que cuentan cada paso (el asesor, el contacto, la cita). Se eligió esto y no un GIF o un video: pesan casi nada, se ven
  * nítidas en cualquier pantalla y respetan "reducir movimiento" (se ven
  * quietas, en su estado final).
  *
@@ -19,34 +18,6 @@ function Persona() {
       <circle cx="12" cy="9" r="4" fill="currentColor" />
       <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor" />
     </svg>
-  );
-}
-
-function Formulario() {
-  return (
-    <div className={`${s.tarjeta} ${s.form}`}>
-      <div className={s.barras}>
-        <i />
-        <i />
-        <i />
-      </div>
-      <span className={s.linea} />
-      <div className={s.fichas}>
-        <i />
-        <i className={s.fichaElegida} />
-        <i />
-      </div>
-      <div className={s.campo}>
-        <span className={s.tipeo}>Ana</span>
-      </div>
-      <div className={s.campo}>
-        <span className={`${s.tipeo} ${s.tipeoLargo}`}>381 555 1234</span>
-      </div>
-      <span className={s.boton}>
-        <span className={s.botonTexto}>Solicitar asesor</span>
-        <span className={s.botonListo}>✓ Enviado</span>
-      </span>
-    </div>
   );
 }
 
@@ -136,7 +107,6 @@ function Agenda() {
 }
 
 const ESCENAS = {
-  formulario: Formulario,
   asesor: Asesor,
   contacto: Contacto,
   agenda: Agenda,
