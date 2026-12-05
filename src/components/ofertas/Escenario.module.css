@@ -10,6 +10,31 @@
   padding-block: clamp(var(--spacing-3), 3vh, var(--spacing-6));
 }
 
+/* Símbolo de Indiana (sin la palabra), arriba a la izquierda, alineado con
+   el borde del contenido como la marca de la portada */
+.isotipo {
+  position: absolute;
+  top: clamp(var(--spacing-3), 3vh, var(--spacing-6));
+  right: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.isotipo img {
+  display: block;
+  width: auto;
+  height: 2.75rem;
+}
+
+/* Celular: los pasos ocupan todo el ancho y el símbolo quedaba encima del
+   paso 1 */
+@media (max-width: 767px) {
+  .isotipo {
+    display: none;
+  }
+}
+
 .centro {
   display: flex;
   align-items: center;

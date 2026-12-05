@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import FotoCambiante from "./FotoCambiante";
 import OfertaForm from "./OfertaForm";
 import s from "./Escenario.module.css";
@@ -17,6 +18,8 @@ import t from "./Telon.module.css";
  * con movimiento reducido, el cambio pasa igual, con una transición, cuando
  * el formulario entra en pantalla (data-fase).
  */
+const ISOTIPO = "/assets/logos/logos-indiana/indiana-isotipo.webp";
+
 export default function Escenario({ v, opciones, fotosStock = [], children }) {
   const [eleccion, setEleccion] = useState("");
   const alElegir = useCallback((valor) => setEleccion(valor || ""), []);
@@ -102,6 +105,12 @@ export default function Escenario({ v, opciones, fotosStock = [], children }) {
         aria-label={v.titulo}
         data-sin-barra
       >
+        {/* El símbolo de Indiana firma el formulario, arriba a la izquierda */}
+        <div className={s.isotipo} aria-hidden="true">
+          <div className="container">
+            <Image src={ISOTIPO} alt="" width={438} height={487} />
+          </div>
+        </div>
         <div className={`container ${s.centro}`}>
           <OfertaForm
             variante={v.slug}
