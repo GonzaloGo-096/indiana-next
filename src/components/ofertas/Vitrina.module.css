@@ -37,7 +37,8 @@
 .foto {
   position: relative;
   min-height: 0;
-  margin: 6% 4% 0;
+  /* Margen generoso: el auto acompaña a la pregunta, no la tapa */
+  margin: 10% 11% 2%;
 }
 
 .foto img {
