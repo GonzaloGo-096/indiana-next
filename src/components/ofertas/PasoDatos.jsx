@@ -85,6 +85,7 @@ export function PasoContacto({ register, errors, medio }) {
         opciones={MEDIOS}
         register={register}
         valorActual={medio}
+        leyendaOculta
       />
       <Campo
         id="nombre"

@@ -1,28 +1,61 @@
 "use client";
 
-import Image from "next/image";
-import { useWatch } from "react-hook-form";
+import Image, { getImageProps } from "next/image";
 import { Ic, ICONO_OPCION } from "./iconos";
 import { AUTO_ELEGIDO } from "./transicion";
 import s from "./Vitrina.module.css";
 
-/** "Peugeot 2008" → "2008": el nombre gigante de fondo va sin la marca. */
-function nombreCorto(label = "") {
-  return label.replace(/^Peugeot\s+/i, "");
+const TAMANO_VITRINA = "(max-width: 991px) 30vw, 40vw";
+
+// Lo más que se espera a la foto antes del viaje: si la red es lenta, el auto
+// viaja igual y la foto aparece apenas llega.
+const ESPERA_MAXIMA_MS = 600;
+
+/**
+ * Empieza a bajar la foto de la vitrina apenas se elige el auto. La vitrina
+ * la pide más grande que la tarjeta; sin esto, el auto llegaba volando a un
+ * lugar todavía vacío y desaparecía un instante. Mismo srcset y sizes que el
+ * <Image> de abajo, así el navegador elige el mismo archivo y lo toma de la
+ * caché. Devuelve una promesa que se cumple cuando está lista (o al tope).
+ */
+export function precargarVitrina(opcion) {
+  if (!opcion?.imagen) return Promise.resolve();
+  const { props } = getImageProps({
+    src: opcion.imagen.url,
+    alt: "",
+    fill: true,
+    sizes: TAMANO_VITRINA,
+  });
+  const img = new window.Image();
+  img.sizes = props.sizes;
+  img.srcset = props.srcSet;
+  img.src = props.src;
+  const tope = new Promise((listo) => setTimeout(listo, ESPERA_MAXIMA_MS));
+  // Si la foto falla, la vitrina muestra lo que pueda: no hay nada que avisar
+  // acá, el <Image> de la vitrina la vuelve a pedir y ahí se ve el error.
+  const cargada = img.decode().catch(() => {});
+  return Promise.race([cargada, tope]);
+}
+
+/** "Peugeot 2008" → ["Peugeot", "2008"]: la marca chica, el modelo grande. */
+function partesDelNombre(label = "") {
+  const [, marca, modelo] = /^(Peugeot)\s+(.+)$/i.exec(label) || [];
+  return marca ? [marca, modelo] : ["", label];
 }
 
 /**
  * Pasos 2 y 3: lo que eligió en el paso 1, en grande, como en una vitrina.
  * El auto llega volando desde su tarjeta (transicion.js) y queda acá mientras
- * completa el resto. `children`: lo que se suma encima (la vista previa).
+ * completa el resto. Abajo, la ficha: el nombre del modelo es la pieza
+ * tipográfica (antes era un número gigante detrás del auto, que competía
+ * con él).
  */
-export default function Vitrina({ opcion, alCambiar, children }) {
+export default function Vitrina({ opcion, alCambiar }) {
   if (!opcion) return null;
+  const [marca, modelo] = partesDelNombre(opcion.label);
+
   return (
     <div className={s.vitrina}>
-      <span className={s.gigante} aria-hidden="true">
-        {nombreCorto(opcion.label)}
-      </span>
       <span className={s.piso} aria-hidden="true" />
       <div className={s.foto} style={{ viewTransitionName: AUTO_ELEGIDO }}>
         {opcion.imagen ? (
@@ -30,7 +63,7 @@ export default function Vitrina({ opcion, alCambiar, children }) {
             src={opcion.imagen.url}
             alt={opcion.label}
             fill
-            sizes="(max-width: 991px) 30vw, 40vw"
+            sizes={TAMANO_VITRINA}
           />
         ) : (
           <span className={s.icono}>
@@ -45,8 +78,10 @@ export default function Vitrina({ opcion, alCambiar, children }) {
       </div>
 
       <div className={s.ficha}>
-        <span className={s.etiqueta}>Tu elección</span>
-        <strong className={s.nombre}>{opcion.label}</strong>
+        <strong className={s.nombre}>
+          {marca && <span className={s.marca}>{marca}</span>}
+          {modelo}
+        </strong>
         <span className={s.detalle}>
           {opcion.precio ? `Cuota desde ${opcion.precio}` : opcion.uso}
         </span>
@@ -55,53 +90,6 @@ export default function Vitrina({ opcion, alCambiar, children }) {
           Cambiar
         </button>
       </div>
-
-      {children}
-    </div>
-  );
-}
-
-const PREVIA = {
-  whatsapp: { titulo: "WhatsApp", icono: "whatsapp" },
-  llamada: { titulo: "Llamada", icono: "telefono" },
-  mail: { titulo: "Mail", icono: "mail" },
-};
-
-function mensaje(medio, { nombre, celular, email }, tema) {
-  const hola = `¡Hola${nombre ? ` ${nombre}` : ""}!`;
-  if (medio === "llamada") {
-    return `${hola} Te llamamos al ${celular || "celular que nos dejes"}, en horario comercial.`;
-  }
-  if (medio === "mail") {
-    return `${hola} Te escribimos a ${email || "tu mail"} con toda la información.`;
-  }
-  return `${hola} Soy tu asesor de Indiana. Ya tengo tu consulta${tema ? ` sobre ${tema}` : ""}.`;
-}
-
-/**
- * Paso 3: cómo le va a llegar el contacto, armado con lo que va escribiendo.
- * Es solo una muestra (aria-hidden): los datos de verdad están en los campos.
- */
-export function VistaPrevia({ control, opcion }) {
-  const [medio, nombre, celular, email] = useWatch({
-    control,
-    name: ["medio", "nombre", "celular", "email"],
-  });
-  const previa = PREVIA[medio] || PREVIA.whatsapp;
-  const tema = opcion?.value === "no-se" ? "" : opcion?.label;
-  const primerNombre = (nombre || "").trim().split(/\s+/)[0];
-
-  return (
-    <div className={s.previa} aria-hidden="true">
-      <span className={s.previaCabecera}>
-        <span className={s.previaIcono} data-medio={medio}>
-          <Ic nombre={previa.icono} width="16" height="16" />
-        </span>
-        Así te contactamos · {previa.titulo}
-      </span>
-      <p className={s.globo} key={medio}>
-        {mensaje(medio, { nombre: primerNombre, celular, email }, tema)}
-      </p>
     </div>
   );
 }

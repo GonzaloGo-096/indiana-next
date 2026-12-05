@@ -14,7 +14,9 @@ const CONTACTO = Object.freeze({
   id: "contacto",
   etiqueta: "Tus datos",
   detalle: "Cómo te contactamos",
-  pregunta: "¿A quién le escribimos?",
+  // La pregunta es la de la botonera, que va primero: así no quedan dos
+  // títulos seguidos (la botonera la lleva solo para lectores de pantalla).
+  pregunta: "¿Cómo preferís que te contactemos?",
   ayuda: "Último paso. Un asesor te contacta por el medio que elijas.",
   tipo: "contacto",
   campos: ["nombre", "celular", "medio", "email"],

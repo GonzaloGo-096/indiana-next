@@ -74,10 +74,20 @@ export function Seleccion({ id, register, error, opciones }) {
 }
 
 /** Opción única con botones e íconos (cómo preferís que te contactemos). */
-export function Botonera({ name, legend, opciones, register, valorActual }) {
+/** `leyendaOculta`: cuando la pregunta ya está escrita como título del paso. */
+export function Botonera({
+  name,
+  legend,
+  opciones,
+  register,
+  valorActual,
+  leyendaOculta = false,
+}) {
   return (
     <fieldset className={styles.campo}>
-      <legend className={styles.leyenda}>{legend}</legend>
+      <legend className={leyendaOculta ? styles.soloLector : styles.leyenda}>
+        {legend}
+      </legend>
       <div
         className={styles.botonera}
         style={{

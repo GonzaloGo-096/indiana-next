@@ -5,8 +5,8 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ofertaSchema } from "@/schemas/ofertaSchema";
 import ContenidoPaso from "./ContenidoPaso";
-import Vitrina, { VistaPrevia } from "./Vitrina";
-import { conTransicion } from "./transicion";
+import Vitrina, { precargarVitrina } from "./Vitrina";
+import { conTransicion, movimientoReducido } from "./transicion";
 import { respuestasPorPaso } from "./respuestas";
 import Progreso, { Garantias } from "./Progreso";
 import { PASOS, VALORES_INICIALES, pasoDeCampo } from "./pasos";
@@ -37,6 +37,8 @@ export default function OfertaForm({
   const [paso, setPaso] = useState(0);
   // Hacia dónde se desliza el paso nuevo: adelante entra por la derecha.
   const [haciaAtras, setHaciaAtras] = useState(false);
+  // Mientras el paso actual se va: a qué paso se pasa cuando termine de irse.
+  const [saliendo, setSaliendo] = useState(null);
   const { enviar, enviando, errorEnvio, trampa } = useEnvio(variante);
 
   const pasos = PASOS[variante];
@@ -76,9 +78,12 @@ export default function OfertaForm({
   const valorPaso = actual.campo ? valorCampo : undefined;
   const elegida = opciones.find((o) => o.value === eleccion);
 
+  // La foto de la vitrina empieza a bajar apenas elige (Vitrina.jsx)
+  const vitrinaLista = useRef(null);
   useEffect(() => {
     onEleccion?.(eleccion);
-  }, [eleccion, onEleccion]);
+    vitrinaLista.current = precargarVitrina(elegida);
+  }, [eleccion, elegida, onEleccion]);
 
   // Al cambiar de paso, el foco va a la nueva pregunta (lectores de pantalla y
   // teclado) y la sección entera queda a la vista; en la primera carga no,
@@ -121,30 +126,45 @@ export default function OfertaForm({
       ok = false;
     }
     if (!ok) return;
-    cambioDePaso.current = true;
-    conTransicion(() => {
-      setHaciaAtras(false);
-      setPaso((i) => Math.min(i + 1, pasos.length - 1));
-    });
+    cambiarA(Math.min(paso + 1, pasos.length - 1));
   }
 
   function avanzarAlElegir() {
     setTimeout(avanzar, PAUSA_AL_ELEGIR_MS);
   }
 
-  function irA(i) {
+  // Cambiar de paso en dos tiempos: primero se va lo que hay (la salida,
+  // Pasos.module.css) y, cuando terminó, entra el paso nuevo. Nada se
+  // superpone ni parpadea. Con movimiento reducido, de una vez.
+  function cambiarA(i) {
+    if (i === paso || saliendo) return;
     cambioDePaso.current = true;
-    conTransicion(() => {
+    if (movimientoReducido()) {
       setHaciaAtras(i < paso);
       setPaso(i);
-    });
+      return;
+    }
+    setSaliendo({ destino: i, atras: i < paso });
+  }
+
+  function alTerminarSalida(e) {
+    // Las piezas de adentro también avisan cuando terminan de entrar.
+    if (e.target !== e.currentTarget || !saliendo) return;
+    const { destino, atras } = saliendo;
+    Promise.resolve(vitrinaLista.current).then(() =>
+      conTransicion(() => {
+        setHaciaAtras(atras);
+        setPaso(destino);
+        setSaliendo(null);
+      })
+    );
   }
 
   // Si al enviar falla un dato de un paso anterior, se vuelve a ese paso.
   function alFallar(errores) {
     const primero = Object.keys(errores)[0];
     const i = pasoDeCampo(variante, primero);
-    if (i >= 0 && i !== paso) irA(i);
+    if (i >= 0 && i !== paso) cambiarA(i);
   }
 
   // Enter en un paso intermedio avanza en vez de enviar. handleSubmit se arma
@@ -172,26 +192,22 @@ export default function OfertaForm({
       <Progreso
         pasos={pasos}
         paso={paso}
-        irA={irA}
+        irA={cambiarA}
         respuestas={respuestasPorPaso(variante, getValues(), opciones)}
       />
 
       <div
         className={`${styles.cuerpo} ${elegida && paso > 0 ? styles.dividido : ""}`}
       >
-        {paso > 0 && (
-          <Vitrina opcion={elegida} alCambiar={() => irA(0)}>
-            {actual.tipo === "contacto" && (
-              <VistaPrevia control={control} opcion={elegida} />
-            )}
-          </Vitrina>
-        )}
+        {paso > 0 && <Vitrina opcion={elegida} alCambiar={() => cambiarA(0)} />}
 
         {/* key: cada paso entra con una transición corta (Pasos.module.css).
             La vitrina queda afuera: no se vuelve a armar entre los pasos 2 y 3. */}
         <div
           key={actual.id}
-          className={`${styles.panel} ${haciaAtras ? styles.panelAtras : ""}`}
+          className={`${styles.panel} ${haciaAtras ? styles.panelAtras : ""} ${saliendo ? (saliendo.atras ? styles.saleAtras : styles.sale) : ""}`}
+          data-saliendo={saliendo ? "" : undefined}
+          onAnimationEnd={alTerminarSalida}
         >
           {/* El número une la pregunta con el encabezado de pasos */}
           <p className={styles.numero}>
@@ -246,7 +262,7 @@ export default function OfertaForm({
         enviando={enviando}
         boton={boton}
         destino={pasos[paso + 1]?.etiqueta}
-        alVolver={() => irA(paso - 1)}
+        alVolver={() => cambiarA(paso - 1)}
         alAvanzar={avanzar}
       />
       {/* Mismo lugar en todos los pasos: garantías, y en el último la

@@ -47,6 +47,30 @@
   --desde: -2rem;
 }
 
+/* El paso que se va: sus piezas se corren hacia el lado contrario al que se
+   avanza y se apagan. Corto, para que no demore: lo que importa es lo que
+   llega. La fila de autos (data-conserva) maneja su propia salida, porque el
+   auto elegido no se apaga: viaja a la vitrina (Carrusel.module.css).
+   El panel en sí solo marca el tiempo: cuando termina, entra el paso nuevo. */
+.sale,
+.saleAtras {
+  animation: esperarSalida 0.24s linear forwards;
+  pointer-events: none;
+}
+
+.sale > :not([data-conserva]),
+.saleAtras > :not([data-conserva]) {
+  animation: salirPaso 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.sale {
+  --hacia: -1.5rem;
+}
+
+.saleAtras {
+  --hacia: 1.5rem;
+}
+
 /* Las piezas del paso llegan en cascada (número, pregunta, ayuda, opciones),
    con un leve enfoque: se lee en el orden en que llegan */
 .panel > * {
@@ -68,7 +92,7 @@
 /* El número del paso: chico, en azul y espaciado; une la pregunta con el
    encabezado sin competir con ella */
 .numero {
-  margin: 0 0 calc(var(--spacing-3) * -1);
+  margin: 0 0 calc(var(--spacing-2) * -1);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.14em;
@@ -128,6 +152,20 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+@keyframes esperarSalida {
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes salirPaso {
+  to {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateX(var(--hacia));
+  }
 }
 
 @keyframes entrarPieza {

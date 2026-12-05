@@ -45,9 +45,27 @@ export const NO_SE_0KM = Object.freeze({
   foto: null,
 });
 
+/**
+ * Las fotos recortadas de los modelos traen márgenes transparentes distintos
+ * (el auto ocupa del 67% al 88% del ancho, medido el 5-dic-2026): lado a lado
+ * se veían de tamaños dispares. Cloudinary recorta ese margen (e_trim) y así
+ * todos llenan su lugar igual.
+ *
+ * El 408 es el único que mira hacia la izquierda: se espeja (a_hflip) hasta
+ * tener una foto oficial en la misma posición que los demás.
+ */
+const ESPEJAR = new Set(["408"]);
+
+function recortada(url, espejar) {
+  if (!url?.includes("/image/upload/")) return url;
+  const pasos = [espejar && "a_hflip", "e_trim"].filter(Boolean).join("/");
+  return url.replace("/image/upload/", `/image/upload/${pasos}/`);
+}
+
 function imagenDe(modelo) {
   const img = getHomeCeroKmCardImage(modelo);
-  return img ? { url: img.url, alt: img.alt } : null;
+  if (!img) return null;
+  return { url: recortada(img.url, ESPEJAR.has(modelo?.slug)), alt: img.alt };
 }
 
 /**

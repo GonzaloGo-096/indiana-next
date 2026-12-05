@@ -176,6 +176,16 @@
 }
 
 /* Cómo preferís que te contactemos: control segmentado con fondo que se desliza */
+/* Se lee con lector de pantalla, no se ve */
+.soloLector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .leyenda {
   padding: 0;
   font-size: var(--font-size-sm);

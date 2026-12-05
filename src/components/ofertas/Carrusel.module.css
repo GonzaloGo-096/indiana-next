@@ -13,7 +13,10 @@
   display: grid;
   flex: 1;
   grid-auto-columns: clamp(11rem, 21%, 13.5rem);
-  grid-template-rows: minmax(0, 1fr);
+  /* Cada tarjeta mide lo que contiene y la fila queda al medio del alto
+     libre: estiradas, quedaban cajas altas y vacías al elegir */
+  grid-template-rows: auto;
+  align-content: center;
   grid-auto-flow: column;
   gap: var(--spacing-5);
   /* Aire para que el auto (que sobresale), la tarjeta levantada y el foco
@@ -50,6 +53,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  gap: var(--spacing-2);
   max-height: 18.5rem;
   scroll-snap-align: start;
   /* Sin caja: el auto se apoya sobre el fondo. El vidrio aparece al pasar
@@ -68,11 +73,15 @@
     transform var(--transition-smooth);
 }
 
+/* Todos los autos en un lugar de la misma forma (más ancho que alto, como
+   un auto de costado): con las fotos ya recortadas (escena.js) se ven del
+   mismo tamaño. */
 .foto {
   position: relative;
   display: block;
-  flex: 1;
-  min-height: 7rem;
+  flex: none;
+  aspect-ratio: 2 / 1;
+  margin: 0 var(--spacing-3);
 }
 
 /* El protagonista es el auto, no la tarjeta: más grande que su lugar, apoyado
@@ -80,13 +89,12 @@
 .foto img {
   object-fit: contain;
   object-position: 50% 100%;
-  transform: scale(1.14);
-  transform-origin: 50% 85%;
+  transform-origin: 50% 100%;
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .activa .foto img {
-  transform: scale(1.2);
+  transform: scale(1.06);
 }
 
 .icono {
@@ -155,7 +163,7 @@
 
   /* El auto "arranca": se acerca y avanza un poco */
   .tarjeta:hover .foto img {
-    transform: scale(1.22) translateX(3%);
+    transform: scale(1.06) translateX(3%);
   }
 }
 
@@ -234,6 +242,22 @@
 .carrusel[data-fin] .flechaAdelante {
   opacity: 0;
   pointer-events: none;
+}
+
+/* Al irse el paso (Pasos.module.css): se van las demás tarjetas y los
+   textos; el auto elegido queda para viajar a la vitrina */
+[data-saliendo] .tarjeta:not(.activa),
+[data-saliendo] .activa .texto,
+[data-saliendo] .activa .marca,
+[data-saliendo] .flecha {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+[data-saliendo] .activa {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 @keyframes entrarTarjeta {

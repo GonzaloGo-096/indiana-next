@@ -47,6 +47,7 @@ export default function Carrusel({
 
   return (
     <div
+      data-conserva
       className={s.carrusel}
       data-inicio={bordes.inicio || undefined}
       data-fin={bordes.fin || undefined}
