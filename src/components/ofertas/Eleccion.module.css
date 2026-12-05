@@ -151,3 +151,16 @@
     animation: none;
   }
 }
+
+/* Celulares con alto de sobra: opciones más altas y con más aire, para que
+   el paso ocupe la pantalla en vez de dejar un hueco antes del botón */
+@media (max-width: 767px) and (min-height: 780px) {
+  .opciones {
+    gap: var(--spacing-3);
+  }
+
+  .opcion {
+    min-height: 4.5rem;
+    font-size: var(--font-size-base);
+  }
+}

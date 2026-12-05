@@ -1,6 +1,8 @@
 /*
  * Vitrina de los pasos 2 y 3 (Vitrina.jsx): el auto sobre un piso con luz y,
  * abajo, su ficha con el nombre del modelo como pieza tipográfica.
+ * Pasa las 300 líneas a propósito: la misma vitrina se rearma como franja
+ * en el celular, y separar las dos versiones obligaría a repetir la ficha.
  */
 
 .vitrina {
@@ -137,6 +139,67 @@
   outline-offset: 2px;
 }
 
+/* Lo respondido en los pasos intermedios: una línea fina encima, la
+   etiqueta chica, el valor y un "Cambiar" de texto (el botón grande es
+   para el modelo, que es lo principal) */
+.datos {
+  grid-column: 1 / -1;
+  margin: var(--spacing-3) 0 0;
+  padding: var(--spacing-3) 0 0;
+  list-style: none;
+  border-top: 1px solid
+    color-mix(in srgb, var(--color-neutral-900) 10%, transparent);
+}
+
+.datos li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-1) var(--spacing-3);
+}
+
+.datoEtiqueta {
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.datoValor {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.datoCambiar {
+  margin-left: auto;
+  padding: var(--spacing-1) 0;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-500);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(
+    in srgb,
+    var(--color-brand-500) 35%,
+    transparent
+  );
+  text-underline-offset: 3px;
+}
+
+.datoCambiar:hover {
+  text-decoration-color: currentColor;
+}
+
+.datoCambiar:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 @keyframes subrayar {
   from {
     transform: scaleX(0);
@@ -163,7 +226,7 @@
 /* Celular: la vitrina se vuelve una franja chica arriba del paso */
 @media (max-width: 767px) {
   .vitrina {
-    grid-template-columns: 6.5rem 1fr;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
     grid-template-rows: auto;
   }
 
@@ -212,14 +275,44 @@
     min-height: 2.25rem;
     padding: 0 var(--spacing-3);
   }
+
+  /* En la franja: solo el valor y su Cambiar, sin la etiqueta larga */
+  .datos {
+    margin-top: var(--spacing-2);
+    padding-top: var(--spacing-2);
+  }
+
+  .datoEtiqueta {
+    display: none;
+  }
 }
 
 @media (max-width: 767px) and (max-height: 740px) {
   .vitrina {
-    grid-template-columns: 4.5rem 1fr;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
   }
 
   .detalle {
     display: none;
+  }
+}
+
+/* Celulares altos: el auto de la franja más grande, aprovecha el lugar */
+@media (max-width: 767px) and (min-height: 780px) {
+  .vitrina {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+  }
+}
+
+/* Celulares muy bajos: la respuesta queda pegada a la ficha, sin línea */
+@media (max-width: 767px) and (max-height: 700px) {
+  .datos {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .datoCambiar {
+    padding-block: 0;
   }
 }

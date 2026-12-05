@@ -243,3 +243,12 @@
     justify-content: space-between;
   }
 }
+
+/* Celulares angostos: "Quiero que me asesoren" en una sola línea */
+@media (max-width: 374px) {
+  .siguiente {
+    padding-inline: var(--spacing-4);
+    font-size: var(--font-size-sm);
+    white-space: nowrap;
+  }
+}

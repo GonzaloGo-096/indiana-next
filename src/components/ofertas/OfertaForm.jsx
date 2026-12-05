@@ -101,9 +101,8 @@ export default function OfertaForm({
     vitrinaLista.current = precargarVitrina(elegida);
   }, [eleccion, elegida, onEleccion]);
 
-  // Al cambiar de paso, el foco va a la nueva pregunta (lectores de pantalla y
-  // teclado) y la sección entera queda a la vista; en la primera carga no,
-  // para no mover la página.
+  // Al cambiar de paso, el foco va a la nueva pregunta y la sección queda a la
+  // vista; en la primera carga no, para no mover la página.
   useEffect(() => {
     if (!cambioDePaso.current || !pregunta.current) return;
     pregunta.current.focus({ preventScroll: true });
@@ -149,14 +148,12 @@ export default function OfertaForm({
     setTimeout(avanzar, PAUSA_AL_ELEGIR_MS);
   }
 
-  // Cambiar de paso en dos tiempos: primero se va lo que hay (la salida,
-  // Pasos.module.css) y, cuando terminó, entra el paso nuevo. Nada se
-  // superpone ni parpadea. Con movimiento reducido, de una vez.
+  // Cambiar de paso en dos tiempos: se va lo que hay (Pasos.module.css) y,
+  // cuando terminó, entra el nuevo. Con movimiento reducido, de una vez.
   function cambiarA(i) {
     if (i === paso || saliendo) return;
     cambioDePaso.current = true;
-    // Al llegar al último paso, sus campos arrancan limpios aunque antes se
-    // haya intentado enviar y se haya vuelto atrás.
+    // El último paso arranca limpio aunque antes se haya intentado enviar.
     if (i === pasos.length - 1 && i > paso) clearErrors(pasos[i].campos);
     if (movimientoReducido()) {
       setHaciaAtras(i < paso);
@@ -194,6 +191,8 @@ export default function OfertaForm({
     avanzar();
   }
 
+  const respuestas = respuestasPorPaso(variante, getValues(), opciones);
+  const vitrina = { pasos, paso, respuestas, irA: cambiarA };
   const propsEleccion = {
     register: registrar,
     valorActual: valorPaso,
@@ -212,13 +211,13 @@ export default function OfertaForm({
         pasos={pasos}
         paso={paso}
         irA={cambiarA}
-        respuestas={respuestasPorPaso(variante, getValues(), opciones)}
+        respuestas={respuestas}
       />
 
       <div
         className={`${styles.cuerpo} ${elegida && paso > 0 ? styles.dividido : ""}`}
       >
-        {paso > 0 && <Vitrina opcion={elegida} alCambiar={() => cambiarA(0)} />}
+        {paso > 0 && <Vitrina opcion={elegida} {...vitrina} />}
 
         {/* key: cada paso entra con una transición corta (Pasos.module.css).
             La vitrina queda afuera: no se vuelve a armar entre los pasos 2 y 3. */}

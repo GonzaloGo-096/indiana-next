@@ -48,11 +48,15 @@ function partesDelNombre(label = "") {
  * El auto llega volando desde su tarjeta (transicion.js) y queda acá mientras
  * completa el resto. Abajo, la ficha: el nombre del modelo es la pieza
  * tipográfica (antes era un número gigante detrás del auto, que competía
- * con él).
+ * con él). Debajo, lo que respondió en los pasos intermedios ("Contado"),
+ * cada uno con su "Cambiar": no solo el modelo se puede corregir.
  */
-export default function Vitrina({ opcion, alCambiar }) {
+export default function Vitrina({ opcion, pasos, paso, respuestas, irA }) {
   if (!opcion) return null;
   const [marca, modelo] = partesDelNombre(opcion.label);
+  const datos = pasos
+    .map((p, i) => ({ i, etiqueta: p.etiqueta, valor: respuestas[i] }))
+    .filter((d) => d.i > 0 && d.i < paso && d.valor);
 
   return (
     <div className={s.vitrina}>
@@ -85,10 +89,28 @@ export default function Vitrina({ opcion, alCambiar }) {
         <span className={s.detalle}>
           {opcion.precio ? `Cuota desde ${opcion.precio}` : opcion.uso}
         </span>
-        <button type="button" className={s.cambiar} onClick={alCambiar}>
+        <button type="button" className={s.cambiar} onClick={() => irA(0)}>
           <Ic nombre="lapiz" width="15" height="15" />
           Cambiar
         </button>
+        {datos.length > 0 && (
+          <ul className={s.datos}>
+            {datos.map((d) => (
+              <li key={d.i}>
+                <span className={s.datoEtiqueta}>{d.etiqueta}</span>
+                <strong className={s.datoValor}>{d.valor}</strong>
+                <button
+                  type="button"
+                  className={s.datoCambiar}
+                  onClick={() => irA(d.i)}
+                  aria-label={`Cambiar ${d.etiqueta}: ${d.valor}`}
+                >
+                  Cambiar
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );
