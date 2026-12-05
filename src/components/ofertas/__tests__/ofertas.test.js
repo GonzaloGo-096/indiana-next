@@ -11,9 +11,11 @@ import { MODELOS_0KM, PLANES } from "../opciones";
 
 describe("campanaDe", () => {
   it("guarda solo utm y códigos de clic de Google", () => {
-    expect(campanaDe("?utm_source=google&utm_campaign=208&gclid=abc&email=ana@mail.com&x=1")).toBe(
-      "utm_source=google&utm_campaign=208&gclid=abc",
-    );
+    expect(
+      campanaDe(
+        "?utm_source=google&utm_campaign=208&gclid=abc&email=ana@mail.com&x=1"
+      )
+    ).toBe("utm_source=google&utm_campaign=208&gclid=abc");
   });
 
   it("sin campaña devuelve vacío", () => {
@@ -27,23 +29,37 @@ describe("campanaDe", () => {
 });
 
 describe("mensajePorMedio", () => {
-  const datos = { nombre: "Ana", celular: "381 555 1234", email: "ana@mail.com" };
+  const datos = {
+    nombre: "Ana",
+    celular: "381 555 1234",
+    email: "ana@mail.com",
+  };
 
   it("dice por dónde lo van a contactar", () => {
-    expect(mensajePorMedio({ ...datos, medio: "whatsapp" })).toContain("por WhatsApp al 381 555 1234");
-    expect(mensajePorMedio({ ...datos, medio: "llamada" })).toContain("te llama al 381 555 1234");
-    expect(mensajePorMedio({ ...datos, medio: "mail" })).toContain("te escribe a ana@mail.com");
+    expect(mensajePorMedio({ ...datos, medio: "whatsapp" })).toContain(
+      "por WhatsApp al 381 555 1234"
+    );
+    expect(mensajePorMedio({ ...datos, medio: "llamada" })).toContain(
+      "te llama al 381 555 1234"
+    );
+    expect(mensajePorMedio({ ...datos, medio: "mail" })).toContain(
+      "te escribe a ana@mail.com"
+    );
   });
 
   it("sin datos (recarga o entrada directa) da el mensaje general", () => {
-    expect(mensajePorMedio(null)).toBe("Un asesor se va a contactar con vos a la brevedad.");
+    expect(mensajePorMedio(null)).toBe(
+      "Un asesor se va a contactar con vos a la brevedad."
+    );
   });
 });
 
 describe("variantes", () => {
   it("cada sello de origen contiene lo que buscan las reglas de Tecnom", () => {
     expect(VARIANTES["0km"].origenTecnom).toContain("Form. Leads-0KM");
-    expect(VARIANTES["plan-ahorro"].origenTecnom).toContain("Form. Leads-Planes");
+    expect(VARIANTES["plan-ahorro"].origenTecnom).toContain(
+      "Form. Leads-Planes"
+    );
     expect(VARIANTES.usados.origenTecnom).toContain("Form. Leads-Usados");
   });
 
@@ -62,10 +78,13 @@ describe("variantes", () => {
 describe("pasos del formulario", () => {
   it("cada dato del esquema se pide en algún paso (nada se pierde al partirlo)", async () => {
     const { PASOS } = await import("../pasos");
-    const { ofertaSchema, VARIANTES_CON_FORMULARIO } = await import("@/schemas/ofertaSchema");
+    const { ofertaSchema, VARIANTES_CON_FORMULARIO } =
+      await import("@/schemas/ofertaSchema");
     for (const variante of VARIANTES_CON_FORMULARIO) {
       const pedidos = PASOS[variante].flatMap((p) => p.campos);
-      const esquema = Object.keys(ofertaSchema(variante).shape ?? ofertaSchema(variante)._def.schema.shape);
+      const esquema = Object.keys(
+        ofertaSchema(variante).shape ?? ofertaSchema(variante)._def.schema.shape
+      );
       expect(new Set(pedidos)).toEqual(new Set(esquema));
     }
   });

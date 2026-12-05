@@ -7,13 +7,13 @@
  */
 
 import Image from "next/image";
-import Link from "next/link";
 import { CONFIANZA, PASOS_LANDING } from "./variantes";
-import { ID_FORMULARIO } from "./elegir";
 import Escenario from "./Escenario";
 import { opcionesEscena } from "./escena";
 import { stockParaLanding } from "./stock";
 import OfertaTarjetas from "./OfertaTarjetas";
+import ComoFunciona from "./ComoFunciona";
+import PieOferta from "./PieOferta";
 import BarraCelular from "./BarraCelular";
 import styles from "./OfertaLanding.module.css";
 import preguntasStyles from "./Preguntas.module.css";
@@ -64,26 +64,6 @@ function Confianza() {
   );
 }
 
-export function Pasos({ titulo, pasos }) {
-  return (
-    <section className={styles.seccion} aria-labelledby="pasos-titulo">
-      <div className="container">
-        <h2 id="pasos-titulo" className={styles.seccionTitulo}>
-          {titulo}
-        </h2>
-        <ol className={styles.pasos}>
-          {pasos.map((p) => (
-            <li key={p.titulo} className={styles.paso}>
-              <h3>{p.titulo}</h3>
-              <p>{p.texto}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
 function Preguntas({ preguntas }) {
   return (
     <section className={styles.seccion} aria-labelledby="preguntas-titulo">
@@ -101,57 +81,6 @@ function Preguntas({ preguntas }) {
         </div>
       </div>
     </section>
-  );
-}
-
-export function Sedes({ sedes, titulo = "Nuestras sedes" }) {
-  return (
-    <section className={styles.seccion} aria-labelledby="sedes-titulo">
-      <div className="container">
-        <h2 id="sedes-titulo" className={styles.seccionTitulo}>
-          {titulo}
-        </h2>
-        <ul className={styles.sedes}>
-          {sedes.map((s) => (
-            <li key={s.nombre} className={styles.sede}>
-              <h3>{s.nombre}</h3>
-              <a
-                href={`https://maps.google.com/maps?q=${encodeURIComponent(s.direccion)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {s.direccion}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-function Cierre({ v }) {
-  return (
-    <section className={styles.cierre}>
-      <div className="container">
-        <h2 className={styles.cierreTitulo}>{v.titulo}</h2>
-        <p>{v.bajada}</p>
-        <a href={`#${ID_FORMULARIO}`} className={styles.cierreBoton}>
-          {v.boton}
-        </a>
-      </div>
-    </section>
-  );
-}
-
-export function Pie() {
-  return (
-    <footer className={styles.pie}>
-      <div className="container">
-        Indiana Peugeot · Concesionario oficial en Tucumán ·{" "}
-        <Link href="/">Ir al sitio</Link>
-      </div>
-    </footer>
   );
 }
 
@@ -183,12 +112,14 @@ export default async function OfertaLanding({ variante }) {
         />
         <Confianza />
         <OfertaTarjetas variante={v.slug} titulo={v.tarjetasTitulo} />
-        <Pasos titulo="Cómo funciona" pasos={PASOS_LANDING} />
+        <ComoFunciona
+          titulo="Cómo funciona"
+          bajada="Tres pasos, sin vueltas y sin compromiso."
+          pasos={PASOS_LANDING}
+        />
         <Preguntas preguntas={v.preguntas} />
-        <Sedes sedes={v.sedes} />
-        <Cierre v={v} />
       </main>
-      <Pie />
+      <PieOferta v={v} />
       <BarraCelular />
     </>
   );

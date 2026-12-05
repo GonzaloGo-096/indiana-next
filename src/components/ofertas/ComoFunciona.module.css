@@ -1,0 +1,241 @@
+/*
+ * Paso a paso: tres fotos verticales escalonadas, con el número del paso
+ * calado encima. En celular se deslizan de costado.
+ */
+
+.seccion {
+  padding: clamp(3.5rem, 8vw, 6.5rem) 0 0;
+  overflow: hidden;
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-4) var(--spacing-6);
+  margin-bottom: clamp(var(--spacing-6), 4vw, 3.5rem);
+}
+
+.titulo {
+  margin: 0;
+  font-family: var(--font-poppins, var(--font-poppins-fallback));
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--color-text-primary);
+}
+
+.bajada {
+  max-width: 32ch;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* Línea de recorrido: se llena a medida que se baja por los pasos */
+.recorrido {
+  position: relative;
+  padding-top: var(--spacing-6);
+}
+
+.recorrido::before,
+.linea {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+}
+
+.recorrido::before {
+  background: var(--color-neutral-200);
+}
+
+.linea {
+  background: var(--color-brand-500);
+  transform-origin: left;
+}
+
+.lista {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(var(--spacing-5), 2.5vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Escalonadas: cada paso un poco más abajo, como una escalera */
+.paso:nth-child(2) {
+  margin-top: clamp(2rem, 5vw, 4.5rem);
+}
+
+.paso:nth-child(3) {
+  margin-top: clamp(4rem, 10vw, 9rem);
+}
+
+.foto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin: 0 0 var(--spacing-5);
+  overflow: hidden;
+  background: var(--color-neutral-900);
+  border-radius: var(--border-radius-sm);
+}
+
+/* scale y translate van separados: el scroll mueve la foto (translate) y el
+   mouse la acerca (scale) sin pisarse. */
+.foto img {
+  object-fit: cover;
+  scale: 1.18;
+  transition: scale var(--transition-slow);
+}
+
+.paso:hover .foto img {
+  scale: 1.26;
+}
+
+.foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--color-neutral-900) 70%, transparent) 0%,
+    transparent 45%
+  );
+}
+
+/* Número calado: solo el contorno, en blanco */
+.numero {
+  position: absolute;
+  bottom: var(--spacing-3);
+  left: var(--spacing-5);
+  z-index: 1;
+  font-family: var(--font-poppins, var(--font-poppins-fallback));
+  font-size: clamp(4rem, 8vw, 7rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-white);
+  transition: color var(--transition-smooth);
+}
+
+.paso:hover .numero {
+  color: var(--color-white);
+}
+
+.pasoTitulo {
+  margin: 0 0 var(--spacing-2);
+  font-family: var(--font-poppins, var(--font-poppins-fallback));
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.pasoTexto {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* Efectos atados al scroll: solo donde el navegador los hace sin JavaScript */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .linea {
+      animation: llenar linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 70%;
+    }
+
+    .foto img {
+      animation: desplazar linear both;
+      animation-timeline: view();
+    }
+
+    .paso {
+      animation: revelar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes llenar {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes desplazar {
+  from {
+    translate: 0 -7%;
+  }
+
+  to {
+    translate: 0 7%;
+  }
+}
+
+@keyframes revelar {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto img,
+  .paso:hover .foto img {
+    scale: 1;
+  }
+}
+
+/* Celular: carrusel que se desliza con el dedo, sin escalones */
+@media (max-width: 767px) {
+  .recorrido::before,
+  .linea {
+    display: none;
+  }
+
+  .recorrido {
+    padding-top: 0;
+  }
+
+  .lista {
+    display: flex;
+    gap: var(--spacing-3);
+    margin-inline: calc(var(--spacing-5) * -1);
+    padding-inline: var(--spacing-5);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--spacing-5);
+    scrollbar-width: none;
+  }
+
+  .paso {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+
+  .paso:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .numero {
+    font-size: 4rem;
+  }
+}

@@ -27,6 +27,17 @@ const SEDE_USADOS = {
   direccion: "Santa Fe 2145, San Miguel de Tucumán",
 };
 
+// Teléfonos e Instagram: los mismos del pie del sitio (layout/Footer/footerConfig.js).
+const CONTACTO_PEUGEOT = Object.freeze({
+  telefono: "(0381) 421-2000",
+  instagram: "peugeotindiana",
+});
+
+const CONTACTO_USADOS = Object.freeze({
+  telefono: "(0381) 231-3107",
+  instagram: "usadosindiana",
+});
+
 const PREGUNTA_RESPUESTA = {
   pregunta: "¿Cuánto tardan en responderme?",
   respuesta:
@@ -62,6 +73,7 @@ export const VARIANTES = Object.freeze({
       PREGUNTA_RESPUESTA,
     ],
     sedes: [SEDE_SAN_MIGUEL, SEDE_YERBA_BUENA],
+    contacto: CONTACTO_PEUGEOT,
   },
   "plan-ahorro": {
     slug: "plan-ahorro",
@@ -92,6 +104,7 @@ export const VARIANTES = Object.freeze({
       PREGUNTA_RESPUESTA,
     ],
     sedes: [SEDE_SAN_MIGUEL, SEDE_YERBA_BUENA],
+    contacto: CONTACTO_PEUGEOT,
   },
   usados: {
     slug: "usados",
@@ -122,6 +135,7 @@ export const VARIANTES = Object.freeze({
       PREGUNTA_RESPUESTA,
     ],
     sedes: [SEDE_USADOS, SEDE_YERBA_BUENA],
+    contacto: CONTACTO_USADOS,
   },
 });
 
@@ -133,15 +147,39 @@ export const CONFIANZA = Object.freeze([
   "Postventa oficial",
 ]);
 
+/**
+ * Fotos oficiales de Peugeot (galería de los modelos) para el paso a paso:
+ * el auto en el "showroom", con luz de concesionario y en la ruta.
+ */
+const FOTO_ELEGIS = {
+  url: "https://res.cloudinary.com/drbeomhcu/image/upload/408-galeria-4-desktop_eswlmd.webp",
+  alt: "Peugeot 408 de frente en el desierto",
+  foco: "28% 50%",
+};
+const FOTO_ASESOR = {
+  url: "https://res.cloudinary.com/drbeomhcu/image/upload/5008-galeria-1-desktop_ozrqvi.webp",
+  alt: "Peugeot 5008 con luz cálida",
+};
+const FOTO_MANEJAS = {
+  url: "https://res.cloudinary.com/drbeomhcu/image/upload/3008-galeria-4-desktop_am8cpv.webp",
+  alt: "Peugeot 3008 en movimiento",
+};
+
 export const PASOS_LANDING = Object.freeze([
-  { titulo: "Completás el formulario", texto: "Te lleva menos de un minuto." },
+  {
+    titulo: "Completás el formulario",
+    texto: "Te lleva menos de un minuto.",
+    foto: FOTO_ELEGIS,
+  },
   {
     titulo: "Un asesor te contacta",
     texto: "Por el medio que elegiste, en horario comercial.",
+    foto: FOTO_ASESOR,
   },
   {
     titulo: "Coordinamos",
     texto: "Propuesta, visita o test drive, a tu ritmo.",
+    foto: FOTO_MANEJAS,
   },
 ]);
 
@@ -149,14 +187,17 @@ export const PASOS_GRACIAS = Object.freeze([
   {
     titulo: "Revisamos",
     texto: "Un asesor lee tu consulta y prepara la info.",
+    foto: FOTO_ELEGIS,
   },
   {
     titulo: "Te contactamos",
     texto: "Por el medio que elegiste, en horario comercial.",
+    foto: FOTO_ASESOR,
   },
   {
     titulo: "Coordinamos",
     texto: "Propuesta, visita o test drive, a tu ritmo.",
+    foto: FOTO_MANEJAS,
   },
 ]);
 

@@ -5,7 +5,9 @@
  */
 
 import { PASOS_GRACIAS } from "./variantes";
-import { Encabezado, Pasos, Pie, Sedes } from "./OfertaLanding";
+import { Encabezado } from "./OfertaLanding";
+import ComoFunciona from "./ComoFunciona";
+import PieOferta from "./PieOferta";
 import GraciasMensaje from "./GraciasMensaje";
 import styles from "./Gracias.module.css";
 
@@ -19,10 +21,9 @@ export default function GraciasOferta({ variante }) {
             <GraciasMensaje whatsappMensaje={variante.whatsappMensaje} />
           </div>
         </section>
-        <Pasos titulo="Qué sigue" pasos={PASOS_GRACIAS} />
-        <Sedes sedes={variante.sedes} titulo="¿Preferís venir en persona?" />
+        <ComoFunciona titulo="Qué sigue" pasos={PASOS_GRACIAS} />
       </main>
-      <Pie />
+      <PieOferta v={variante} cierre={false} />
     </>
   );
 }

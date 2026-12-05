@@ -4,14 +4,6 @@
  * esquinas casi rectas, como el sitio de Peugeot Argentina.
  */
 
-/* Foco de teclado visible en todo lo clickeable de la landing */
-.cierreBoton:focus-visible,
-.sede a:focus-visible,
-.pie a:focus-visible {
-  outline: 2px solid var(--color-brand-500);
-  outline-offset: 3px;
-}
-
 /* Los h2/h3 del sitio usan la letra condensada (estilos globales); en la
    landing todos los títulos van en Poppins, por eso se fija en cada uno. */
 
@@ -83,142 +75,11 @@
   color: var(--color-text-primary);
 }
 
-/* Cómo funciona: números grandes, sin cajas */
-.pasos {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(var(--spacing-6), 3vw, 3rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: paso;
-}
-
-.paso {
-  padding-top: var(--spacing-5);
-  border-top: 2px solid var(--color-neutral-900);
-  counter-increment: paso;
-}
-
-.paso::before {
-  content: "0" counter(paso);
-  display: block;
-  margin-bottom: var(--spacing-3);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.08em;
-  color: var(--color-brand-500);
-}
-
-.paso h3 {
-  font-family: var(--font-poppins, var(--font-poppins-fallback));
-  margin: 0 0 var(--spacing-2);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
-}
-
-.paso p {
-  margin: 0;
-  line-height: 1.6;
-  color: var(--color-text-secondary);
-}
-
-/* Sedes */
-.sedes {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: clamp(var(--spacing-6), 3vw, 3rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sede {
-  padding-top: var(--spacing-5);
-  border-top: 1px solid var(--color-neutral-300);
-}
-
-.sede h3 {
-  font-family: var(--font-poppins, var(--font-poppins-fallback));
-  margin: 0 0 var(--spacing-2);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
-}
-
-.sede a {
-  color: var(--color-text-secondary);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-.sede a::after {
-  content: " · Cómo llegar →";
-  font-weight: var(--font-weight-medium);
-  color: var(--color-brand-500);
-}
-
-.sede a:hover {
-  color: var(--color-text-primary);
-}
-
-/* Cierre */
-.cierre {
-  margin-top: clamp(3rem, 7vw, 5.5rem);
-  padding: clamp(3rem, 7vw, 5rem) 0;
-  text-align: center;
-  color: var(--color-text-inverse);
-  background: var(--color-neutral-900);
-}
-
-.cierreTitulo {
-  margin: 0 0 var(--spacing-3);
-  font-family: var(--font-poppins, var(--font-poppins-fallback));
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: -0.02em;
-}
-
-.cierre p {
-  margin: 0 0 var(--spacing-6);
-  color: var(--color-neutral-300);
-}
-
-.cierreBoton {
-  display: inline-flex;
-  align-items: center;
-  min-height: 3.5rem;
-  padding: 0 var(--spacing-6);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-white);
-  text-decoration: none;
-  background: var(--color-brand-500);
-  border-radius: var(--border-radius-sm);
-  transition: background var(--transition-fast);
-}
-
-.cierreBoton:hover {
-  background: var(--color-brand-600);
-}
-
-/* Pie */
-.pie {
-  padding: var(--spacing-6) 0;
-  font-size: var(--font-size-sm);
-  text-align: center;
-  color: var(--color-text-tertiary);
-}
-
-.pie a {
-  color: var(--color-text-primary);
-}
-
 /* Aparición al hacer scroll: solo donde el navegador lo hace sin JavaScript;
    en el resto, todo se ve desde el principio. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .seccionTitulo,
-    .paso,
-    .sede {
+    .seccionTitulo {
       animation: revelar linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 35%;
@@ -239,11 +100,6 @@
 }
 
 @media (max-width: 767px) {
-  .pasos,
-  .sedes {
-    grid-template-columns: 1fr;
-  }
-
   .confianzaLista {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -262,9 +118,5 @@
 
   .logo {
     height: 2.25rem;
-  }
-
-  .pie {
-    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 }
