@@ -28,9 +28,9 @@ y qué hay que cliquear en GTM y GA4 para que llegue. Código: `src/components/o
 
 ### 1. GTM (nuestro contenedor GTM-TPJCFTBB, nunca el de la agencia)
 
-1. Espacio de trabajo **"medicion-simple"** → Administrar → Importar contenedor.
+1. Espacio de trabajo **"landings-ofertas"** (creado el 5-dic; "medicion-simple" se cerró al publicar la v11) → Administrar → Importar contenedor.
 2. Archivo `docs/analytics/gtm-medicion-simple.json`, **Sobrescribir**.
-3. Al revisar debería decir: 10 cosas nuevas y 2 modificadas, ninguna borrada.
+3. Al revisar (5-dic, sobre la v11): 13 añadidos y 3 "eliminados". Los eliminados son 2 etiquetas que se reemplazan (form_submit y el puente) y la variable eventModel, que vuelve igual con otro número interno. Los activadores con el filtro de la v11 no aparecen: quedan idénticos.
    - Nuevas: 3 variables (`step_number`, `step_name`, `error_type`), 5 activadores
      (`form_step`, `form_error`, `form_submit` de las 3 landings) y 2 etiquetas (`form_step`, `form_error`).
    - Modificadas: la etiqueta de `form_submit` (lleva `lead_ref` y el modelo) y el puente
