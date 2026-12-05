@@ -196,7 +196,15 @@
 .panel {
   display: flex;
   flex-direction: column;
-  padding: clamp(var(--spacing-6), 3vw, 3rem);
+  align-items: center;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      var(--color-brand-50) 0%,
+      transparent 45%
+    ),
+    var(--color-neutral-50);
+  padding: var(--spacing-6) clamp(var(--spacing-6), 3vw, 3rem);
   animation: aparecer 0.5s 0.15s ease both;
 }
 

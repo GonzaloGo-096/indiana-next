@@ -10,11 +10,94 @@
   border: 0;
 }
 
+/* Campo con etiqueta flotante */
+.control {
+  --izquierda: var(--spacing-4);
+
+  position: relative;
+}
+
+.conIcono {
+  --izquierda: 2.85rem;
+}
+
+/* 16px de letra como mínimo: con menos, el iPhone agranda la página al tocar el campo. */
+.input {
+  width: 100%;
+  height: 3.75rem;
+  padding: 1.35rem 2.75rem 0.35rem var(--izquierda);
+  font: inherit;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background: var(--color-white);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--border-radius-md);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-smooth),
+    background var(--transition-fast);
+}
+
+/* El ejemplo (placeholder) aparece recién al entrar al campo, debajo de la etiqueta */
+.input::placeholder {
+  color: var(--color-neutral-400);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.input:focus::placeholder {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .input:hover {
+    border-color: var(--color-neutral-400);
+  }
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-brand-500);
+  box-shadow: 0 0 0 4px var(--color-brand-500-rgba-15);
+}
+
+.input[aria-invalid="true"] {
+  background: color-mix(in srgb, var(--color-error-500) 4%, var(--color-white));
+  border-color: var(--color-error-500);
+}
+
+.input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 4px
+    color-mix(in srgb, var(--color-error-500) 18%, transparent);
+}
+
 .label {
+  position: absolute;
+  top: 50%;
+  left: var(--izquierda);
   padding: 0;
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transform-origin: left top;
+  transition:
+    top var(--transition-smooth),
+    transform var(--transition-smooth),
+    color var(--transition-fast);
+}
+
+/* Con foco o con algo escrito, la etiqueta sube y se achica */
+.control:focus-within .label,
+.control:has(.input:not(:placeholder-shown)) .label {
+  top: 0.55rem;
   font-weight: var(--font-weight-medium);
-  color: var(--color-neutral-800);
+  transform: scale(0.8);
+}
+
+.control:focus-within .label {
+  color: var(--color-brand-500);
 }
 
 .opcional {
@@ -22,43 +105,51 @@
   color: var(--color-text-tertiary);
 }
 
-/* 16px de letra como mínimo: con menos, el iPhone agranda la página al tocar el campo. */
-.input {
-  width: 100%;
-  min-height: 3.5rem;
-  padding: 0 var(--spacing-4);
-  font: inherit;
-  font-size: var(--font-size-base);
-  color: var(--color-text-primary);
-  background: var(--color-white);
-  border: 1px solid var(--color-neutral-300);
-  border-radius: var(--border-radius-sm);
-  transition:
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
-}
-
-.input::placeholder {
+.iconoCampo {
+  position: absolute;
+  top: 50%;
+  left: var(--spacing-4);
+  display: grid;
   color: var(--color-neutral-400);
+  transform: translateY(-50%);
+  transition: color var(--transition-fast);
+  pointer-events: none;
 }
 
-.input:hover {
-  border-color: var(--color-neutral-500);
+.control:focus-within .iconoCampo {
+  color: var(--color-brand-500);
 }
 
-.input:focus {
-  outline: none;
-  border-color: var(--color-brand-500);
-  box-shadow: 0 0 0 3px var(--color-brand-500-rgba-15);
+/* ✓ verde: el campo quedó lleno y sin error */
+.ok {
+  position: absolute;
+  top: 50%;
+  right: var(--spacing-4);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-white);
+  background: var(--color-success-600);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.4);
+  transition:
+    opacity var(--transition-fast),
+    transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+  pointer-events: none;
 }
 
-.input[aria-invalid="true"] {
-  border-color: var(--color-error-500);
+.control:has(
+    .input:not(:placeholder-shown):not(:focus):not([aria-invalid="true"])
+  )
+  .ok {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
 }
 
-.input[aria-invalid="true"]:focus {
-  box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--color-error-500) 18%, transparent);
+.control:has(.input[aria-invalid="true"]) .iconoCampo {
+  color: var(--color-error-500);
 }
 
 .error {
@@ -67,7 +158,7 @@
   gap: var(--spacing-1);
   font-size: var(--font-size-xs);
   color: var(--color-error-600);
-  animation: aparecerError 0.2s ease both;
+  animation: aparecerError 0.25s ease both;
 }
 
 .error::before {
@@ -84,13 +175,36 @@
   border-radius: 50%;
 }
 
-/* Cómo preferís que te contactemos: control segmentado */
+/* Cómo preferís que te contactemos: control segmentado con fondo que se desliza */
+.leyenda {
+  padding: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-800);
+}
+
 .botonera {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  padding: 3px;
+  padding: 4px;
   background: var(--color-neutral-100);
+  border-radius: var(--border-radius-md);
+}
+
+.botoneraFondo {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 3);
+  background: var(--color-white);
   border-radius: var(--border-radius-sm);
+  box-shadow:
+    var(--shadow-md),
+    0 0 0 1px var(--color-neutral-200);
+  transform: translateX(calc(var(--elegido) * 100%));
+  transition: transform 0.35s cubic-bezier(0.3, 1.2, 0.5, 1);
 }
 
 .botonOpcion {
@@ -98,16 +212,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: var(--spacing-2);
   min-height: 2.75rem;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
-  border-radius: calc(var(--border-radius-sm) - 1px);
   cursor: pointer;
-  transition:
-    color var(--transition-fast),
-    background var(--transition-fast),
-    box-shadow var(--transition-fast);
+  transition: color var(--transition-fast);
 }
 
 .botonOpcion:hover {
@@ -115,6 +226,7 @@
 }
 
 .botonOpcion:has(:focus-visible) {
+  border-radius: var(--border-radius-sm);
   outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;
 }
@@ -122,10 +234,15 @@
 .botonOpcionActiva {
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
-  background: var(--color-white);
-  box-shadow:
-    var(--shadow-sm),
-    0 0 0 1px var(--color-neutral-200);
+}
+
+.botonOpcionActiva svg {
+  color: var(--color-brand-500);
+}
+
+/* WhatsApp elegido: su verde */
+.botonOpcionActiva:has(input[value="whatsapp"]) svg {
+  color: var(--color-success-600);
 }
 
 .radioOculto {
@@ -149,5 +266,10 @@
 @media (prefers-reduced-motion: reduce) {
   .error {
     animation: none;
+  }
+
+  .label,
+  .botoneraFondo {
+    transition: none;
   }
 }

@@ -2,6 +2,7 @@
 
 import { PASOS } from "./pasos";
 import { etiqueta } from "./opciones";
+import { Ic } from "./iconos";
 import styles from "./Pasos.module.css";
 
 /** Lo que ya eligió, en una línea, para que confirme o cambie antes de enviar. */
@@ -35,10 +36,14 @@ export default function Resumen({ variante, valores, opciones, irA }) {
           <button
             type="button"
             onClick={() => irA(r.paso)}
+            aria-label={`Cambiar ${r.texto}`}
             className={styles.resumenItem}
           >
+            <Ic nombre="check" width="14" height="14" strokeWidth="2.6" />
             {r.texto}
-            <span className={styles.resumenCambiar}>Cambiar</span>
+            <span className={styles.resumenCambiar} aria-hidden="true">
+              <Ic nombre="lapiz" width="13" height="13" />
+            </span>
           </button>
         </li>
       ))}

@@ -5,6 +5,7 @@ import { Botonera, Campo, Texto } from "./campos";
 import { MEDIOS } from "./opciones";
 import styles from "./Pasos.module.css";
 import eleccion from "./Eleccion.module.css";
+import { ContenidoOpcion } from "./Eleccion";
 
 /** Paso 2 de usados: el auto del stock (si eligió uno) y el auto para entregar. */
 export function PasoUsado({ register, errors, control, setValue }) {
@@ -17,6 +18,7 @@ export function PasoUsado({ register, errors, control, setValue }) {
         <Campo
           id="autoStock"
           label="¿Qué auto del stock viste?"
+          icono="buscar"
           error={errors.autoStock?.message}
         >
           <Texto
@@ -33,8 +35,8 @@ export function PasoUsado({ register, errors, control, setValue }) {
         aria-label="¿Tenés un auto para entregar?"
       >
         {[
-          { valor: true, texto: "Sí, tengo uno" },
-          { valor: false, texto: "No" },
+          { valor: true, texto: "Sí, tengo uno", icono: "cambio" },
+          { valor: false, texto: "No", icono: "cruz" },
         ].map((o) => (
           <button
             key={o.texto}
@@ -46,7 +48,7 @@ export function PasoUsado({ register, errors, control, setValue }) {
               setValue("entregaUsado", o.valor, { shouldDirty: true })
             }
           >
-            {o.texto}
+            <ContenidoOpcion label={o.texto} icono={o.icono} />
           </button>
         ))}
       </div>
@@ -54,6 +56,7 @@ export function PasoUsado({ register, errors, control, setValue }) {
         <Campo
           id="usadoEntrega"
           label="Marca, modelo y año de tu auto"
+          icono="auto"
           error={errors.usadoEntrega?.message}
           opcional
         >
@@ -74,7 +77,12 @@ export function PasoContacto({ register, errors, medio }) {
   return (
     <>
       <div className={styles.fila}>
-        <Campo id="nombre" label="Nombre" error={errors.nombre?.message}>
+        <Campo
+          id="nombre"
+          label="Tu nombre"
+          icono="usuario"
+          error={errors.nombre?.message}
+        >
           <Texto
             id="nombre"
             register={register}
@@ -84,7 +92,8 @@ export function PasoContacto({ register, errors, medio }) {
         </Campo>
         <Campo
           id="celular"
-          label="Celular (con característica)"
+          label="Celular con característica"
+          icono="telefono"
           error={errors.celular?.message}
         >
           <Texto
@@ -108,6 +117,7 @@ export function PasoContacto({ register, errors, medio }) {
       <Campo
         id="email"
         label="Email"
+        icono="mail"
         error={errors.email?.message}
         opcional={medio !== "mail"}
       >

@@ -7,6 +7,7 @@ import { ofertaSchema } from "@/schemas/ofertaSchema";
 import { Mosaico, Opciones } from "./Eleccion";
 import { PasoContacto, PasoUsado } from "./PasoDatos";
 import Resumen from "./Resumen";
+import Progreso, { Garantias } from "./Progreso";
 import { PASOS, VALORES_INICIALES, pasoDeCampo } from "./pasos";
 import { CAMPO_TRAMPA } from "./consulta";
 import { useEnvio } from "./useEnvio";
@@ -15,7 +16,7 @@ import styles from "./Pasos.module.css";
 import botones from "./Acciones.module.css";
 
 // Lo justo para ver la opción marcada antes de pasar al paso siguiente.
-const PAUSA_AL_ELEGIR_MS = 220;
+const PAUSA_AL_ELEGIR_MS = 320;
 
 /**
  * Formulario de las landings en 3 pasos (pasos.js). `opciones` son las del
@@ -32,6 +33,8 @@ export default function OfertaForm({
   const pregunta = useRef(null);
   const cambioDePaso = useRef(false);
   const [paso, setPaso] = useState(0);
+  // Hacia dónde se desliza el paso nuevo: adelante entra por la derecha.
+  const [haciaAtras, setHaciaAtras] = useState(false);
   const { enviar, enviando, errorEnvio, trampa } = useEnvio(variante);
 
   const pasos = PASOS[variante];
@@ -42,6 +45,9 @@ export default function OfertaForm({
   const schema = useMemo(() => ofertaSchema(variante), [variante]);
   const form = useForm({
     resolver: zodResolver(schema),
+    // Cada dato se revisa al salir del campo: el ✓ o el error aparecen ahí,
+    // sin esperar al botón.
+    mode: "onTouched",
     defaultValues: {
       nombre: "",
       celular: "",
@@ -91,6 +97,7 @@ export default function OfertaForm({
       }
       if (campoEleccion in valores) {
         cambioDePaso.current = true;
+        setHaciaAtras(false);
         setPaso(1);
       }
     }
@@ -111,6 +118,7 @@ export default function OfertaForm({
     }
     if (!ok) return;
     cambioDePaso.current = true;
+    setHaciaAtras(false);
     setPaso((i) => Math.min(i + 1, pasos.length - 1));
   }
 
@@ -120,6 +128,7 @@ export default function OfertaForm({
 
   function irA(i) {
     cambioDePaso.current = true;
+    setHaciaAtras(i < paso);
     setPaso(i);
   }
 
@@ -151,25 +160,13 @@ export default function OfertaForm({
       onSubmit={alEnviar}
       noValidate
     >
-      <div className={styles.cabecera}>
-        <p className={styles.etiqueta}>
-          <span>{titulo}</span>
-          <span className={styles.numeroPaso}>
-            Paso {paso + 1} de {pasos.length}
-          </span>
-        </p>
-        <ol className={styles.progreso} aria-hidden>
-          {pasos.map((p, i) => (
-            <li
-              key={p.id}
-              className={i <= paso ? styles.progresoHecho : undefined}
-            />
-          ))}
-        </ol>
-      </div>
+      <Progreso titulo={titulo} pasos={pasos} paso={paso} irA={irA} />
 
       {/* key: cada paso entra con una transición corta (Pasos.module.css). */}
-      <div key={actual.id} className={styles.cuerpo}>
+      <div
+        key={actual.id}
+        className={`${styles.cuerpo} ${haciaAtras ? styles.cuerpoAtras : ""}`}
+      >
         <h2 ref={pregunta} tabIndex={-1} className={styles.pregunta}>
           {actual.pregunta}
         </h2>
@@ -257,6 +254,9 @@ export default function OfertaForm({
             className={botones.siguiente}
             disabled={enviando}
           >
+            {enviando && (
+              <span className={botones.ruedita} aria-hidden="true" />
+            )}
             {enviando ? "Enviando..." : boton}
             {!enviando && (
               <span className={botones.flecha} aria-hidden="true">
@@ -273,15 +273,16 @@ export default function OfertaForm({
           </button>
         )}
       </div>
-      {/* Siempre ocupa su lugar (oculta antes del último paso): así los
-          botones no se corren al llegar al final. */}
-      <p
-        className={`${styles.privacidad} ${ultimo ? "" : styles.privacidadOculta}`}
-        aria-hidden={!ultimo}
-      >
-        Tus datos solo los usa Indiana para contactarte, por el medio que
-        elijas.
-      </p>
+      {/* Mismo lugar en todos los pasos: garantías, y en el último la
+          aclaración de privacidad. Así el alto no cambia. */}
+      {ultimo ? (
+        <p className={styles.privacidad}>
+          Tus datos solo los usa Indiana para contactarte, por el medio que
+          elijas.
+        </p>
+      ) : (
+        <Garantias />
+      )}
     </form>
   );
 }

@@ -11,8 +11,10 @@ import { FORMAS_DE_PAGO, CUOTAS } from "./opciones";
 
 const CONTACTO = Object.freeze({
   id: "contacto",
-  pregunta: "Somos Indiana. ¿Y vos?",
-  ayuda: "Te contactamos por el medio que elijas, en horario comercial.",
+  etiqueta: "Tus datos",
+  icono: "usuario",
+  pregunta: "¿A quién le escribimos?",
+  ayuda: "Último paso. Un asesor te contacta por el medio que elijas.",
   tipo: "contacto",
   campos: ["nombre", "celular", "medio", "email"],
 });
@@ -21,13 +23,18 @@ export const PASOS = Object.freeze({
   "0km": [
     {
       id: "modelo",
+      etiqueta: "Modelo",
+      icono: "auto",
       pregunta: "¿Qué Peugeot te interesa?",
+      ayuda: "Elegí uno. Si todavía no sabés, te ayudamos.",
       tipo: "mosaico",
       campo: "modelo",
       campos: ["modelo"],
     },
     {
       id: "pago",
+      etiqueta: "Pago",
+      icono: "pago",
       pregunta: "¿Cómo pensás pagarlo?",
       ayuda: "Así el asesor te llega con números concretos.",
       tipo: "opciones",
@@ -40,13 +47,18 @@ export const PASOS = Object.freeze({
   "plan-ahorro": [
     {
       id: "plan",
+      etiqueta: "Plan",
+      icono: "cuotas",
       pregunta: "¿Qué plan te interesa?",
+      ayuda: "Te mostramos la cuota de hoy de cada uno.",
       tipo: "mosaico",
       campo: "plan",
       campos: ["plan"],
     },
     {
       id: "cuota",
+      etiqueta: "Cuota",
+      icono: "nivel2",
       pregunta: "¿Qué cuota mensual te queda cómoda?",
       ayuda: "Con esto te recomendamos el plan que mejor encaja.",
       tipo: "opciones",
@@ -59,13 +71,18 @@ export const PASOS = Object.freeze({
   usados: [
     {
       id: "tipo",
+      etiqueta: "Auto",
+      icono: "auto",
       pregunta: "¿Qué tipo de auto buscás?",
+      ayuda: "Con esto te mandamos opciones del stock que encajen.",
       tipo: "mosaico",
       campo: "tipo",
       campos: ["tipo"],
     },
     {
       id: "entrega",
+      etiqueta: "Tu usado",
+      icono: "cambio",
       pregunta: "¿Tenés un auto para entregar?",
       ayuda: "Lo tomamos como parte de pago.",
       tipo: "usado",

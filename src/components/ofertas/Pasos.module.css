@@ -1,5 +1,5 @@
-/* Formulario en pasos (OfertaForm, PasoDatos, Resumen). Va sobre la columna
-   blanca de la portada, sin tarjeta propia. */
+/* Formulario en pasos (OfertaForm, PasoDatos, Resumen): una tarjeta blanca
+   sobre la columna gris clara de la portada. */
 
 .formulario {
   display: flex;
@@ -7,63 +7,21 @@
   gap: var(--spacing-5);
   width: 100%;
   max-width: 34rem;
+  padding: clamp(var(--spacing-5), 2vw, 1.75rem);
   color: var(--color-text-primary);
+  background: var(--color-white);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-xl);
   scroll-margin-top: var(--spacing-6);
 }
 
-/* Escritorio: alto fijo, igual al del paso más largo, con los botones
-   siempre abajo. Así no saltan de lugar al cambiar de paso. */
+/* Escritorio: alto fijo, igual al del paso más largo (la lista de planes),
+   con los botones siempre abajo. Así no saltan de lugar al cambiar de paso. */
 @media (min-width: 992px) {
   .formulario {
-    min-height: 41.5rem;
+    min-height: 52rem;
   }
-}
-
-/* Cabecera: qué es y en qué paso estoy */
-.cabecera {
-  display: grid;
-  gap: var(--spacing-3);
-}
-
-.etiqueta {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--spacing-3);
-  margin: 0;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-primary);
-}
-
-.numeroPaso {
-  font-weight: var(--font-weight-normal);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text-tertiary);
-}
-
-.progreso {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.progreso li {
-  height: 3px;
-  background: var(--color-neutral-200);
-  background-image: linear-gradient(
-    var(--color-brand-500),
-    var(--color-brand-500)
-  );
-  background-repeat: no-repeat;
-  background-size: 0% 100%;
-  transition: background-size var(--transition-medium);
-}
-
-.progreso .progresoHecho {
-  background-size: 100% 100%;
 }
 
 /* Cada paso entra con una transición corta */
@@ -71,7 +29,11 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-4);
-  animation: entrarPaso 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: entrarPaso 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.cuerpoAtras {
+  animation-name: entrarPasoAtras;
 }
 
 .pregunta {
@@ -98,7 +60,7 @@
 /* Paso 3 */
 .fila {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: var(--spacing-4);
 }
 
@@ -120,16 +82,16 @@
   font: inherit;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  color: var(--color-text-primary);
-  background: var(--color-neutral-100);
+  color: var(--color-brand-700);
+  background: var(--color-brand-50);
   border: 0;
-  border-radius: var(--border-radius-sm);
+  border-radius: 999px;
   cursor: pointer;
   transition: background var(--transition-fast);
 }
 
 .resumenItem:hover {
-  background: var(--color-neutral-200);
+  background: var(--color-brand-100);
 }
 
 .resumenItem:focus-visible {
@@ -138,10 +100,11 @@
 }
 
 .resumenCambiar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-normal);
-  text-decoration: underline;
-  text-underline-offset: 2px;
   color: var(--color-text-secondary);
 }
 
@@ -161,22 +124,15 @@
   border-left: 3px solid var(--color-error-500);
 }
 
+/* Ocupa el mismo lugar que las garantías (Progreso.module.css) */
 .privacidad {
   margin: 0;
+  padding-top: var(--spacing-4);
   font-size: var(--font-size-xs);
   line-height: 1.5;
+  text-align: center;
   color: var(--color-text-tertiary);
-}
-
-.privacidadOculta {
-  visibility: hidden;
-}
-
-/* En celular no hace falta guardarle el lugar */
-@media (max-width: 991px) {
-  .privacidadOculta {
-    display: none;
-  }
+  border-top: 1px solid var(--color-neutral-100);
 }
 
 .trampa {
@@ -187,10 +143,22 @@
   overflow: hidden;
 }
 
+@keyframes entrarPasoAtras {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes entrarPaso {
   from {
     opacity: 0;
-    transform: translateX(12px);
+    transform: translateX(20px);
   }
 
   to {

@@ -1,4 +1,6 @@
 /* Elegir en el formulario: fichas con foto (paso 1) y opciones de texto (paso 2). */
+/* Pasa las 300 líneas: fichas y opciones comparten estados (hover, elegido,
+   foco) y se leen juntas. Se separa cuando se reorganice el formulario. */
 
 /* Fichas */
 .mosaico {
@@ -15,7 +17,7 @@
   padding: var(--spacing-3);
   background: var(--color-white);
   border: 1px solid var(--color-neutral-200);
-  border-radius: var(--border-radius-sm);
+  border-radius: var(--border-radius-md);
   cursor: pointer;
   transition:
     border-color var(--transition-fast),
@@ -87,8 +89,6 @@
   display: grid;
   place-items: center;
   height: 100%;
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-semibold);
   color: var(--color-brand-500);
 }
 
@@ -124,59 +124,61 @@
   color: var(--color-text-tertiary);
 }
 
-/* Planes: dos columnas, foto al costado */
+/* Modelos: solo foto y nombre, para que los nueve entren sin hacer scroll */
+.mosaico:not(.mosaicoAncho) .fichaUso {
+  display: none;
+}
+
+/* Planes: lista de filas; foto chica, nombre y versión, y la cuota a la derecha */
 .mosaicoAncho {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
 }
 
 .mosaicoAncho .ficha {
   flex-direction: row;
   align-items: center;
   gap: var(--spacing-3);
+  padding: var(--spacing-1) var(--spacing-4) var(--spacing-1) var(--spacing-2);
 }
 
 .mosaicoAncho .fichaFoto {
   flex-shrink: 0;
-  width: 5rem;
+  width: 4rem;
 }
 
-/* Tipos de usado: sin fotos, en lista */
-.mosaicoLista {
-  grid-template-columns: 1fr;
-}
-
-.mosaicoLista .ficha,
-.opcion {
-  flex-direction: row;
+.mosaicoAncho .fichaTexto {
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--spacing-3);
   align-items: center;
-  gap: var(--spacing-3);
-  padding: var(--spacing-4);
 }
 
-/* Círculo de opción, dibujado: el radio real está oculto */
-.mosaicoLista .ficha::before,
-.opcion::before {
-  content: "";
-  flex-shrink: 0;
-  width: 1.125rem;
-  height: 1.125rem;
-  border: 1.5px solid var(--color-neutral-400);
-  border-radius: 50%;
-  transition:
-    border-color var(--transition-fast),
-    border-width var(--transition-fast);
+.mosaicoAncho .fichaUso {
+  grid-column: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-.mosaicoLista .fichaActiva::before,
-.opcionActiva::before {
-  border: 6px solid var(--color-brand-500);
+.mosaicoAncho .fichaPrecio {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+  text-align: right;
 }
 
-.mosaicoLista .fichaActiva::after {
-  content: none;
+.mosaicoAncho .fichaPrecio small {
+  display: block;
 }
 
-/* Opciones de texto (pago, cuota, entrego mi usado) */
+/* La marca de elegido va sobre la foto: a la derecha está la cuota */
+.mosaicoAncho .fichaActiva::after {
+  right: auto;
+  left: var(--spacing-2);
+}
+
+/* Opciones de texto (pago, cuota, tipo de usado, entrego mi usado): fila
+   con ícono, texto y una marca a la derecha que se llena al elegir. */
 .opciones {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -186,21 +188,25 @@
 .opcion {
   position: relative;
   display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
   min-height: 4rem;
+  padding: var(--spacing-3) var(--spacing-4) var(--spacing-3) var(--spacing-3);
+  font-family: inherit;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   line-height: 1.3;
+  text-align: left;
   color: var(--color-text-primary);
   background: var(--color-white);
   border: 1px solid var(--color-neutral-200);
-  border-radius: var(--border-radius-sm);
+  border-radius: var(--border-radius-md);
   cursor: pointer;
-  text-align: left;
-  font-family: inherit;
   transition:
     background var(--transition-fast),
     border-color var(--transition-fast),
-    transform var(--transition-fast);
+    box-shadow var(--transition-smooth),
+    transform var(--transition-smooth);
 }
 
 .opcion:has(:focus-visible),
@@ -209,9 +215,65 @@
   outline-offset: 2px;
 }
 
+.opcionIcono {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--color-brand-500);
+  background: var(--color-brand-50);
+  border-radius: var(--border-radius-md);
+  transition:
+    color var(--transition-smooth),
+    background var(--transition-smooth),
+    transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.opcionTexto {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
+.opcionTexto small {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-tertiary);
+}
+
+.opcionMarca {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  color: transparent;
+  border: 1.5px solid var(--color-neutral-300);
+  border-radius: 50%;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
 .opcionActiva {
+  background: color-mix(in srgb, var(--color-brand-50) 60%, var(--color-white));
   border-color: var(--color-brand-500);
   box-shadow: inset 0 0 0 1px var(--color-brand-500);
+}
+
+.opcionActiva .opcionIcono {
+  color: var(--color-white);
+  background: var(--color-brand-500);
+  transform: scale(1.06);
+}
+
+.opcionActiva .opcionMarca {
+  color: var(--color-white);
+  background: var(--color-brand-500);
+  border-color: var(--color-brand-500);
+  animation: marcar 0.3s cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
 
 /* Escritorio: una debajo de la otra, llenan el alto fijo del formulario */
@@ -238,7 +300,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fichaActiva::after {
+  .fichaActiva::after,
+  .opcionActiva .opcionMarca {
     animation: none;
   }
 
@@ -252,28 +315,8 @@
     padding: var(--spacing-2);
   }
 
-  /* Modelos: tres por fila, solo nombre */
-  .mosaico:not(.mosaicoAncho, .mosaicoLista) .fichaUso {
-    display: none;
-  }
-
-  .mosaico:not(.mosaicoAncho, .mosaicoLista) .fichaNombre {
+  .mosaico:not(.mosaicoAncho) .fichaNombre {
     font-size: var(--font-size-xs);
-  }
-
-  /* Planes: foto arriba, sin la versión */
-  .mosaicoAncho .ficha {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--spacing-1);
-  }
-
-  .mosaicoAncho .fichaFoto {
-    width: 100%;
-  }
-
-  .mosaicoAncho .fichaUso {
-    display: none;
   }
 
   .opciones {
