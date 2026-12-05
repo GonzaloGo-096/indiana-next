@@ -10,7 +10,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ID_FORMULARIO } from "./elegir";
-import Destacado from "./Destacado";
 import styles from "./PieOferta.module.css";
 
 const LOGO = "/assets/logos/logos-indiana/indiana-final.webp";
@@ -41,15 +40,17 @@ function Cierre({ v }) {
         <p className={styles.sobretitulo}>
           Concesionario oficial Peugeot · Tucumán
         </p>
-        {/* El mismo título que la portada: un solo mensaje de punta a punta */}
+        {/* Distinto de la portada (5-dic-2026): quien llega hasta acá ya leyó
+            el título; el cierre responde a la duda que lo hizo bajar. */}
         <h2 className={styles.cierreTitulo}>
-          {v.subtitulo}
-          {v.complemento && (
-            <span className={styles.cierreComplemento}>{v.complemento}</span>
-          )}
+          ¿Te quedó alguna duda?{" "}
+          <span className={styles.cierreComplemento}>
+            Hablala con un asesor de Indiana
+          </span>
         </h2>
         <p className={styles.cierreBajada}>
-          <Destacado texto={v.bajada} destacado={v.destacado} />
+          Te responde por WhatsApp, llamada o mail.{" "}
+          <strong>Sin compromiso.</strong>
         </p>
         <div className={styles.acciones}>
           <a href={`#${ID_FORMULARIO}`} className={styles.botonPrincipal}>
