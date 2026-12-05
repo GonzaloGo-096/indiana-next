@@ -42,7 +42,12 @@ function Cierre({ v }) {
           Concesionario oficial Peugeot · Tucumán
         </p>
         {/* El mismo título que la portada: un solo mensaje de punta a punta */}
-        <h2 className={styles.cierreTitulo}>{v.subtitulo}</h2>
+        <h2 className={styles.cierreTitulo}>
+          {v.subtitulo}
+          {v.complemento && (
+            <span className={styles.cierreComplemento}>{v.complemento}</span>
+          )}
+        </h2>
         <p className={styles.cierreBajada}>
           <Destacado texto={v.bajada} destacado={v.destacado} />
         </p>

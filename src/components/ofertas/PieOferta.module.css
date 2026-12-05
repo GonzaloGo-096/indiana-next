@@ -55,6 +55,17 @@
   color: color-mix(in srgb, var(--color-white) 70%, transparent);
 }
 
+/* La promesa, más chica debajo del título (como en la portada) */
+.cierreComplemento {
+  display: block;
+  margin-top: var(--spacing-2);
+  font-size: 0.5em;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: color-mix(in srgb, var(--color-white) 75%, transparent);
+}
+
 .cierreTitulo {
   max-width: 14ch;
   margin: 0;

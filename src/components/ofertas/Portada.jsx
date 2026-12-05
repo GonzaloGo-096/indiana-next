@@ -17,18 +17,33 @@ import fx from "./PortadaEfectos.module.css";
  * Es un componente de servidor: llega armado, sin JavaScript.
  */
 
-/** El título partido en palabras, cada una con su turno para entrar. */
-function Titulo({ texto }) {
+/** Palabras que entran de a una; `desde` sigue la cuenta del turno. */
+function Palabras({ texto, desde = 0 }) {
+  return texto.split(" ").map((palabra, i) => (
+    // El espacio va afuera: dentro de un inline-block se pierde.
+    <Fragment key={i}>
+      <span className={fx.palabra}>
+        <span style={{ "--i": desde + i }}>{palabra}</span>
+      </span>{" "}
+    </Fragment>
+  ));
+}
+
+/**
+ * El título en dos tamaños: lo que se le pide, grande ("Contanos qué modelo
+ * buscás"), y la promesa, más chica abajo ("y te asesoramos
+ * personalmente"). Todo grande se leía como un bloque.
+ */
+function Titulo({ texto, complemento }) {
+  const cantidad = texto.split(" ").length;
   return (
     <h1 className={s.titulo}>
-      {texto.split(" ").map((palabra, i) => (
-        // El espacio va afuera: dentro de un inline-block se pierde.
-        <Fragment key={i}>
-          <span className={fx.palabra}>
-            <span style={{ "--i": i }}>{palabra}</span>
-          </span>{" "}
-        </Fragment>
-      ))}
+      <Palabras texto={texto} />
+      {complemento && (
+        <span className={s.complemento}>
+          <Palabras texto={complemento} desde={cantidad} />
+        </span>
+      )}
     </h1>
   );
 }
@@ -56,7 +71,7 @@ export default function Portada({ v, opciones, fotosStock = [] }) {
 
       <div className={`container ${s.cuerpo} ${fx.cuerpo}`}>
         <div className={s.texto}>
-          <Titulo texto={v.subtitulo} />
+          <Titulo texto={v.subtitulo} complemento={v.complemento} />
           <p className={`${s.bajada} ${fx.entrar}`}>
             <Destacado texto={v.bajada} destacado={v.destacado} />
           </p>

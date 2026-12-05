@@ -54,6 +54,16 @@
   text-wrap: balance;
 }
 
+.complemento {
+  display: block;
+  margin-top: var(--spacing-2);
+  font-size: 0.5em;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text-secondary);
+}
+
 .bajada {
   max-width: 30ch;
   margin: var(--spacing-5) 0 0;

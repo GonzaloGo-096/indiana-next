@@ -51,7 +51,9 @@ export const VARIANTES = Object.freeze({
     origenTecnom: "Web Indiana | Form. Leads-0KM",
     whatsappMensaje: "Hola, dejé mis datos en la web por un 0km",
     titulo: "Pedí tu cotización",
-    subtitulo: "Contanos qué modelo buscás y te asesoramos personalmente",
+    // Título en dos tamaños: lo que se pide, grande; la promesa, más chica
+    subtitulo: "Contanos qué modelo buscás",
+    complemento: "y te asesoramos personalmente",
     // La bajada y la flecha cuentan qué pasa después: unas preguntas y un
     // asesor que acompaña. Sin "dejanos tus datos": el formulario se
     // presenta como el comienzo de una charla, no como un trámite.
@@ -89,7 +91,8 @@ export const VARIANTES = Object.freeze({
     whatsappMensaje: "Hola, dejé mis datos en la web por un plan de ahorro",
     titulo: "Consultá tu plan",
     // Mismo esquema que 0km y usados (5-dic-2026)
-    subtitulo: "Contanos qué plan buscás y te asesoramos personalmente",
+    subtitulo: "Contanos qué plan buscás",
+    complemento: "y te asesoramos personalmente",
     bajada:
       "Elegís el plan y la cuota que te queda cómoda, y un asesor de Indiana te contacta por WhatsApp, llamada o mail.",
     destacado: "un asesor de Indiana te contacta",
@@ -126,7 +129,8 @@ export const VARIANTES = Object.freeze({
     titulo: "Contanos qué buscás",
     // Mismo esquema que 0km (5-dic-2026). Sin "presupuesto": el formulario
     // no lo pregunta; lo charla el asesor.
-    subtitulo: "Contanos qué auto buscás y te asesoramos personalmente",
+    subtitulo: "Contanos qué auto buscás",
+    complemento: "y te asesoramos personalmente",
     bajada:
       "Elegís el tipo de auto y la forma de compra, y un asesor de Indiana te contacta por WhatsApp, llamada o mail.",
     destacado: "un asesor de Indiana te contacta",
