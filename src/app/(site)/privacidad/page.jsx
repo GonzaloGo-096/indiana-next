@@ -6,6 +6,9 @@
  * que lo revise un abogado de Indiana (docs/PLAN.md, D1) y completar los
  * datos marcados. Hasta entonces va sin indexar.
  *
+ * Postulaciones afuera a propósito: hoy el formulario de empleo no guarda ni
+ * envía el CV (api/careers, TODO). Se suman cuando eso funcione.
+ *
  * La leyenda del final es la que exige la Disposición 10/2008 de la Ley 25.326.
  */
 
@@ -53,10 +56,6 @@ export default function PrivacidadPage() {
             entregás.
           </li>
           <li>
-            <strong>Postulaciones.</strong> Los datos y el CV que mandás en
-            &quot;Trabajá con nosotros&quot;.
-          </li>
-          <li>
             <strong>De qué anuncio llegaste.</strong> Los parámetros de la
             dirección de la campaña (por ejemplo utm_source o gclid), para saber
             qué publicidad funciona.
@@ -75,8 +74,7 @@ export default function PrivacidadPage() {
         <h2>Para qué los usamos</h2>
         <p>
           Para responder tu consulta por el medio que elegiste, preparar una
-          propuesta y, en las postulaciones, evaluar tu perfil. No los vendemos
-          ni los usamos para otra cosa.
+          propuesta. No los vendemos ni los usamos para otra cosa.
         </p>
       </section>
 
@@ -99,18 +97,20 @@ export default function PrivacidadPage() {
       <section>
         <h2>Cookies y medición</h2>
         <p>
-          Al entrar te preguntamos si aceptás la medición. Si la rechazás, no se
-          guardan cookies de análisis ni de publicidad y el sitio funciona
-          igual. Podés cambiar tu elección borrando los datos del sitio en tu
+          Al entrar te preguntamos si aceptás la medición. Si la rechazás,
+          nuestra medición no guarda cookies de análisis ni de publicidad y el
+          sitio funciona igual.{" "}
+          {A_COMPLETAR(
+            "confirmar con la agencia que sus etiquetas también respetan el rechazo"
+          )}{" "}
+          Podés cambiar tu elección borrando los datos del sitio en tu
           navegador.
         </p>
       </section>
 
       <section>
         <h2>Cuánto tiempo los guardamos</h2>
-        <p>
-          {A_COMPLETAR("plazo de conservación de consultas y postulaciones")}
-        </p>
+        <p>{A_COMPLETAR("plazo de conservación de las consultas")}</p>
       </section>
 
       <section>
