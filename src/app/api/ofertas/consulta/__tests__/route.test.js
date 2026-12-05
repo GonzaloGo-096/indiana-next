@@ -4,7 +4,8 @@
  * - el campo trampa lleno responde 200 sin mandar nada;
  * - sin conexión responde 503 (nunca "ok" a una consulta que no llega);
  * - la simulación de vista previa nunca corre en producción;
- * - más de 5 envíos por minuto desde una IP: 429.
+ * - más de 5 envíos por minuto desde una IP: 429;
+ * - con Tecnom configurado: 200 si la acepta, 503 si la rechaza.
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
@@ -30,9 +31,12 @@ function pedir(cuerpo, { mismaIp = false } = {}) {
   return POST(
     new Request("http://localhost/api/ofertas/consulta", {
       method: "POST",
-      headers: { "content-type": "application/json", "x-forwarded-for": `10.0.0.${ip}` },
+      headers: {
+        "content-type": "application/json",
+        "x-forwarded-for": `10.0.0.${ip}`,
+      },
       body: typeof cuerpo === "string" ? cuerpo : JSON.stringify(cuerpo),
-    }),
+    })
   );
 }
 
@@ -44,6 +48,9 @@ beforeEach(() => {
   vi.spyOn(console, "log").mockImplementation(() => {});
   delete process.env.OFERTAS_SIMULAR_ENVIO;
   delete process.env.VERCEL_ENV;
+  delete process.env.TECNOM_URL;
+  delete process.env.TECNOM_USUARIO;
+  delete process.env.TECNOM_CLAVE;
 });
 
 afterEach(() => {
@@ -93,5 +100,38 @@ describe("POST /api/ofertas/consulta", () => {
       expect((await pedir(VALIDA, { mismaIp: i > 0 })).status).toBe(503);
     }
     expect((await pedir(VALIDA, { mismaIp: true })).status).toBe(429);
+  });
+
+  describe("con Tecnom configurado", () => {
+    beforeEach(() => {
+      process.env.TECNOM_URL =
+        "https://test-x.tecnomcrm.com/api/v1/webconnector/consultas/adf";
+      process.env.TECNOM_USUARIO = "web";
+      process.env.TECNOM_CLAVE = "secreta";
+    });
+
+    it("responde ok cuando Tecnom crea la consulta", async () => {
+      const fetcher = vi
+        .spyOn(globalThis, "fetch")
+        .mockResolvedValue({
+          status: 201,
+          json: () => Promise.resolve({ id: 1 }),
+        });
+      const res = await pedir(VALIDA);
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({ ok: true });
+      const cuerpo = JSON.parse(fetcher.mock.calls[0][1].body);
+      expect(cuerpo.prospect.provider.name.value).toContain("Form. Leads-0KM");
+    });
+
+    it("si Tecnom la rechaza, responde 503 y no ok", async () => {
+      vi.spyOn(globalThis, "fetch").mockResolvedValue({
+        status: 400,
+        json: () => Promise.resolve({ ModelState: { "dto.prospect": ["x"] } }),
+      });
+      const res = await pedir(VALIDA);
+      expect(res.status).toBe(503);
+      expect((await res.json()).ok).toBe(false);
+    });
   });
 });

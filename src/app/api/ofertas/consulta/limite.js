@@ -14,7 +14,9 @@ const intentos = new Map();
 
 /** true si esta IP ya mandó el máximo en el último minuto (y cuenta el intento). */
 export function superaLimite(ip, ahora = Date.now()) {
-  const recientes = (intentos.get(ip) || []).filter((t) => ahora - t < VENTANA_MS);
+  const recientes = (intentos.get(ip) || []).filter(
+    (t) => ahora - t < VENTANA_MS
+  );
   recientes.push(ahora);
   intentos.set(ip, recientes);
 
