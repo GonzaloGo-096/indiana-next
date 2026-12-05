@@ -151,7 +151,7 @@
   color: var(--color-text-tertiary);
 }
 
-/* En pestaña nueva: no se pierde lo que ya completó */
+/* El enlace hereda el gris de la nota: no compite con el botón de enviar */
 .privacidad a {
   color: inherit;
   text-decoration: underline;

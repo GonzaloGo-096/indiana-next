@@ -2,6 +2,7 @@
 
 import { Ic } from "./iconos";
 import s from "./Progreso.module.css";
+import pasos from "./Pasos.module.css";
 
 /**
  * El encabezado del formulario: los tres pasos numerados, unidos por una
@@ -77,5 +78,25 @@ export function Garantias() {
         </li>
       ))}
     </ul>
+  );
+}
+
+/**
+ * Nota del último paso. El enlace abre otra pestaña para no perder lo que ya
+ * se completó, y lo avisa a quien usa lector de pantalla.
+ */
+export function NotaPrivacidad() {
+  return (
+    <p className={pasos.privacidad}>
+      Tus datos solo los usa Indiana para contactarte, por el medio que elijas.{" "}
+      <a
+        href="/privacidad"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Privacidad (se abre en otra pestaña)"
+      >
+        Privacidad
+      </a>
+    </p>
   );
 }

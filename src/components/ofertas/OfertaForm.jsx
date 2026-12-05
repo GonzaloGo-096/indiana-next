@@ -8,7 +8,7 @@ import ContenidoPaso from "./ContenidoPaso";
 import Vitrina, { precargarVitrina } from "./Vitrina";
 import { conTransicion, movimientoReducido } from "./transicion";
 import { respuestasPorPaso } from "./respuestas";
-import Progreso, { Garantias } from "./Progreso";
+import Progreso, { Garantias, NotaPrivacidad } from "./Progreso";
 import { PASOS, VALORES_INICIALES, pasoDeCampo } from "./pasos";
 import { CAMPO_TRAMPA } from "./consulta";
 import { useEnvio } from "./useEnvio";
@@ -282,10 +282,7 @@ export default function OfertaForm({
           elegir), y en el último la aclaración de privacidad. Así el alto
           no cambia. */}
       {ultimo ? (
-        <p className={styles.privacidad}>
-          Tus datos solo los usa Indiana para contactarte, por el medio que
-          elijas. <a href="/privacidad" target="_blank">Privacidad</a>
-        </p>
+        <NotaPrivacidad />
       ) : actual.campo && errors[actual.campo] ? (
         // Ocupa el lugar de las garantías: el aviso no agrega alto
         <p className={styles.error} role="alert">
