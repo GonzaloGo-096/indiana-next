@@ -64,6 +64,17 @@ const T = (key, value) => ({ type: "TEMPLATE", key, value });
 const fila = (parametro, valor) => ({ type: "MAP", map: [T("parameter", parametro), T("parameterValue", valor)] });
 const consent = { consentStatus: "NOT_SET" };
 
+/**
+ * Versión 11 (publicada el 2026-11-04): la etiqueta de Ads de la agencia
+ * (GTM-M2J2LBRD) genera eventos automáticos de gtag con estos mismos nombres,
+ * y nuestros activadores los contaban como propios (navegación interna 2 veces,
+ * formularios ajenos como postulación). Los de gtag traen eventModel y los
+ * nuestros no: el activador exige que esté vacío.
+ */
+const EVENTOS_COMO_LOS_DE_GTAG = new Set(["page_view", "form_submit", "view_search_results"]);
+const sinEventoDeGtag = { type: "EQUALS", parameter: [T("arg0", "{{DLV - eventModel}}"), T("arg1", "undefined")] };
+const filtroGtag = (ev) => (EVENTOS_COMO_LOS_DE_GTAG.has(ev) ? [sinEventoDeGtag] : []);
+
 export function buildContainer({ exportTime = "2026-10-07 00:00:00" } = {}) {
   const eventos = Object.keys(CONTRATO);
   const leidos = [...new Set([...Object.values(CONTRATO).flat(), ...PUENTE.parametros])];
@@ -84,6 +95,13 @@ export function buildContainer({ exportTime = "2026-10-07 00:00:00" } = {}) {
         T("name", name),
       ],
     })),
+    {
+      ...base,
+      variableId: "191",
+      name: "DLV - eventModel",
+      type: "v",
+      parameter: [{ type: "INTEGER", key: "dataLayerVersion", value: "2" }, T("name", "eventModel")],
+    },
     {
       ...base,
       variableId: "190",
@@ -110,6 +128,7 @@ export function buildContainer({ exportTime = "2026-10-07 00:00:00" } = {}) {
       name: `CE - ${ev}`,
       type: "CUSTOM_EVENT",
       customEventFilter: [{ type: "EQUALS", parameter: [T("arg0", "{{_event}}"), T("arg1", ev)] }],
+      ...(filtroGtag(ev).length && { filter: filtroGtag(ev) }),
     })),
     // Disparadores del puente filtrados por form_id ("form_submit:careers").
     ...PUENTE.disparadores
@@ -122,7 +141,7 @@ export function buildContainer({ exportTime = "2026-10-07 00:00:00" } = {}) {
           name: `CE - ${ev} (${formId === "careers" ? "empleo" : formId})`,
           type: "CUSTOM_EVENT",
           customEventFilter: [{ type: "EQUALS", parameter: [T("arg0", "{{_event}}"), T("arg1", ev)] }],
-          filter: [{ type: "EQUALS", parameter: [T("arg0", "{{DLV - form_id}}"), T("arg1", formId)] }],
+          filter: [{ type: "EQUALS", parameter: [T("arg0", "{{DLV - form_id}}"), T("arg1", formId)] }, ...filtroGtag(ev)],
         };
       }),
   ];

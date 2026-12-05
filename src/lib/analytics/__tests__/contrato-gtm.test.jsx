@@ -222,6 +222,24 @@ describe("GTM: debug_mode y puente", () => {
     }
   });
 
+  it("el filtro de la v11 sigue: page_view, form_submit y view_search_results no cuentan los eventos de gtag de Ads", () => {
+    const conFiltro = trigger
+      .filter((t) => t.filter?.some((f) => f.parameter[0].value === "{{DLV - eventModel}}" && f.parameter[1].value === "undefined"))
+      .map((t) => t.name)
+      .sort();
+    expect(conFiltro).toEqual([
+      "CE - form_submit",
+      "CE - form_submit (empleo)",
+      "CE - form_submit (oferta-0km)",
+      "CE - form_submit (oferta-plan-ahorro)",
+      "CE - form_submit (oferta-usados)",
+      "CE - page_view",
+      "CE - view_search_results",
+    ]);
+    const v = variable.find((x) => x.name === "DLV - eventModel");
+    expect(v.parameter.find((p) => p.key === "name").value).toBe("eventModel");
+  });
+
   it("los ids ya publicados no cambian (la marca de prueba sigue en 112)", () => {
     expect(variable.find((v) => v.name === `DLV - ${MARCA_PRUEBA}`).variableId).toBe("112");
   });

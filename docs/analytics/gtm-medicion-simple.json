@@ -1171,6 +1171,23 @@
               }
             ]
           }
+        ],
+        "filter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{DLV - eventModel}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "undefined"
+              }
+            ]
+          }
         ]
       },
       {
@@ -1267,6 +1284,23 @@
               }
             ]
           }
+        ],
+        "filter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{DLV - eventModel}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "undefined"
+              }
+            ]
+          }
         ]
       },
       {
@@ -1288,6 +1322,23 @@
                 "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "form_submit"
+              }
+            ]
+          }
+        ],
+        "filter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{DLV - eventModel}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "undefined"
               }
             ]
           }
@@ -1379,6 +1430,21 @@
                 "value": "careers"
               }
             ]
+          },
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{DLV - eventModel}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "undefined"
+              }
+            ]
           }
         ]
       },
@@ -1418,6 +1484,21 @@
                 "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "oferta-0km"
+              }
+            ]
+          },
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{DLV - eventModel}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "undefined"
               }
             ]
           }
@@ -1461,6 +1542,21 @@
                 "value": "oferta-plan-ahorro"
               }
             ]
+          },
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{DLV - eventModel}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "undefined"
+              }
+            ]
           }
         ]
       },
@@ -1500,6 +1596,21 @@
                 "type": "TEMPLATE",
                 "key": "arg1",
                 "value": "oferta-usados"
+              }
+            ]
+          },
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{DLV - eventModel}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "undefined"
               }
             ]
           }
@@ -1888,6 +1999,25 @@
             "type": "TEMPLATE",
             "key": "name",
             "value": "error_type"
+          }
+        ]
+      },
+      {
+        "accountId": "6351586507",
+        "containerId": "250370263",
+        "variableId": "191",
+        "name": "DLV - eventModel",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "eventModel"
           }
         ]
       },
