@@ -57,6 +57,7 @@ export const VARIANTES = Object.freeze({
     // presenta como el comienzo de una charla, no como un trámite.
     bajada:
       "Elegís el modelo, nos contás qué forma de compra te conviene y un asesor de Indiana te acompaña personalmente en toda la decisión.",
+    destacado: "un asesor de Indiana te acompaña personalmente",
     invitacion: "Empezar",
     invitacionDetalle: "Menos de un minuto · sin compromiso",
     boton: "Quiero que me asesoren",

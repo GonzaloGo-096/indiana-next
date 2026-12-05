@@ -73,6 +73,11 @@
   color: color-mix(in srgb, var(--color-white) 82%, transparent);
 }
 
+.cierreBajada strong {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-white);
+}
+
 .acciones {
   display: flex;
   flex-wrap: wrap;

@@ -34,9 +34,9 @@ export default function Marca({ claro = false }) {
           loading="eager"
         />
         <span className={s.oficialTexto}>
-          Concesionario
+          Concesionario oficial
           <br />
-          oficial
+          en Tucumán
         </span>
       </span>
     </div>

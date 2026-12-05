@@ -10,6 +10,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ID_FORMULARIO } from "./elegir";
+import Destacado from "./Destacado";
 import styles from "./PieOferta.module.css";
 
 const LOGO = "/assets/logos/logos-indiana/indiana-final.webp";
@@ -42,7 +43,9 @@ function Cierre({ v }) {
         </p>
         {/* El mismo título que la portada: un solo mensaje de punta a punta */}
         <h2 className={styles.cierreTitulo}>{v.subtitulo}</h2>
-        <p className={styles.cierreBajada}>{v.bajada}</p>
+        <p className={styles.cierreBajada}>
+          <Destacado texto={v.bajada} destacado={v.destacado} />
+        </p>
         <div className={styles.acciones}>
           <a href={`#${ID_FORMULARIO}`} className={styles.botonPrincipal}>
             {v.boton} <span aria-hidden="true">→</span>

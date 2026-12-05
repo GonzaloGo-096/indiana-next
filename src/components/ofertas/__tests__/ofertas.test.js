@@ -8,6 +8,7 @@ import { campanaDe } from "../campana";
 import { mensajePorMedio } from "../GraciasMensaje";
 import { VARIANTES, getVariante } from "../variantes";
 import { MODELOS_0KM, PLANES } from "../opciones";
+import { partirDestacado } from "../Destacado";
 
 describe("campanaDe", () => {
   it("guarda solo utm y códigos de clic de Google", () => {
@@ -94,5 +95,23 @@ describe("pasos del formulario", () => {
     expect(pasoDeCampo("0km", "modelo")).toBe(0);
     expect(pasoDeCampo("plan-ahorro", "cuota")).toBe(1);
     expect(pasoDeCampo("usados", "celular")).toBe(2);
+  });
+});
+
+describe("partirDestacado", () => {
+  it("separa el texto alrededor de la parte resaltada", () => {
+    expect(
+      partirDestacado("Elegís y un asesor te acompaña.", "un asesor")
+    ).toEqual(["Elegís y ", "un asesor", " te acompaña."]);
+  });
+
+  it("devuelve null si no hay destacado o no está en el texto", () => {
+    expect(partirDestacado("Hola", undefined)).toBeNull();
+    expect(partirDestacado("Hola", "chau")).toBeNull();
+  });
+
+  it("el destacado de 0km está en su bajada", () => {
+    const v = getVariante("0km");
+    expect(partirDestacado(v.bajada, v.destacado)).not.toBeNull();
   });
 });

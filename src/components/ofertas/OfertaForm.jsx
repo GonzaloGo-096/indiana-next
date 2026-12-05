@@ -49,9 +49,9 @@ export default function OfertaForm({
   const schema = useMemo(() => ofertaSchema(variante), [variante]);
   const form = useForm({
     resolver: zodResolver(schema),
-    // Cada dato se revisa al salir del campo: el ✓ o el error aparecen ahí,
-    // sin esperar al botón.
-    mode: "onTouched",
+    // Errores al apretar el botón, no al pasar por un campo vacío: el paso de
+    // contacto arrancaba en rojo. Lo escrito se revisa al salir (registrar).
+    mode: "onSubmit",
     defaultValues: {
       nombre: "",
       celular: "",
@@ -67,9 +67,25 @@ export default function OfertaForm({
     getValues,
     setError,
     trigger,
+    clearErrors,
+    getFieldState,
     control,
     formState,
   } = form;
+
+  // Con algo escrito se revisa al salir; vacío, no. Si ya está en rojo, se
+  // revisa mientras se corrige, así el error se va apenas queda bien.
+  function registrar(nombre, opciones) {
+    return register(nombre, {
+      ...opciones,
+      onBlur: (e) => {
+        if (e.target.value) trigger(nombre);
+      },
+      onChange: () => {
+        if (getFieldState(nombre).error) trigger(nombre);
+      },
+    });
+  }
   const { errors } = formState;
   // useWatch y no watch: watch impide que el React Compiler optimice el componente.
   const medio = useWatch({ control, name: "medio" });
@@ -139,6 +155,9 @@ export default function OfertaForm({
   function cambiarA(i) {
     if (i === paso || saliendo) return;
     cambioDePaso.current = true;
+    // Al llegar al último paso, sus campos arrancan limpios aunque antes se
+    // haya intentado enviar y se haya vuelto atrás.
+    if (i === pasos.length - 1 && i > paso) clearErrors(pasos[i].campos);
     if (movimientoReducido()) {
       setHaciaAtras(i < paso);
       setPaso(i);
@@ -176,7 +195,7 @@ export default function OfertaForm({
   }
 
   const propsEleccion = {
-    register,
+    register: registrar,
     valorActual: valorPaso,
     avanzar: avanzarAlElegir,
   };
@@ -220,7 +239,7 @@ export default function OfertaForm({
           <ContenidoPaso
             actual={actual}
             opciones={opciones}
-            register={register}
+            register={registrar}
             errors={errors}
             control={control}
             setValue={setValue}

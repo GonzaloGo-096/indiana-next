@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import CotizarButton from "./CotizarButton";
 import Marca from "./Marca";
+import Destacado from "./Destacado";
 import { Ic } from "./iconos";
 import s from "./Portada.module.css";
 import fx from "./PortadaEfectos.module.css";
@@ -56,7 +57,9 @@ export default function Portada({ v, opciones, fotosStock = [] }) {
       <div className={`container ${s.cuerpo} ${fx.cuerpo}`}>
         <div className={s.texto}>
           <Titulo texto={v.subtitulo} />
-          <p className={`${s.bajada} ${fx.entrar}`}>{v.bajada}</p>
+          <p className={`${s.bajada} ${fx.entrar}`}>
+            <Destacado texto={v.bajada} destacado={v.destacado} />
+          </p>
           {/* Una sola acción: bajar al formulario. La persona viene de un
               anuncio y ya sabe qué quiere; no hace falta elegir entre botones.
               Es un botón (teclado, lector de pantalla) que no se ve como tal. */}
