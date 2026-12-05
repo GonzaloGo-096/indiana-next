@@ -25,7 +25,7 @@ export default function ComoFunciona({ titulo, bajada, pasos }) {
             {pasos.map((p, i) => (
               <li key={p.titulo} className={styles.paso}>
                 <figure className={styles.foto}>
-                  <Ilustracion escena={p.escena} />
+                  <Ilustracion escena={p.escena} chat={p.chat} />
                   <span className={styles.numero} aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>

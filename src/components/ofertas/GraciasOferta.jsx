@@ -4,7 +4,7 @@
  * directo o se recarga, muestra el mensaje general.
  */
 
-import { PASOS_GRACIAS } from "./variantes";
+import { pasosGracias } from "./variantes";
 import { Encabezado } from "./OfertaLanding";
 import ComoFunciona from "./ComoFunciona";
 import PieOferta from "./PieOferta";
@@ -21,7 +21,7 @@ export default function GraciasOferta({ variante }) {
             <GraciasMensaje whatsappMensaje={variante.whatsappMensaje} />
           </div>
         </section>
-        <ComoFunciona titulo="Qué sigue" pasos={PASOS_GRACIAS} />
+        <ComoFunciona titulo="Qué sigue" pasos={pasosGracias(variante)} />
       </main>
       <PieOferta v={variante} cierre={false} />
     </>

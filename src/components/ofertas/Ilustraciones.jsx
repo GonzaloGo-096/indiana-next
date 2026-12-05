@@ -52,7 +52,7 @@ function Asesor() {
   );
 }
 
-function Contacto() {
+function Contacto({ chat }) {
   return (
     <div className={`${s.tarjeta} ${c.chat}`}>
       <div className={c.chatCabecera}>
@@ -72,7 +72,7 @@ function Contacto() {
           ¡Hola Ana! Soy tu asesor de Indiana 👋
         </span>
         <span className={`${c.globo} ${c.globo2}`}>
-          Te paso precio y financiación del 408.
+          {chat}
         </span>
         <span className={`${c.globo} ${c.globoMio}`}>¡Genial, gracias! ✓✓</span>
       </div>
@@ -112,12 +112,12 @@ const ESCENAS = {
   agenda: Agenda,
 };
 
-export default function Ilustracion({ escena }) {
+export default function Ilustracion({ escena, chat }) {
   const Escena = ESCENAS[escena];
   if (!Escena) return null;
   return (
     <div className={s.escena} aria-hidden="true">
-      <Escena />
+      <Escena chat={chat} />
     </div>
   );
 }

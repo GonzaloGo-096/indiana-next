@@ -284,7 +284,7 @@ export default function OfertaForm({
       {ultimo ? (
         <p className={styles.privacidad}>
           Tus datos solo los usa Indiana para contactarte, por el medio que
-          elijas.
+          elijas. <a href="/privacidad" target="_blank">Privacidad</a>
         </p>
       ) : actual.campo && errors[actual.campo] ? (
         // Ocupa el lugar de las garantías: el aviso no agrega alto

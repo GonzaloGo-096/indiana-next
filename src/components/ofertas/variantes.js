@@ -50,6 +50,11 @@ export const VARIANTES = Object.freeze({
     nombre: "0 km",
     origenTecnom: "Web Indiana | Form. Leads-0KM",
     whatsappMensaje: "Hola, dejé mis datos en la web por un 0km",
+    // Página de gracias: el globo del chat de ejemplo y el paso "Coordinamos"
+    gracias: {
+      chat: "Te paso precio y financiación del modelo que elegiste.",
+      coordinamos: "Propuesta, visita o test drive, a tu ritmo.",
+    },
     titulo: "Pedí tu cotización",
     // Título en dos tamaños: lo que se pide, grande; la promesa, más chica
     subtitulo: "Contanos qué modelo buscás",
@@ -89,6 +94,10 @@ export const VARIANTES = Object.freeze({
     nombre: "Plan de ahorro",
     origenTecnom: "Web Indiana | Form. Leads-Planes",
     whatsappMensaje: "Hola, dejé mis datos en la web por un plan de ahorro",
+    gracias: {
+      chat: "Te paso las cuotas del plan que elegiste.",
+      coordinamos: "Propuesta o visita al concesionario, a tu ritmo.",
+    },
     titulo: "Consultá tu plan",
     // Mismo esquema que 0km y usados (5-dic-2026)
     subtitulo: "Contanos qué plan buscás",
@@ -126,6 +135,10 @@ export const VARIANTES = Object.freeze({
     nombre: "Usados",
     origenTecnom: "Web Indiana | Form. Leads-Usados",
     whatsappMensaje: "Hola, dejé mis datos en la web por un usado",
+    gracias: {
+      chat: "Te paso los autos que tenemos de lo que buscás.",
+      coordinamos: "Propuesta, visita para ver el auto o tasación del tuyo.",
+    },
     titulo: "Contanos qué buscás",
     // Mismo esquema que 0km (5-dic-2026). Sin "presupuesto": el formulario
     // no lo pregunta; lo charla el asesor.
@@ -169,8 +182,18 @@ export const CONFIANZA = Object.freeze([
   "Postventa oficial",
 ]);
 
-// `escena`: la ilustración animada de cada paso (Ilustraciones.jsx).
-export const PASOS_GRACIAS = Object.freeze([
+// `escena`: la ilustración animada de cada paso (Ilustraciones.jsx). El chat
+// de ejemplo y el último paso cambian por landing: en usados y planes no hay
+// "408" ni test drive que ofrecer.
+export function pasosGracias(v) {
+  return [
+    { ...PASOS_GRACIAS[0] },
+    { ...PASOS_GRACIAS[1], chat: v.gracias.chat },
+    { ...PASOS_GRACIAS[2], texto: v.gracias.coordinamos },
+  ];
+}
+
+const PASOS_GRACIAS = Object.freeze([
   {
     titulo: "Revisamos",
     texto: "Un asesor lee tu consulta y prepara la info.",

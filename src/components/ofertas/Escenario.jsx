@@ -20,7 +20,7 @@ import t from "./Telon.module.css";
  */
 const ISOTIPO = "/assets/logos/logos-indiana/indiana-isotipo.webp";
 
-export default function Escenario({ v, opciones, fotosStock = [], children }) {
+export default function Escenario({ v, opciones, children }) {
   const [eleccion, setEleccion] = useState("");
   const alElegir = useCallback((valor) => setEleccion(valor || ""), []);
   const seccion = useRef(null);
@@ -69,7 +69,7 @@ export default function Escenario({ v, opciones, fotosStock = [], children }) {
     conFoto.find((o) => o.value === eleccion) ||
     conFoto.find((o) => o.foto.inicial) ||
     conFoto[0];
-  const foto = enEscena?.foto || fotosStock[0] || null;
+  const foto = enEscena?.foto || null;
 
   return (
     <div

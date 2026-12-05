@@ -11,7 +11,6 @@ import { CONFIANZA } from "./variantes";
 import Portada from "./Portada";
 import Escenario from "./Escenario";
 import { opcionesEscena } from "./escena";
-import { stockParaLanding } from "./stock";
 import PieOferta from "./PieOferta";
 import styles from "./OfertaLanding.module.css";
 import preguntasStyles from "./Preguntas.module.css";
@@ -73,30 +72,17 @@ function Preguntas({ preguntas }) {
   );
 }
 
-// Con menos de tres fotos el armado de la portada no se completa, y el stock
-// de prueba puede traer un solo auto: en ese caso va sin fotos.
-const FOTOS_STOCK_MINIMAS = 3;
-
-async function fotosDelStock(variante) {
-  if (variante !== "usados") return [];
-  const autos = await stockParaLanding();
-  if (autos.length < FOTOS_STOCK_MINIMAS) return [];
-  return autos.map((a) => ({
-    url: a.fotoPrincipal,
-    alt: a.title || "Auto usado del stock",
-  }));
-}
-
-export default async function OfertaLanding({ variante }) {
+export default function OfertaLanding({ variante }) {
   const v = variante;
-  const fotosStock = await fotosDelStock(v.slug);
   const opciones = opcionesEscena(v.slug);
   return (
     <>
       <main>
         {/* Portada y formulario son una sola escena, con el auto de telón */}
-        <Escenario v={v} opciones={opciones} fotosStock={fotosStock}>
-          <Portada v={v} opciones={opciones} fotosStock={fotosStock} />
+        {/* Usados va sin fotos del stock (5-dic-2026): son de garaje y
+            cambian cada día; su portada es el desfile (Desfile.jsx). */}
+        <Escenario v={v} opciones={opciones}>
+          <Portada v={v} opciones={opciones} />
         </Escenario>
         <Confianza />
         {/* Sin tarjetas en ninguna landing (5-dic-2026): en 0km y planes los

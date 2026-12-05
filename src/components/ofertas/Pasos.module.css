@@ -151,6 +151,12 @@
   color: var(--color-text-tertiary);
 }
 
+/* En pestaña nueva: no se pierde lo que ya completó */
+.privacidad a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .trampa {
   position: absolute;
   left: -10000px;

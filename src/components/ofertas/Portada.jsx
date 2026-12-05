@@ -55,8 +55,8 @@ export function fotoInicial(opciones) {
   return (conFoto.find((o) => o.foto.inicial) || conFoto[0])?.foto || null;
 }
 
-export default function Portada({ v, opciones, fotosStock = [] }) {
-  const conFoto = Boolean(fotoInicial(opciones) || fotosStock[0]);
+export default function Portada({ v, opciones }) {
+  const conFoto = Boolean(fotoInicial(opciones));
   // Sin foto (usados): pasan los dibujos de los tipos de auto (Desfile.jsx)
   const conDesfile = !conFoto && v.slug === "usados";
 

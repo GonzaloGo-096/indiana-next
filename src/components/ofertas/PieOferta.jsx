@@ -31,11 +31,21 @@ function telefonoParaMarcar(texto) {
 }
 
 function Cierre({ v }) {
+  // Usados sin foto: la oficial es un 5008 0km, y quien busca un usado no
+  // tiene que ver un auto que no se vende en esa landing (5-dic-2026).
+  const conFoto = v.slug !== "usados";
   return (
-    <div className={styles.cierre}>
-      <div className={styles.cierreFoto}>
-        <Image src={FOTO_CIERRE.url} alt={FOTO_CIERRE.alt} fill sizes="100vw" />
-      </div>
+    <div className={`${styles.cierre} ${conFoto ? "" : styles.cierreSinFoto}`}>
+      {conFoto && (
+        <div className={styles.cierreFoto}>
+          <Image
+            src={FOTO_CIERRE.url}
+            alt={FOTO_CIERRE.alt}
+            fill
+            sizes="100vw"
+          />
+        </div>
+      )}
       <div className={`container ${styles.cierreInterior}`}>
         <p className={styles.sobretitulo}>
           Concesionario oficial Peugeot · Tucumán
