@@ -95,12 +95,12 @@ export default function Carrusel({
               </span>
               <span className={s.texto}>
                 <span className={s.nombre}>{o.label}</span>
-                {o.precio ? (
+                {/* Sin descripción del modelo ("Fastback de diseño…"): la
+                    foto y el nombre alcanzan. En planes, la cuota sí suma. */}
+                {o.precio && (
                   <span className={s.precio}>
                     <small>Cuota desde</small> {o.precio}
                   </span>
-                ) : (
-                  o.uso && <span className={s.uso}>{o.uso}</span>
                 )}
               </span>
               <span className={s.marca} aria-hidden="true">

@@ -86,9 +86,9 @@ export default function Vitrina({ opcion, pasos, paso, respuestas, irA }) {
           {marca && <span className={s.marca}>{marca}</span>}
           {modelo}
         </strong>
-        <span className={s.detalle}>
-          {opcion.precio ? `Cuota desde ${opcion.precio}` : opcion.uso}
-        </span>
+        {opcion.precio && (
+          <span className={s.detalle}>Cuota desde {opcion.precio}</span>
+        )}
         <button type="button" className={s.cambiar} onClick={() => irA(0)}>
           <Ic nombre="lapiz" width="15" height="15" />
           Cambiar
