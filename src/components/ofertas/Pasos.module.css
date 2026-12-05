@@ -189,10 +189,16 @@
 
 /* Celular: la vitrina pasa a ser una franja arriba del paso */
 @media (max-width: 767px) {
-  /* El tope de alto es para escritorio (que el formulario no flote en una
-     pantalla grande); en el celular se usa la pantalla entera */
+  /* En el celular el alto lo da el contenido: el botón queda justo debajo
+     de las opciones (con alto fijo quedaba pegado al fondo de la pantalla,
+     lejos de lo que se acababa de tocar). Nunca más alto que la pantalla. */
   .formulario {
-    height: 100%;
+    height: auto;
+    max-height: 100%;
+  }
+
+  .cuerpo {
+    flex: 0 1 auto;
   }
 
   /* La ayuda se va: justo arriba están los pasos y el número del paso,

@@ -13,7 +13,6 @@ import Escenario from "./Escenario";
 import { opcionesEscena } from "./escena";
 import { stockParaLanding } from "./stock";
 import PieOferta from "./PieOferta";
-import BarraCelular from "./BarraCelular";
 import styles from "./OfertaLanding.module.css";
 import preguntasStyles from "./Preguntas.module.css";
 
@@ -108,7 +107,8 @@ export default async function OfertaLanding({ variante }) {
         <Preguntas preguntas={v.preguntas} />
       </main>
       <PieOferta v={v} />
-      <BarraCelular />
+      {/* Sin barra fija abajo en el celular (5-dic-2026): tapaba el formulario
+          y repetía lo que ya está en la portada y en el cierre. */}
     </>
   );
 }

@@ -33,6 +33,11 @@
   .isotipo {
     display: none;
   }
+
+  /* El formulario arranca arriba, pegado a los pasos (Pasos.module.css) */
+  .centro {
+    align-items: flex-start;
+  }
 }
 
 .centro {
