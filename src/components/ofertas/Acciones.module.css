@@ -230,3 +230,16 @@
     display: none;
   }
 }
+
+/* Celular: los nombres de los pasos son largos ("Condiciones de operación")
+   y partían el botón en dos líneas. Queda "Siguiente" y la flecha; adónde
+   lleva ya se lee en los pasos de arriba. */
+@media (max-width: 575px) {
+  .destino {
+    display: none;
+  }
+
+  .siguiente {
+    justify-content: space-between;
+  }
+}

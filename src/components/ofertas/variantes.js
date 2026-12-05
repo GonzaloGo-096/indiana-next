@@ -51,15 +51,15 @@ export const VARIANTES = Object.freeze({
     origenTecnom: "Web Indiana | Form. Leads-0KM",
     whatsappMensaje: "Hola, dejé mis datos en la web por un 0km",
     titulo: "Pedí tu cotización",
-    subtitulo: "Tu Peugeot 0 km, con financiación a medida",
+    subtitulo: "Tu Peugeot 0 km, en 3 simples pasos",
     // La bajada y la flecha cuentan qué pasa después: unas preguntas y un
     // asesor que acompaña. Sin "dejanos tus datos": el formulario se
     // presenta como el comienzo de una charla, no como un trámite.
     bajada:
-      "Elegís tu Peugeot, nos contás cómo pensás pagarlo y un asesor de Indiana te contacta para armar la mejor opción. Así de simple.",
+      "Elegís el modelo, nos contás qué forma de compra te conviene y un asesor de Indiana te acompaña personalmente en toda la decisión.",
     invitacion: "Empezar",
-    invitacionDetalle: "3 pasos · te asesoramos personalmente",
-    boton: "Solicitar asesor",
+    invitacionDetalle: "Menos de un minuto · sin compromiso",
+    boton: "Quiero que me asesoren",
     beneficios: [
       "Tomamos tu usado como parte de pago",
       "Financiación y asesoramiento en el concesionario",

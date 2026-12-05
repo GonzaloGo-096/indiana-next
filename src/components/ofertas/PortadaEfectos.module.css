@@ -60,7 +60,8 @@
   top: 0;
   left: 50%;
   width: 3px;
-  height: 45%;
+  /* Corta y frena justo en la punta: antes seguía de largo y la pasaba */
+  height: 35%;
   border-radius: 3px;
   background: linear-gradient(
     180deg,
@@ -155,7 +156,7 @@
 
   100% {
     opacity: 0;
-    transform: translateX(-50%) translateY(170%);
+    transform: translateX(-50%) translateY(160%);
   }
 }
 

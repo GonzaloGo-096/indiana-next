@@ -12,8 +12,8 @@ import { FORMAS_DE_PAGO, CUOTAS } from "./opciones";
 
 const CONTACTO = Object.freeze({
   id: "contacto",
-  etiqueta: "Tus datos",
-  detalle: "Cómo te contactamos",
+  etiqueta: "Información de contacto",
+  detalle: "WhatsApp, llamada o mail",
   // La pregunta es la de la botonera, que va primero: así no quedan dos
   // títulos seguidos (la botonera la lleva solo para lectores de pantalla).
   pregunta: "¿Cómo preferís que te contactemos?",
@@ -36,7 +36,7 @@ export const PASOS = Object.freeze({
     },
     {
       id: "pago",
-      etiqueta: "Pago",
+      etiqueta: "Condiciones de operación",
       detalle: "Contado, cuotas o usado",
       pregunta: "¿Cómo pensás pagarlo?",
       ayuda: "Así el asesor te llega con números concretos.",
