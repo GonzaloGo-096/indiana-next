@@ -172,6 +172,17 @@ describe("enviarATecnom", () => {
     expect(r.mensaje).toBe("Ha ocurrido un error al validar la consulta");
   });
 
+  it("lee también el formato problem+json que usa el servidor real", async () => {
+    const fetcher = respuestaFalsa(400, {
+      title: "One or more validation errors occurred.",
+      status: 400,
+      errors: { "prospect.vehicles[0].model": ["El modelo no existe"] },
+    });
+    const r = await enviarATecnom({ prospect: {} }, { env: ENV, fetcher });
+    expect(r.motivo).toBe("Tecnom respondió 400 (prospect.vehicles[0].model)");
+    expect(r.mensaje).toBe("One or more validation errors occurred.");
+  });
+
   it("si Tecnom no contesta, falla sin romper", async () => {
     const fetcher = vi
       .fn()

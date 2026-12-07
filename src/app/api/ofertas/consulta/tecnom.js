@@ -3,7 +3,9 @@
  *
  * Formato: ADF en JSON, POST con Basic Auth (ayuda oficial de Tecnom,
  * "Integración de leads vía API REST", leída el 5-dic-2026). Responde 201
- * con { id } si la crea, 400 con { Message, ModelState } si la rechaza.
+ * con { id } si la crea, 400 con { Message, ModelState } si la rechaza. El
+ * servidor real (7-dic-2026) contesta en cambio el formato problem+json de
+ * ASP.NET: { title, errors }. Se leen los dos.
  *
  * Se prende con tres variables de servidor (nunca NEXT_PUBLIC):
  *   TECNOM_URL      https://<id>.tecnomcrm.com/api/v1/webconnector/consultas/adf
@@ -181,11 +183,13 @@ export async function enviarATecnom(
   if (res.status === 201 || res.status === 200) {
     return { ok: true, id: cuerpo?.id ?? null };
   }
-  // ModelState dice qué campo falló ("dto.prospect.customer..."), sin valores
-  const campos = Object.keys(cuerpo?.ModelState || {}).join(", ");
+  // ModelState o errors dicen qué campo falló ("dto.prospect..."), sin valores
+  const campos = Object.keys(cuerpo?.ModelState || cuerpo?.errors || {}).join(
+    ", "
+  );
   return {
     ok: false,
     motivo: `Tecnom respondió ${res.status}${campos ? ` (${campos})` : ""}`,
-    mensaje: mensajeSinDatos(cuerpo?.Message),
+    mensaje: mensajeSinDatos(cuerpo?.Message || cuerpo?.title),
   };
 }
