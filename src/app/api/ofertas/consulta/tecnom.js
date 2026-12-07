@@ -137,6 +137,18 @@ export function adfDeConsulta({
 }
 
 /**
+ * El Message de un rechazo, para el registro. Tecnom podría repetir ahí lo
+ * que recibió: se tapan mails y números largos antes de guardarlo.
+ */
+export function mensajeSinDatos(texto) {
+  if (typeof texto !== "string" || !texto) return "";
+  return texto
+    .replace(/\S+@\S+/g, "[mail]")
+    .replace(/\d{6,}/g, "[número]")
+    .slice(0, 160);
+}
+
+/**
  * Manda la consulta. Devuelve { ok: true, id } o { ok: false, motivo }.
  * `motivo` no lleva datos de la persona: se puede registrar tal cual.
  */
@@ -174,5 +186,6 @@ export async function enviarATecnom(
   return {
     ok: false,
     motivo: `Tecnom respondió ${res.status}${campos ? ` (${campos})` : ""}`,
+    mensaje: mensajeSinDatos(cuerpo?.Message),
   };
 }

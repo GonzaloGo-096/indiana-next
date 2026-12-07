@@ -116,6 +116,7 @@ export async function POST(request) {
     log.error("Tecnom no recibió la consulta de la landing", {
       variante,
       motivo: envio.motivo,
+      mensaje: envio.mensaje,
     });
     return respuesta(503, { ok: false, error: NO_DISPONIBLE });
   }

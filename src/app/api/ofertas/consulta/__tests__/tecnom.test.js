@@ -4,7 +4,12 @@
  */
 
 import { describe, it, expect, vi } from "vitest";
-import { adfDeConsulta, enviarATecnom, tecnomConfigurado } from "../tecnom";
+import {
+  adfDeConsulta,
+  enviarATecnom,
+  mensajeSinDatos,
+  tecnomConfigurado,
+} from "../tecnom";
 
 const COMUNES = {
   nombre: "Ana",
@@ -164,6 +169,7 @@ describe("enviarATecnom", () => {
     expect(r.ok).toBe(false);
     expect(r.motivo).toBe("Tecnom respondió 400 (dto.prospect.customer)");
     expect(r.motivo).not.toContain("ana@");
+    expect(r.mensaje).toBe("Ha ocurrido un error al validar la consulta");
   });
 
   it("si Tecnom no contesta, falla sin romper", async () => {
@@ -177,6 +183,20 @@ describe("enviarATecnom", () => {
       ok: false,
       motivo: "sin respuesta de Tecnom (TimeoutError)",
     });
+  });
+});
+
+describe("mensajeSinDatos", () => {
+  it("tapa mails y números largos, y corta el largo", () => {
+    expect(
+      mensajeSinDatos("El contacto ana@mail.com con 3815551234 ya existe")
+    ).toBe("El contacto [mail] con [número] ya existe");
+    expect(mensajeSinDatos("x".repeat(300))).toHaveLength(160);
+  });
+
+  it("sin mensaje devuelve vacío", () => {
+    expect(mensajeSinDatos(undefined)).toBe("");
+    expect(mensajeSinDatos(null)).toBe("");
   });
 });
 
