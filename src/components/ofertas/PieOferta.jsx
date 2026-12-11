@@ -51,15 +51,18 @@ function Cierre({ v }) {
           Concesionario oficial Peugeot · Tucumán
         </p>
         {/* Distinto de la portada (5-dic-2026): quien llega hasta acá ya leyó
-            el título; el cierre responde a la duda que lo hizo bajar. */}
+            el título; el cierre responde a la duda que lo hizo bajar. Lo
+            inmediato es la llamada, y solo en horario: el formulario se
+            contesta después (la pregunta frecuente dice lo mismo). */}
         <h2 className={styles.cierreTitulo}>
           ¿Te quedó alguna duda?{" "}
           <span className={styles.cierreComplemento}>
-            Hablala con un asesor de Indiana
+            Llamanos, te atiende un asesor
           </span>
         </h2>
         <p className={styles.cierreBajada}>
-          Te responde por WhatsApp, llamada o mail.{" "}
+          Atendemos {v.contacto.horario || "en horario comercial"}. Fuera de
+          ese horario, dejá tus datos y te contactamos apenas abrimos.{" "}
           <strong>Sin compromiso.</strong>
         </p>
         <div className={styles.acciones}>
