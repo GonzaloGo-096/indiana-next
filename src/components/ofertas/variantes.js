@@ -46,7 +46,7 @@ const CONTACTO_USADOS = Object.freeze({
 const PREGUNTA_RESPUESTA = {
   pregunta: "¿Cuánto tardan en responderme?",
   respuesta:
-    "Un asesor te contacta en horario comercial, por el medio que elegiste en el formulario.",
+    "Un asesor te contacta por el medio que elegiste en el formulario.",
 };
 
 export const VARIANTES = Object.freeze({
