@@ -29,18 +29,18 @@ const SEDE_USADOS = {
 
 // Teléfonos e Instagram: los mismos del pie del sitio (layout/Footer/footerConfig.js).
 // `horario`: el de atención TELEFÓNICA, tal como se lee en el cierre
-// ("Atendemos de lunes a viernes de 9 a 19 h"). Vacío hasta que Indiana lo
-// confirme: el cierre dice "en horario comercial" en vez de inventar uno.
+// ("Atendemos en horario comercial, de corrido"). Sin días ni horas exactas
+// hasta que Indiana los pase (15-dic-2026).
 const CONTACTO_PEUGEOT = Object.freeze({
   telefono: "(0381) 421-2000",
   instagram: "peugeotindiana",
-  horario: "",
+  horario: "en horario comercial, de corrido",
 });
 
 const CONTACTO_USADOS = Object.freeze({
   telefono: "(0381) 231-3107",
   instagram: "usadosindiana",
-  horario: "",
+  horario: "en horario comercial, de corrido",
 });
 
 const PREGUNTA_RESPUESTA = {

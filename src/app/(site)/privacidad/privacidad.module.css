@@ -41,9 +41,3 @@
 }
 
 /* Lo que falta definir, para que no se publique sin verlo */
-.pendiente {
-  padding: 0 var(--spacing-1);
-  color: var(--color-neutral-900);
-  background: var(--color-warning-200);
-  border-radius: var(--border-radius-sm);
-}

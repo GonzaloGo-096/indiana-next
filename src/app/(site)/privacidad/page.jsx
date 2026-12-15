@@ -1,10 +1,18 @@
 /**
  * /privacidad: política de privacidad.
  *
- * BORRADOR (5-dic-2026): lo armamos con lo que el sitio hace de verdad
- * (formularios, código de referencia, medición con consentimiento). Falta
- * que lo revise un abogado de Indiana (docs/PLAN.md, D1) y completar los
- * datos marcados. Hasta entonces va sin indexar.
+ * Versión provisoria (15-dic-2026): lo que el sitio hace de verdad
+ * (formularios, código de referencia, medición con consentimiento), con
+ * Indiana nombrada por sus sedes y el teléfono como contacto. Falta sumar
+ * razón social, CUIT, domicilio legal y un mail cuando Indiana los pase, y
+ * que la revise su abogado (docs/PLAN.md, D1). Hasta entonces va sin indexar.
+ *
+ * Cookies, comprobado en indiana.com.ar el 15-dic-2026: al rechazar, las
+ * etiquetas de Google (las nuestras y las de la agencia) mandan avisos sin
+ * cookies (modo de consentimiento, gcs=G100) y Meta no manda eventos. Ojo: las
+ * cookies _ga_ siguieron actualizándose en esa prueba (perfil con datos
+ * viejos), por eso el texto no promete "sin cookies": repetir en limpio. Si la
+ * agencia cambia sus etiquetas, volver a comprobarlo antes de tocar el texto.
  *
  * Postulaciones afuera a propósito: hoy el formulario de empleo no guarda ni
  * envía el CV (api/careers, TODO). Se suman cuando eso funcione.
@@ -20,29 +28,28 @@ export const metadata = {
   description:
     "Qué datos personales recibe Indiana desde este sitio, para qué los usa y cómo ejercer tus derechos.",
   alternates: { canonical: absoluteUrl("/privacidad") },
-  // Borrador: sin indexar hasta que lo apruebe Indiana
+  // Provisoria: sin indexar hasta que la apruebe Indiana
   robots: { index: false, follow: true },
 };
 
-const A_COMPLETAR = (texto) => (
-  <mark className={styles.pendiente}>[a completar: {texto}]</mark>
-);
+const TELEFONO = "(0381) 421-2000";
+const TELEFONO_MARCAR = "tel:+543814212000";
 
 export default function PrivacidadPage() {
   return (
     <main className={`container ${styles.pagina}`}>
       <h1 className={styles.titulo}>Política de privacidad</h1>
       <p className={styles.actualizado}>
-        Última actualización: {A_COMPLETAR("fecha de aprobación")}
+        Última actualización: 15 de diciembre de 2026
       </p>
 
       <section>
         <h2>Quién es responsable de tus datos</h2>
         <p>
-          Indiana ({A_COMPLETAR("razón social y CUIT")}), concesionario oficial
-          Peugeot en Tucumán, con domicilio en {A_COMPLETAR("domicilio legal")}.
-          Para cualquier consulta sobre tus datos escribinos a{" "}
-          {A_COMPLETAR("correo de contacto")}.
+          Indiana, concesionario oficial Peugeot en Tucumán, con sedes en Salta
+          160 (San Miguel de Tucumán) y Av. Aconquija y Bascary (Yerba Buena).
+          Para cualquier consulta sobre tus datos llamanos al{" "}
+          <a href={TELEFONO_MARCAR}>{TELEFONO}</a>.
         </p>
       </section>
 
@@ -73,7 +80,7 @@ export default function PrivacidadPage() {
       <section>
         <h2>Para qué los usamos</h2>
         <p>
-          Para responder tu consulta por el medio que elegiste, preparar una
+          Para responder tu consulta por el medio que elegiste y preparar una
           propuesta. No los vendemos ni los usamos para otra cosa.
         </p>
       </section>
@@ -87,9 +94,8 @@ export default function PrivacidadPage() {
           </li>
           <li>
             <strong>Google</strong> (Google Analytics y Google Ads) y{" "}
-            <strong>Meta</strong>, solo si aceptás la medición en el aviso de
-            cookies. Reciben datos de navegación, nunca tu nombre, celular ni
-            email.
+            <strong>Meta</strong>, para medir las visitas y la publicidad.
+            Reciben datos de navegación, nunca tu nombre, celular ni email.
           </li>
         </ul>
       </section>
@@ -97,27 +103,27 @@ export default function PrivacidadPage() {
       <section>
         <h2>Cookies y medición</h2>
         <p>
-          Al entrar te preguntamos si aceptás la medición. Si la rechazás,
-          nuestra medición no guarda cookies de análisis ni de publicidad y el
-          sitio funciona igual.{" "}
-          {A_COMPLETAR(
-            "confirmar con la agencia que sus etiquetas también respetan el rechazo"
-          )}{" "}
-          Podés cambiar tu elección borrando los datos del sitio en tu
-          navegador.
+          Al entrar te preguntamos si aceptás la medición. Si la rechazás, Meta
+          no recibe datos y Google funciona en modo limitado: recibe solo
+          avisos básicos de la visita y no los usa para mostrarte publicidad.
+          El sitio funciona igual. Podés cambiar tu elección
+          borrando los datos del sitio en tu navegador.
         </p>
       </section>
 
       <section>
         <h2>Cuánto tiempo los guardamos</h2>
-        <p>{A_COMPLETAR("plazo de conservación de las consultas")}</p>
+        <p>
+          Mientras hagan falta para atender tu consulta y su seguimiento. Si
+          querés que los borremos antes, pedínoslo.
+        </p>
       </section>
 
       <section>
         <h2>Tus derechos</h2>
         <p>
-          Podés pedir ver, corregir o borrar tus datos escribiendo a{" "}
-          {A_COMPLETAR("correo de contacto")}.
+          Podés pedir ver, corregir o borrar tus datos llamando al{" "}
+          <a href={TELEFONO_MARCAR}>{TELEFONO}</a>.
         </p>
         <p className={styles.leyenda}>
           El titular de los datos personales tiene la facultad de ejercer el
